@@ -47,3 +47,11 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 }
+
+dependencies {
+    // Media3/ExoPlayer: reliable HLS + MPEG-TS playback with per-stream
+    // User-Agent headers. Pulls in androidx.media3 artifacts only.
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.4.1'
+    implementation 'androidx.media3:media3-ui:1.4.1'
+}

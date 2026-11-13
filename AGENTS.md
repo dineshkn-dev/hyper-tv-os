@@ -2,7 +2,7 @@
 
 ## Projects
 
-- `hyper-launcher/` — Android TV launcher app (`dev.hyper.launcher`). Java, framework APIs only, no AndroidX.
+- `hyper-launcher/` — Android TV launcher app (`dev.hyper.launcher`). Java; framework UI APIs plus `androidx.media3` (ExoPlayer) for the Live TV player (`LiveTvActivity`). Note: `android.useAndroidX=true` is now required in gradle.properties.
 - `web/` — read-only ADB visualizer dashboard. Run: `python3 web/server.py <tv-ip>:5555` or `TV_ADDR=<tv-ip>:5555 python3 web/server.py` (serves :8787).
 
 ## Build & deploy hyper-launcher

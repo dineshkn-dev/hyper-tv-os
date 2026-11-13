@@ -163,6 +163,17 @@
             </LinearLayout>
 
             <ImageView
+                android:id="@+id/tvBtn"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:padding="12dp"
+                android:src="@drawable/ic_tv"
+                android:background="@drawable/bg_topbar_focus"
+                android:focusable="true"
+                android:clickable="true"
+                android:contentDescription="Live TV" />
+
+            <ImageView
                 android:id="@+id/searchBtn"
                 android:layout_width="46dp"
                 android:layout_height="46dp"
@@ -210,6 +221,7 @@
                     android:fontFamily="sans-serif-light"
                     android:format12Hour="h:mm a"
                     android:format24Hour="h:mm a"
+                    android:maxLines="1"
                     android:textColor="@color/text_primary"
                     android:textSize="17sp" />
                 <TextView
@@ -223,6 +235,7 @@
                     android:paddingBottom="3dp"
                     android:background="@drawable/bg_topbar_focus"
                     android:letterSpacing="0.08"
+                    android:maxLines="1"
                     android:textColor="@color/text_dim"
                     android:textSize="8sp"
                     android:focusable="true"

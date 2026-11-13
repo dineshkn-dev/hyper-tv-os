@@ -63,6 +63,13 @@
             android:exported="false" />
 
         <activity
+            android:name=".LiveTvActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <activity
             android:name=".AppDrawerActivity"
             android:exported="false" />
 

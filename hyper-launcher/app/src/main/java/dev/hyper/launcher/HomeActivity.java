@@ -62,7 +62,7 @@ public final class HomeActivity extends Activity implements HomeFocusRouter.Host
     private static final String PERM_READ_TV_LISTINGS =
             "android.permission.READ_TV_LISTINGS";
     private static final int[] TOP_ACTION_IDS = {
-            R.id.ramWidget, R.id.weatherWidget, R.id.searchBtn,
+            R.id.ramWidget, R.id.weatherWidget, R.id.tvBtn, R.id.searchBtn,
             R.id.wifiBtn, R.id.settingsBtn, R.id.date
     };
 
@@ -163,6 +163,8 @@ public final class HomeActivity extends Activity implements HomeFocusRouter.Host
         setupRamWidget();
         pinnedPkgs = PinnedApps.load(prefs());
 
+        setupAction(findViewById(R.id.tvBtn), () ->
+                startActivity(new Intent(this, LiveTvActivity.class)));
         setupAction(findViewById(R.id.searchBtn), () -> dialogs.showSearch());
         setupAction(findViewById(R.id.wifiBtn), () -> dialogs.showWifiDialog());
         setupAction(findViewById(R.id.settingsBtn), () -> {
