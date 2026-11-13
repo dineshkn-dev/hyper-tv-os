@@ -1,9 +1,13 @@
 package dev.hyper.launcher;
 
 import android.app.Activity;
+import android.app.Dialog;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
@@ -24,6 +28,7 @@ public final class LauncherSettingsActivity extends Activity {
     static final String PREF = "hyper";
     static final String K_CONTINUE = "continueWatching";
     static final String K_SECONDS = "clockSeconds";
+    static final String K_RAM_WIDGET = "homeRamWidget";
 
     private static final int TXT = 0xFFF5F5F5;
     private static final int DIM = 0xFF9A9A9A;
@@ -107,9 +112,13 @@ public final class LauncherSettingsActivity extends Activity {
     // ---------- left rail ----------
 
     private void buildRails() {
-        rails.add(new Rail(0, R.drawable.ic_bolt, ACCENT,
-                "Launcher", "Home screen, clock, and performance."));
-        rails.add(new Rail(1, R.drawable.ic_info, 0xFF7EE787,
+        rails.add(new Rail(0, R.drawable.ic_home, ACCENT,
+                "Home", "Home screen and viewing preferences."));
+        rails.add(new Rail(1, R.drawable.ic_settings, ACCENT,
+                "Performance", "Memory and launcher maintenance."));
+        rails.add(new Rail(2, R.drawable.ic_display, ACCENT,
+                "Hyper News", "Ambient news feed and idle display."));
+        rails.add(new Rail(3, R.drawable.ic_info, 0xFF7EE787,
                 "About", "Launcher version and package."));
         for (Rail r : rails) railList.addView(buildRailRow(r));
         styleRail();
@@ -236,7 +245,9 @@ public final class LauncherSettingsActivity extends Activity {
         firstPaneRow = null;
         paneContent.addView(header(r));
 
-        if (r.id == 0) launcherPanel();
+        if (r.id == 0) homePanel();
+        else if (r.id == 1) performancePanel();
+        else if (r.id == 2) hyperNewsPanel();
         else aboutPanel();
         paneScroll.post(() -> paneScroll.scrollTo(0, 0));
     }
@@ -445,7 +456,8 @@ public final class LauncherSettingsActivity extends Activity {
 
     // ---------- panels ----------
 
-    private void launcherPanel() {
+    private void homePanel() {
+        sectionLabel("HOME EXPERIENCE");
         switchRow(R.drawable.ic_play, "Continue watching",
                 "Show your Play Next queue above the apps", DIM,
                 prefs.getBoolean(K_CONTINUE, false),
@@ -455,10 +467,240 @@ public final class LauncherSettingsActivity extends Activity {
                 DIM, prefs.getBoolean(K_SECONDS, false),
                 () -> prefs.edit().putBoolean(K_SECONDS,
                         !prefs.getBoolean(K_SECONDS, false)).apply());
+        switchRow(R.drawable.ic_storage, "RAM indicator", "Show the compact optimizer on Home",
+                ACCENT, prefs.getBoolean(K_RAM_WIDGET, true),
+                () -> prefs.edit().putBoolean(K_RAM_WIDGET,
+                        !prefs.getBoolean(K_RAM_WIDGET, true)).apply());
+    }
+
+    private void performancePanel() {
+        sectionLabel("PERFORMANCE");
         actionRow(R.drawable.ic_bolt, "Optimize memory", "Clear cached background apps",
-                DIM, () -> MemoryOptimizer.sweep(this, freed -> Toast.makeText(this,
-                        freed > 0 ? "Freed " + freed + " MB" : "Memory already optimized",
-                        Toast.LENGTH_SHORT).show()));
+                DIM, () -> MemoryOptimizer.sweep(this,
+                        freed -> HyperToast.memoryResult(this, freed)));
+    }
+
+    private void hyperNewsPanel() {
+        sectionLabel("AMBIENT DISPLAY");
+        int idleTimeout = Settings.System.getInt(getContentResolver(),
+                Settings.System.SCREEN_OFF_TIMEOUT, 600_000);
+        actionRow(R.drawable.ic_clock, "Start delay",
+                "Starts after " + formatIdleTimeout(idleTimeout)
+                        + " idle · also changes TV sleep timing",
+                ACCENT, this::chooseIdleTimeout);
+        sectionLabel("PREVIEW");
+        actionRow(R.drawable.ic_display, "Open Hyper News",
+                "Preview the ambient news screen",
+                ACCENT, () -> startActivity(new android.content.Intent(this,
+                        dev.hyper.launcher.ambient.ui.AmbientActivity.class)));
+    }
+
+    private void sectionLabel(String text) {
+        TextView label = new TextView(this);
+        label.setText(text);
+        label.setTextSize(9.5f);
+        label.setLetterSpacing(0.18f);
+        label.setTextColor(ACCENT);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = paneRows == 0 ? (int) (8 * d) : (int) (18 * d);
+        lp.bottomMargin = (int) (4 * d);
+        paneContent.addView(label, lp);
+    }
+
+    private void chooseIdleTimeout() {
+        if (!Settings.System.canWrite(this)) {
+            try {
+                Intent permission = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,
+                        Uri.parse("package:" + getPackageName()));
+                if (permission.resolveActivity(getPackageManager()) != null) {
+                    startActivity(permission);
+                } else {
+                    startActivity(new Intent(Settings.ACTION_SETTINGS));
+                    Toast.makeText(this,
+                            "Allow Hyper OS under Apps · Special app access · Modify system settings",
+                            Toast.LENGTH_LONG).show();
+                }
+            } catch (Exception e) {
+                Toast.makeText(this, "Open Android settings to allow timeout changes",
+                        Toast.LENGTH_LONG).show();
+            }
+            return;
+        }
+
+        final int[] timeouts = {30_000, 60_000, 120_000, 300_000,
+                600_000, 900_000, 1_800_000, 3_600_000};
+        final String[] labels = {"30 seconds", "1 minute", "2 minutes", "5 minutes",
+                "10 minutes", "15 minutes", "30 minutes", "1 hour"};
+        int current = Settings.System.getInt(getContentResolver(),
+                Settings.System.SCREEN_OFF_TIMEOUT, 600_000);
+        int checked = -1;
+        for (int i = 0; i < timeouts.length; i++) {
+            if (timeouts[i] == current) {
+                checked = i;
+                break;
+            }
+        }
+        showIdleTimeoutDialog(timeouts, labels, checked);
+    }
+
+    private void showIdleTimeoutDialog(int[] timeouts, String[] labels, int checked) {
+        Dialog dialog = new Dialog(this);
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding((int) (28 * d), (int) (24 * d),
+                (int) (28 * d), (int) (20 * d));
+        GradientDrawable panelBg = new GradientDrawable();
+        panelBg.setColor(0xFF101010);
+        panelBg.setCornerRadius(16 * d);
+        panelBg.setStroke(Math.max(1, (int) d), LINE);
+        panel.setBackground(panelBg);
+
+        TextView eyebrow = new TextView(this);
+        eyebrow.setText("HYPER NEWS  /  DISPLAY");
+        eyebrow.setTextSize(10);
+        eyebrow.setLetterSpacing(0.18f);
+        eyebrow.setTextColor(ACCENT);
+        eyebrow.setIncludeFontPadding(false);
+        panel.addView(eyebrow);
+
+        TextView title = new TextView(this);
+        title.setText("Start delay");
+        title.setTextSize(25);
+        title.setTextColor(TXT);
+        title.setTypeface(android.graphics.Typeface.create(
+                "sans-serif-medium", android.graphics.Typeface.NORMAL));
+        title.setIncludeFontPadding(false);
+        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        titleLp.topMargin = (int) (9 * d);
+        panel.addView(title, titleLp);
+
+        TextView description = new TextView(this);
+        description.setText("Choose how long the TV waits while idle before Hyper News starts.");
+        description.setTextSize(12);
+        description.setTextColor(DIM);
+        description.setPadding(0, (int) (7 * d), 0, (int) (16 * d));
+        panel.addView(description);
+
+        View divider = new View(this);
+        divider.setBackgroundColor(LINE);
+        panel.addView(divider, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, (int) d)));
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(false);
+        scroll.setVerticalScrollBarEnabled(false);
+        LinearLayout options = new LinearLayout(this);
+        options.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams optionsLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        optionsLp.topMargin = (int) (10 * d);
+        optionsLp.bottomMargin = (int) (8 * d);
+        scroll.addView(options, optionsLp);
+        panel.addView(scroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, (int) (300 * d)));
+
+        final View[] optionRows = new View[labels.length];
+        for (int i = 0; i < labels.length; i++) {
+            final int index = i;
+            boolean selected = i == checked;
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setFocusable(true);
+            row.setClickable(true);
+            row.setPadding((int) (14 * d), 0, (int) (14 * d), 0);
+            GradientDrawable rowBg = new GradientDrawable();
+            rowBg.setCornerRadius(9 * d);
+            row.setBackground(rowBg);
+
+            TextView marker = new TextView(this);
+            marker.setText(selected ? "●" : "○");
+            marker.setTextSize(20);
+            marker.setTextColor(selected ? ACCENT : FAINT);
+            marker.setGravity(Gravity.CENTER);
+            row.addView(marker, new LinearLayout.LayoutParams(
+                    (int) (32 * d), ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            TextView value = new TextView(this);
+            value.setText(labels[i]);
+            value.setTextSize(15);
+            value.setTextColor(selected ? TXT : DIM);
+            value.setIncludeFontPadding(false);
+            LinearLayout.LayoutParams valueLp = new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            valueLp.leftMargin = (int) (8 * d);
+            row.addView(value, valueLp);
+
+            if (selected) {
+                TextView current = new TextView(this);
+                current.setText("CURRENT");
+                current.setTextSize(9);
+                current.setLetterSpacing(0.12f);
+                current.setTextColor(ACCENT);
+                row.addView(current, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
+
+            row.setOnFocusChangeListener((view, focused) -> {
+                rowBg.setColor(focused ? (selected ? 0x2AC8FF3D : 0x1FFFFFFF)
+                        : selected ? 0x1AC8FF3D : 0x00000000);
+                if (focused) value.setTextColor(TXT);
+                else value.setTextColor(selected ? TXT : DIM);
+            });
+            row.setOnClickListener(view -> {
+                boolean saved = Settings.System.putInt(getContentResolver(),
+                        Settings.System.SCREEN_OFF_TIMEOUT, timeouts[index]);
+                if (saved) {
+                    dialog.dismiss();
+                    showCategory(active);
+                } else Toast.makeText(this, "Could not update the TV timeout",
+                        Toast.LENGTH_SHORT).show();
+            });
+            options.addView(row, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, (int) (48 * d)));
+            optionRows[i] = row;
+        }
+
+        TextView cancel = new TextView(this);
+        cancel.setText("CANCEL");
+        cancel.setTextSize(10);
+        cancel.setLetterSpacing(0.12f);
+        cancel.setTextColor(DIM);
+        cancel.setGravity(Gravity.CENTER);
+        cancel.setFocusable(true);
+        cancel.setClickable(true);
+        cancel.setOnFocusChangeListener((view, focused) ->
+                cancel.setTextColor(focused ? ACCENT : DIM));
+        cancel.setOnClickListener(view -> dialog.dismiss());
+        LinearLayout.LayoutParams cancelLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, (int) (42 * d));
+        cancelLp.gravity = Gravity.RIGHT;
+        panel.addView(cancel, cancelLp);
+
+        dialog.setContentView(panel);
+        dialog.setCancelable(true);
+        dialog.show();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(
+                    android.graphics.Color.TRANSPARENT));
+            int width = Math.min((int) (640 * d), getResources().getDisplayMetrics().widthPixels
+                    - (int) (96 * d));
+            dialog.getWindow().setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+            dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            android.view.WindowManager.LayoutParams attrs = dialog.getWindow().getAttributes();
+            attrs.dimAmount = 0.78f;
+            dialog.getWindow().setAttributes(attrs);
+        }
+        int focusIndex = checked >= 0 ? checked : 0;
+        optionRows[focusIndex].post(() -> optionRows[focusIndex].requestFocus());
+    }
+
+    private String formatIdleTimeout(int millis) {
+        if (millis < 60_000) return Math.max(1, millis / 1_000) + " seconds";
+        if (millis < 3_600_000) return millis / 60_000 + " minutes";
+        return millis / 3_600_000 + " hour" + (millis >= 7_200_000 ? "s" : "");
     }
 
     private void aboutPanel() {

@@ -125,7 +125,6 @@ public final class FeatureStackView extends FrameLayout {
         layoutCards(false);
         if (!items.isEmpty()) setContentDescription(items.get(current).title);
         else setContentDescription(null);
-        animateCurrentProgress();
     }
 
     public FeatureItem getCurrent() {
@@ -138,7 +137,6 @@ public final class FeatureStackView extends FrameLayout {
         current++;
         layoutCards(true);
         updateDescription();
-        animateCurrentProgress();
         return true;
     }
 
@@ -147,14 +145,7 @@ public final class FeatureStackView extends FrameLayout {
         current--;
         layoutCards(true);
         updateDescription();
-        animateCurrentProgress();
         return true;
-    }
-
-    private void animateCurrentProgress() {
-        if (current < 0 || current >= cards.size()) return;
-        FeatureCardView card = cards.get(current);
-        card.post(card::playProgress);
     }
 
     private void updateDescription() {
@@ -174,23 +165,23 @@ public final class FeatureStackView extends FrameLayout {
             deckWidth = getResources().getDisplayMetrics().widthPixels * 0.4f;
 
         // The two under-layers sit to the right of the front card, giving the
-        // deck a Hotstar-style edge stack rather than a top-left fan.
+        // deck a Hotstar-style edge stack rather than a top-left fan. Their
+        // bottoms stay flush with the front card so nothing peeks underneath.
         backNear.animate().cancel();
         backFar.animate().cancel();
-        float nearScale = 0.94f;
-        float farScale = 0.90f;
-        backNear.setScaleX(nearScale);
-        backNear.setScaleY(nearScale);
+        int deckHeight = getHeight();
+        backNear.setScaleX(0.94f);
+        backNear.setScaleY(0.94f);
         backNear.setRotation(0.8f);
-        backNear.setTranslationX((1 - nearScale) * deckWidth / 2f + 28 * d);
-        backNear.setTranslationY(4 * d);
+        backNear.setTranslationX((1 - 0.94f) * deckWidth / 2f + 28 * d);
+        backNear.setTranslationY(bottomAlignedTy(deckWidth, deckHeight, 0.94f, 0.8f));
         backNear.setAlpha(0.55f);
         backNear.setTranslationZ(1 * d);
-        backFar.setScaleX(farScale);
-        backFar.setScaleY(farScale);
+        backFar.setScaleX(0.90f);
+        backFar.setScaleY(0.90f);
         backFar.setRotation(1.4f);
-        backFar.setTranslationX((1 - farScale) * deckWidth / 2f + 42 * d);
-        backFar.setTranslationY(8 * d);
+        backFar.setTranslationX((1 - 0.90f) * deckWidth / 2f + 42 * d);
+        backFar.setTranslationY(bottomAlignedTy(deckWidth, deckHeight, 0.90f, 1.4f));
         backFar.setAlpha(0.34f);
         backFar.setTranslationZ(0f);
 
@@ -201,10 +192,21 @@ public final class FeatureStackView extends FrameLayout {
         }
     }
 
+    /** Vertical offset that keeps a rotated, scaled layer's bottom flush. */
+    private float bottomAlignedTy(float width, int height, float scale,
+                                  float rotationDeg) {
+        if (width <= 0 || height <= 0) return 0f;
+        double rad = Math.toRadians(rotationDeg);
+        float halfExtent = (float) ((scale * height * Math.cos(rad)
+                + scale * width * Math.abs(Math.sin(rad))) / 2f);
+        return height / 2f - halfExtent;
+    }
+
     private void applyCard(FeatureCardView card, int pos, float deckWidth,
                            float d, boolean animate) {
         float scale, rotation, tx, ty, alpha;
         float z;
+        int deckHeight = getHeight();
 
         if (pos == 0) {
             scale = 1f;
@@ -217,14 +219,14 @@ public final class FeatureStackView extends FrameLayout {
             scale = 0.965f;
             rotation = 0.7f;
             tx = (1 - scale) * deckWidth / 2f + 18 * d;
-            ty = 4 * d;
+            ty = bottomAlignedTy(deckWidth, deckHeight, scale, rotation);
             alpha = 0.97f;
             z = 6 * d;
         } else if (pos == 2) {
             scale = 0.93f;
             rotation = 1.4f;
             tx = (1 - scale) * deckWidth / 2f + 34 * d;
-            ty = 8 * d;
+            ty = bottomAlignedTy(deckWidth, deckHeight, scale, rotation);
             alpha = 0.88f;
             z = 2 * d;
         } else if (pos < 0) {

@@ -32,8 +32,17 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:letterSpacing="0.22"
-            android:text="HYPER OS"
+            android:text="HYPER"
             android:textColor="@color/text_dim"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:letterSpacing="0.22"
+            android:text="OS"
+            android:textColor="@color/accent"
             android:textSize="12sp" />
 
         <View

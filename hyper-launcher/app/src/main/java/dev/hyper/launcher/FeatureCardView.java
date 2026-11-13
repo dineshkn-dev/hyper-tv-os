@@ -5,7 +5,6 @@ import android.graphics.Outline;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewOutlineProvider;
-import android.view.animation.PathInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -13,18 +12,14 @@ import android.widget.TextView;
 /** A single rendered card inside the Featured Tonight deck. */
 final class FeatureCardView extends FrameLayout {
 
-    private static final long PROGRESS_MS = 1100;
-    private static final PathInterpolator PROGRESS_CURVE =
-            new PathInterpolator(0.16f, 1f, 0.3f, 1f);
-
     private final TextView eyebrow, title, description, meta;
     private final ImageView art;
     private final View progressTrack, progressFill;
-    private float progress;
+    private final float d;
 
     FeatureCardView(Context ctx) {
         super(ctx);
-        float d = getResources().getDisplayMetrics().density;
+        d = getResources().getDisplayMetrics().density;
         setBackgroundResource(R.drawable.bg_hero);
         setClipToOutline(true);
         setOutlineProvider(new ViewOutlineProvider() {
@@ -52,11 +47,10 @@ final class FeatureCardView extends FrameLayout {
         description.setText(item.description);
         meta.setText(item.meta);
 
-        progress = Math.max(0f, Math.min(1f, item.progress));
+        float progress = Math.max(0f, Math.min(1f, item.progress));
         progressTrack.setVisibility(progress > 0.001f ? View.VISIBLE : View.GONE);
-        progressFill.animate().cancel();
         progressFill.setPivotX(0f);
-        progressFill.setScaleX(0f);
+        progressFill.setScaleX(progress);
 
         art.setTag(item.imageUri);
         art.setPadding(0, 0, 0, 0);
@@ -82,20 +76,6 @@ final class FeatureCardView extends FrameLayout {
                 applyAppFallback(item);
             }
         });
-    }
-
-    void playProgress() {
-        if (progress <= 0.001f) return;
-        progressTrack.setVisibility(View.VISIBLE);
-        progressFill.animate().cancel();
-        progressFill.setPivotX(0f);
-        progressFill.setScaleX(0f);
-        progressFill.animate()
-                .scaleX(progress)
-                .setStartDelay(120)
-                .setDuration(PROGRESS_MS)
-                .setInterpolator(PROGRESS_CURVE)
-                .start();
     }
 
     private void applyAppFallback(FeatureItem item) {

@@ -3,6 +3,8 @@
 
     <!-- INTERNET is used only to load Watch Next artwork. No analytics, no ads. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets Launcher Settings offer the TV's system idle/screensaver timeout. -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <!-- Lets us trigger the system uninstall confirmation for user apps -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <!-- Read connectivity state for the network UI -->
@@ -63,5 +65,24 @@
         <activity
             android:name=".AppDrawerActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ambient.ui.AmbientActivity"
+            android:exported="true"
+            android:screenOrientation="landscape" />
+
+        <service
+            android:name=".ambient.ui.AmbientDreamService"
+            android:exported="true"
+            android:label="@string/ambient_news_screensaver"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.dream"
+                android:resource="@xml/ambient_dream" />
+        </service>
     </application>
 </manifest>
