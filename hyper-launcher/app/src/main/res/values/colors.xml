@@ -5,6 +5,6 @@
     <color name="text_primary">#F5F5F5</color>
     <color name="text_dim">#9A9A9A</color>
     <color name="text_faint">#5A5A5A</color>
-    <color name="accent">#C8FF3D</color>
+    <color name="accent">#FFFFFF</color>
     <color name="line">#242424</color>
 </resources>

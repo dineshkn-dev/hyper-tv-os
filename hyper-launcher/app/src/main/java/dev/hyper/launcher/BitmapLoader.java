@@ -16,11 +16,10 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
-import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Image loader for channel logos / Watch Next art.
+/** Image loader for Watch Next art.
  *  Two-level cache: memory LRU + on-disk cache in filesDir/imgcache. */
 final class BitmapLoader {
 
@@ -36,7 +35,7 @@ final class BitmapLoader {
             return value.getByteCount();
         }
     };
-    private static final long MAX_CACHE_BYTES = 2L * 1024 * 1024;
+    private static final long MAX_CACHE_BYTES = 6L * 1024 * 1024;
 
     private BitmapLoader() {}
 
@@ -45,7 +44,8 @@ final class BitmapLoader {
             cb.onBitmap(null);
             return;
         }
-        Bitmap cached = CACHE.get(uri);
+        final String key = key(uri, reqW);
+        Bitmap cached = CACHE.get(key);
         if (cached != null) {
             cb.onBitmap(cached);
             return;
@@ -55,28 +55,14 @@ final class BitmapLoader {
         final int h = Math.max(1, reqH);
         POOL.execute(() -> {
             Bitmap bitmap = decode(app, uri, w, h);
-            if (bitmap != null) CACHE.put(uri, bitmap);
+            if (bitmap != null) CACHE.put(key, bitmap);
             final Bitmap result = bitmap;
             MAIN.post(() -> cb.onBitmap(result));
         });
     }
 
-    /** Warm the disk+memory caches for a batch of URLs off the UI thread. */
-    static void prefetch(Context ctx, List<String> uris, int limit) {
-        if (uris == null) return;
-        final Context app = ctx.getApplicationContext();
-        int n = 0;
-        for (String u : uris) {
-            if (u == null || u.isEmpty() || CACHE.get(u) != null) continue;
-            if (++n > limit) break;
-            final String uri = u;
-            POOL.execute(() -> {
-                if (CACHE.get(uri) == null) {
-                    Bitmap b = decode(app, uri, 160, 96);
-                    if (b != null) CACHE.put(uri, b);
-                }
-            });
-        }
+    private static String key(String uri, int width) {
+        return width + "|" + uri;
     }
 
     private static Bitmap decode(Context ctx, String uri, int reqW, int reqH) {
@@ -97,7 +83,7 @@ final class BitmapLoader {
 
             BitmapFactory.Options opts = new BitmapFactory.Options();
             opts.inSampleSize = sample;
-            opts.inPreferredConfig = Bitmap.Config.RGB_565;
+            opts.inPreferredConfig = Bitmap.Config.ARGB_8888;
             return BitmapFactory.decodeStream(new ByteArrayInputStream(data), null, opts);
         } catch (Exception | OutOfMemoryError ignored) {
             return null;

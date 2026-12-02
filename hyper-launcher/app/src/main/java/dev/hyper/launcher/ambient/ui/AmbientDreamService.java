@@ -33,7 +33,7 @@ public final class AmbientDreamService extends DreamService {
     private static final int BG = Color.rgb(0, 0, 0);
     private static final int TEXT = 0xFFF2F3F4;
     private static final int MUTED = 0xFF9BA5AF;
-    private static final int ACCENT = 0xFFC8FF3D;
+    private static final int ACCENT = 0xFFFFFFFF;
     private static final long ROTATE_MS = 15_000L;
     private static final int STORIES_PER_PAGE = 5;
     private static final long REFRESH_CHECK_MS = 5L * 60L * 1000L;
@@ -521,7 +521,7 @@ public final class AmbientDreamService extends DreamService {
         feature.addView(summary, wrap());
         View accent = new View(this);
         GradientDrawable accentBg = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{ACCENT, 0x00C8FF3D});
+                new int[]{ACCENT, 0x00FFFFFF});
         accentBg.setCornerRadius(dp(2));
         accent.setBackground(accentBg);
         LinearLayout.LayoutParams accentLp = new LinearLayout.LayoutParams(dp(112), dp(3));

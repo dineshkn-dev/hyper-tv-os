@@ -30,6 +30,14 @@ final class AppCatalog {
         return list;
     }
 
+    /** Launchable apps the user should see: no hidden apps, no system settings. */
+    static List<AppEntry> visible(Context ctx) {
+        java.util.Set<String> hidden = Prefs.hidden(ctx);
+        List<AppEntry> list = launchable(ctx);
+        list.removeIf(a -> hidden.contains(a.pkg) || a.pkg.equals("com.android.tv.settings"));
+        return list;
+    }
+
     private static void addCategory(PackageManager pm, Map<String, AppEntry> found,
                                     String category) {
         Intent probe = new Intent(Intent.ACTION_MAIN).addCategory(category);
