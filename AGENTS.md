@@ -2,8 +2,8 @@
 
 ## Projects
 
-- `hyper-launcher/` — Android TV launcher app (`dev.hyper.launcher`). Java; framework UI APIs plus `androidx.media3` (ExoPlayer) for the Live TV player (`LiveTvActivity`). Note: `android.useAndroidX=true` is now required in gradle.properties.
-- `web/` — read-only ADB visualizer dashboard. Run: `python3 web/server.py <tv-ip>:5555` or `TV_ADDR=<tv-ip>:5555 python3 web/server.py` (serves :8787).
+- `hyper-launcher/` — Android TV launcher app (`dev.hyper.launcher`). Java and framework APIs only; no third-party dependencies.
+- `web/` — ADB package dashboard (can disable/uninstall packages). Run: `python3 web/server.py <tv-ip>:5555` or `TV_ADDR=<tv-ip>:5555 python3 web/server.py` (serves :8787).
 
 ## Build & deploy hyper-launcher
 
@@ -11,11 +11,11 @@
 cd hyper-launcher
 JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home \
 ANDROID_HOME=/opt/homebrew/share/android-commandlinetools \
-gradle assembleDebug
+gradle assembleTv        # optimised, debug-signed; use this on the TV (assembleDebug lags)
 
 TV=<your-tv-ip>:5555          # e.g. TV=192.168.1.50:5555
 adb connect "$TV"
-adb -s "$TV" install -r app/build/outputs/apk/debug/app-debug.apk
+adb -s "$TV" install -r app/build/outputs/apk/tv/app-tv.apk
 adb -s "$TV" shell am start -n dev.hyper.launcher/.HomeActivity
 adb -s "$TV" exec-out screencap -p > /tmp/shot.png   # verify visually
 ```
