@@ -12,6 +12,9 @@
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- Joining a network chosen in the Wi-Fi menu -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- Eco dashboard. Granted only by the user on Android's usage access screen -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        xmlns:tools="http://schemas.android.com/tools" tools:ignore="ProtectedPermissions" />
     <!-- Needed by Android 12+ to read the SSID and scan networks in Settings -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Lets the Optimize button sweep cached background apps (normal permission) -->
@@ -66,6 +69,14 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".weather.WeatherActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".eco.EcoActivity"
+            android:exported="false" />
 
         <activity
             android:name=".LauncherSettingsActivity"

@@ -284,7 +284,23 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _local(self):
+        """Only this machine's own dashboard page may talk to the server.
+
+        Checking Host stops DNS rebinding; checking Origin stops other websites
+        from posting actions through the browser.
+        """
+        hosts = {f"localhost:{PORT}", f"127.0.0.1:{PORT}"}
+        origin = self.headers.get("Origin")
+        if self.headers.get("Host") in hosts and (
+                origin is None or origin in {f"http://{h}" for h in hosts}):
+            return True
+        self._json({"ok": False, "msg": "forbidden"}, 403)
+        return False
+
     def do_GET(self):
+        if not self._local():
+            return
         if self.path.startswith("/api/state"):
             with _lock:
                 self._json(dict(_state))
@@ -292,6 +308,8 @@ class Handler(SimpleHTTPRequestHandler):
             super().do_GET()
 
     def do_POST(self):
+        if not self._local():
+            return
         if self.path.startswith("/api/action"):
             n = int(self.headers.get("Content-Length", 0))
             try:

@@ -17,50 +17,12 @@ import java.util.Calendar;
 import java.util.Locale;
 
 import dev.hyper.launcher.ui.Dropdown;
-import dev.hyper.launcher.ui.MeterBar;
 import dev.hyper.launcher.ui.Ui;
 
 /** The dropdowns that unfold from the Home status area. */
 final class HomePanels {
 
     private HomePanels() {}
-
-    static void weather(Activity a, View anchor) {
-        Dropdown panel = new Dropdown(a, anchor, 270);
-        WeatherRepository.Weather w = WeatherRepository.cached(a);
-        if (w == null) {
-            panel.add(Ui.text(a, "No weather yet. Check the connection.", 13, Ui.DIM), 0).show();
-            return;
-        }
-        LinearLayout top = new LinearLayout(a);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView temp = Ui.text(a, w.temp + "°", 46, Ui.WHITE);
-        temp.setTypeface(android.graphics.Typeface.create("sans-serif-light", 0));
-        top.addView(temp);
-        LinearLayout words = column(a);
-        words.setPadding(Ui.dp(a, 14), 0, 0, 0);
-        words.addView(strong(a, w.condition, 15));
-        TextView city = Ui.text(a, w.city + "  ·  feels " + w.feels + "°", 11, Ui.DIM);
-        city.setPadding(0, Ui.dp(a, 6), 0, 0);
-        words.addView(city);
-        top.addView(words);
-        panel.add(top, 0);
-
-        LinearLayout stats = new LinearLayout(a);
-        stats.addView(stat(a, "Humidity", w.humidity < 0 ? "—" : w.humidity + "%"),
-                new LinearLayout.LayoutParams(0, -2, 1f));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
-        lp.setMarginStart(Ui.dp(a, 8));
-        stats.addView(stat(a, "Wind", w.wind < 0 ? "—" : w.wind + " km/h"), lp);
-        panel.add(stats, 14);
-
-        if (w.aqi >= 0) {
-            panel.add(pair(a, "Air quality  " + w.aqi, WeatherRepository.aqiLabel(w.aqi)), 16);
-            panel.add(new MeterBar(a, w.aqi / 300f, 0xFF30D158, 0xFFFFD60A,
-                    0xFFFF9F0A, 0xFFFF453A, 0xFFBF5AF2), 9);
-        }
-        panel.show();
-    }
 
     /** Opened from the clock: left and right browse the months. */
     static void calendar(Activity a, View anchor) {
@@ -191,21 +153,5 @@ final class HomePanels {
     }
 
 
-    private static LinearLayout pair(Context c, String key, String value) {
-        LinearLayout row = new LinearLayout(c);
-        row.addView(Ui.text(c, key, 12, Ui.DIM), new LinearLayout.LayoutParams(0, -2, 1f));
-        row.addView(Ui.text(c, value, 12, Ui.TEXT));
-        return row;
-    }
 
-    private static LinearLayout stat(Context c, String key, String value) {
-        LinearLayout tile = column(c);
-        tile.setPadding(Ui.dp(c, 12), Ui.dp(c, 10), Ui.dp(c, 12), Ui.dp(c, 10));
-        tile.setBackground(Ui.rounded(c, 0x14FFFFFF, 14));
-        tile.addView(Ui.text(c, key, 10, Ui.DIM));
-        TextView v = strong(c, value, 15);
-        v.setPadding(0, Ui.dp(c, 6), 0, 0);
-        tile.addView(v);
-        return tile;
-    }
 }

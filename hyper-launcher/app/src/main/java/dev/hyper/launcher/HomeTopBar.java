@@ -15,6 +15,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import dev.hyper.launcher.ui.Ui;
+import dev.hyper.launcher.weather.Forecast;
+import dev.hyper.launcher.weather.WeatherRepository;
 
 /** Home navigation (left) and status (right). */
 final class HomeTopBar extends LinearLayout {
@@ -30,7 +32,7 @@ final class HomeTopBar extends LinearLayout {
     private final List<View> navItems = new ArrayList<>(), statusItems = new ArrayList<>();
 
     private final Activity activity;
-    private final TextView home, weather, network;
+    private final TextView home, weather, network, eco;
     private final TextClock clock, date;
     private final List<View> items = new ArrayList<>();
 
@@ -49,7 +51,10 @@ final class HomeTopBar extends LinearLayout {
         addView(new View(a), new LayoutParams(0, 1, 1f));
 
         weather = status("", null);
-        weather.setOnClickListener(v -> HomePanels.weather(a, v));
+        weather.setOnClickListener(v -> open(dev.hyper.launcher.weather.WeatherActivity.class));
+        eco = status("", () -> open(dev.hyper.launcher.eco.EcoActivity.class));
+        Ui.setIcon(eco, R.drawable.ic_leaf, false);
+        eco.setContentDescription("Screen time and eco");
         TextView boost = status("", () -> OptimizeOverlay.run(a, null));
         Ui.setIcon(boost, R.drawable.ic_bolt, false);
         boost.setContentDescription("Optimize memory");
@@ -105,6 +110,7 @@ final class HomeTopBar extends LinearLayout {
         boolean seconds = Prefs.of(activity).getBoolean(Prefs.SECONDS, false);
         clock.setFormat12Hour(seconds ? "h:mm:ss a" : "h:mm a");
         clock.setFormat24Hour(seconds ? "H:mm:ss" : "H:mm");
+        eco.setVisibility(Prefs.of(activity).getBoolean(Prefs.ECO, true) ? VISIBLE : GONE);
         updateNetwork();
         updateWeather();
     }
@@ -124,9 +130,9 @@ final class HomeTopBar extends LinearLayout {
     }
 
     private void showCachedWeather() {
-        WeatherRepository.Weather w = WeatherRepository.cached(activity);
-        weather.setText(w == null ? "Weather" : w.temp + "°  " + w.city
-                + (w.aqi < 0 ? "" : "  ·  AQI " + w.aqi));
+        Forecast f = WeatherRepository.cached(activity);
+        weather.setText(f == null ? "Weather" : f.temp + "°  " + f.city
+                + (f.aqi < 0 ? "" : "  ·  AQI " + f.aqi));
     }
 
     private void open(Class<?> screen) {

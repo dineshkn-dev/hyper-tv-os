@@ -174,6 +174,8 @@ public final class LauncherSettingsActivity extends Activity {
                 "Local conditions, located approximately through your network.",
                 Prefs.WEATHER, true, null);
         toggle("Clock seconds", "Show seconds beside the time.", Prefs.SECONDS, false, null);
+        toggle("Eco dashboard", "Screen time and carbon estimate, behind the leaf button.",
+                Prefs.ECO, true, null);
     }
 
     private void labelsPage() {

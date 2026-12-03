@@ -179,9 +179,13 @@ final class WifiSwitcher {
 
     /** Switching disables every other saved network; let them auto-join again. */
     private void allowOthers() {
-        List<WifiConfiguration> configs = wifi.getConfiguredNetworks();
-        if (configs == null) return;
-        for (WifiConfiguration k : configs) wifi.enableNetwork(k.networkId, false);
+        try {
+            List<WifiConfiguration> configs = wifi.getConfiguredNetworks();
+            if (configs == null) return;
+            for (WifiConfiguration k : configs) wifi.enableNetwork(k.networkId, false);
+        } catch (SecurityException ignored) {
+            // Location access was withdrawn; Android re-enables them on its own later.
+        }
     }
 
     private static WifiConfiguration configuration(Network n, String password) {
