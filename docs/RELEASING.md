@@ -19,3 +19,5 @@ keyPassword=…
 It refuses to publish if the working tree is dirty or the APK is not signed with the project's certificate (SHA-256 `e33479b3518ee374c5b4a022d145af7ad2673b6c2e08778d7b2141be0948fe60`).
 
 **Back up the keystore.** Without it, existing installs can never be updated.
+
+Set `GRADLE=gradle` to build with an installed Gradle instead of the wrapper.

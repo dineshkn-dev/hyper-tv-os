@@ -13,7 +13,7 @@ version=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' hyper-tv-os/app/build.gradle)
 notes=$(awk -v v="## [$version]" 'index($0, v)==1 {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md)
 [ -n "$notes" ] || { echo "CHANGELOG.md has no section for $version."; exit 1; }
 
-(cd hyper-tv-os && ./gradlew clean lintRelease assembleRelease)
+(cd hyper-tv-os && "${GRADLE:-./gradlew}" clean lintRelease assembleRelease)
 
 signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort | tail -1)
 out=$(mktemp -d)
