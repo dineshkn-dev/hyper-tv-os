@@ -9,7 +9,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -23,6 +22,9 @@ final class MemoryOptimizer {
     static void sweep(Context ctx, LongConsumer done) {
         Handler handler = new Handler(Looper.getMainLooper());
         new Thread(() -> {
+            // Yield to the animation on screen: reclaiming memory is not urgent.
+            android.os.Process.setThreadPriority(
+                    android.os.Process.THREAD_PRIORITY_BACKGROUND);
             ActivityManager am =
                     (ActivityManager) ctx.getSystemService(Context.ACTIVITY_SERVICE);
             ActivityManager.MemoryInfo before = new ActivityManager.MemoryInfo();
@@ -39,29 +41,9 @@ final class MemoryOptimizer {
                 try { am.killBackgroundProcesses(p); } catch (Exception ignored) { }
             }
 
-            if (before.availMem < before.totalMem * 3L / 4L) {
-                ArrayList<java.nio.ByteBuffer> chunks = new ArrayList<>();
-                try {
-                    ActivityManager.MemoryInfo mi = new ActivityManager.MemoryInfo();
-                    for (int i = 0; i < 12; i++) {
-                        am.getMemoryInfo(mi);
-                        if (mi.availMem < 96L * 1024 * 1024) break;
-                        java.nio.ByteBuffer b =
-                                java.nio.ByteBuffer.allocateDirect(48 << 20);
-                        for (int off = 0; off < b.capacity(); off += 4096)
-                            b.put(off, (byte) 1);
-                        chunks.add(b);
-                        SystemClock.sleep(50);
-                    }
-                    SystemClock.sleep(1200);
-                } catch (Throwable ignored) { }
-
-                chunks.clear();
-                System.gc();
-                System.runFinalization();
-                System.gc();
-                SystemClock.sleep(1500);
-            }
+            // Give the system a moment to release what was closed. Deliberately no
+            // forcing: allocating memory to squeeze out more only strains the TV.
+            SystemClock.sleep(1200);
 
             ActivityManager.MemoryInfo after = new ActivityManager.MemoryInfo();
             try { am.getMemoryInfo(after); } catch (Exception ignored) { }

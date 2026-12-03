@@ -17,7 +17,9 @@ android {
     defaultConfig {
         applicationId "dev.hyper.launcher"
         minSdk 26
-        targetSdk 34
+        // Deliberately 28: Android only lets apps targeting 9 or older list saved
+        // networks and switch Wi-Fi directly. Raising this breaks the Wi-Fi menu.
+        targetSdk 28
         versionCode 1
         versionName "1.0"
     }
@@ -31,6 +33,10 @@ android {
                 keyPassword ksp['keyPassword']
             }
         }
+    }
+
+    lint {
+        disable 'ExpiredTargetSdkVersion', 'OldTargetApi'
     }
 
     buildTypes {

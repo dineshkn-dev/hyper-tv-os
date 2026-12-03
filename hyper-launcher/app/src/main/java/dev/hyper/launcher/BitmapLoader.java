@@ -20,7 +20,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /** Image loader for Watch Next art.
- *  Two-level cache: memory LRU + on-disk cache in filesDir/imgcache. */
+ *  Two-level cache: memory LRU + on-disk cache in the cache directory. */
 final class BitmapLoader {
 
     interface Callback {
@@ -129,7 +129,7 @@ final class BitmapLoader {
             StringBuilder sb = new StringBuilder(hash.length * 2);
             for (byte b : hash) sb.append(Character.forDigit((b >> 4) & 0xF, 16))
                     .append(Character.forDigit(b & 0xF, 16));
-            return new File(new File(ctx.getFilesDir(), "imgcache"), sb + ".img");
+            return new File(Housekeeping.artDir(ctx), sb + ".img");
         } catch (Exception e) {
             return null;
         }

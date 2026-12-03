@@ -2,20 +2,12 @@ package dev.hyper.launcher;
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
-import android.net.ConnectivityManager;
-import android.net.LinkAddress;
-import android.net.NetworkCapabilities;
-import android.net.wifi.WifiInfo;
-import android.net.wifi.WifiManager;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
-import android.provider.Settings;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.GridLayout;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -68,46 +60,6 @@ final class HomePanels {
                     0xFFFF9F0A, 0xFFFF453A, 0xFFBF5AF2), 9);
         }
         panel.show();
-    }
-
-    @SuppressWarnings("deprecation")
-    static void network(Activity a, View anchor) {
-        ConnectivityManager cm = a.getSystemService(ConnectivityManager.class);
-        NetworkCapabilities caps = cm.getNetworkCapabilities(cm.getActiveNetwork());
-        boolean wifi = caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI);
-        String title = caps == null ? "Offline" : wifi ? "Wi-Fi" : "Wired network";
-        WifiManager wm = (WifiManager)
-                a.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-        WifiInfo info = wifi && wm != null ? wm.getConnectionInfo() : null;
-        if (info != null && info.getSSID() != null && !info.getSSID().startsWith("<"))
-            title = info.getSSID().replace("\"", "");
-
-        Dropdown panel = new Dropdown(a, anchor, 270);
-        panel.add(header(a, caps == null ? R.drawable.ic_wifi_off : R.drawable.ic_wifi,
-                caps == null ? 0xFFFF453A : 0xFF0A84FF, title,
-                caps == null ? "No connection" : "Connected"), 0);
-        if (info != null) {
-            int rssi = info.getRssi();
-            panel.add(pair(a, "Signal", rssi > -55 ? "Excellent" : rssi > -67 ? "Good"
-                    : rssi > -75 ? "Fair" : "Weak"), 16);
-            panel.add(new MeterBar(a, (rssi + 90) / 60f, 0xFFFF453A, 0xFFFFD60A,
-                    0xFF30D158), 8);
-            panel.add(pair(a, "Speed", info.getLinkSpeed() + " Mbps  ·  "
-                    + (info.getFrequency() >= 5000 ? "5 GHz" : "2.4 GHz")), 14);
-        }
-        try {
-            for (LinkAddress l : cm.getLinkProperties(cm.getActiveNetwork()).getLinkAddresses())
-                if (l.getAddress() instanceof java.net.Inet4Address) {
-                    panel.add(pair(a, "IP address", l.getAddress().getHostAddress()), 11);
-                    break;
-                }
-        } catch (Exception ignored) {}
-        TextView settings = Ui.pill(a, "Network settings", Ui.GLASS);
-        settings.setOnClickListener(v -> {
-            panel.close();
-            AppActions.open(a, new Intent(Settings.ACTION_WIFI_SETTINGS));
-        });
-        panel.add(settings, 16).focus(settings).show();
     }
 
     /** Opened from the clock: left and right browse the months. */
@@ -238,24 +190,6 @@ final class HomePanels {
         return t;
     }
 
-    private static LinearLayout header(Context c, int icon, int tint, String title, String sub) {
-        LinearLayout row = new LinearLayout(c);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        ImageView badge = new ImageView(c);
-        badge.setImageResource(icon);
-        badge.setColorFilter(Ui.WHITE);
-        badge.setPadding(Ui.dp(c, 8), Ui.dp(c, 8), Ui.dp(c, 8), Ui.dp(c, 8));
-        badge.setBackground(Ui.rounded(c, tint, 18));
-        row.addView(badge, new LinearLayout.LayoutParams(Ui.dp(c, 36), Ui.dp(c, 36)));
-        LinearLayout words = column(c);
-        words.setPadding(Ui.dp(c, 12), 0, 0, 0);
-        words.addView(strong(c, title, 14));
-        TextView s = Ui.text(c, sub, 11, Ui.DIM);
-        s.setPadding(0, Ui.dp(c, 5), 0, 0);
-        words.addView(s);
-        row.addView(words);
-        return row;
-    }
 
     private static LinearLayout pair(Context c, String key, String value) {
         LinearLayout row = new LinearLayout(c);

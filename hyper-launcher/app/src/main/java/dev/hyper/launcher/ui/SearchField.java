@@ -178,7 +178,7 @@ public final class SearchField extends FrameLayout {
     /** Stops all motion. */
     public void rest() {
         halo.reset();
-        caret.animate().cancel();
+        caret.removeCallbacks(blinking);
         caret.setVisibility(INVISIBLE);
     }
 
@@ -197,18 +197,21 @@ public final class SearchField extends FrameLayout {
 
     /** The caret exists only while text can be entered here. */
     private void setCaret(boolean on) {
-        caret.animate().cancel();
-        caret.animate().setStartDelay(0);
+        caret.removeCallbacks(blinking);
         boolean show = on || typing;
         // Invisible rather than gone, so the placeholder never shifts.
         caret.setVisibility(show ? VISIBLE : INVISIBLE);
-        caret.setAlpha(1f);
+        caret.setAlpha(0f);
         if (show) blink();
     }
 
+    /** A hard on/off blink: two redraws a second, not a continuous fade. */
+    private final Runnable blinking = this::blink;
+
     private void blink() {
-        caret.animate().alpha(caret.getAlpha() > 0.5f ? 0f : 1f).setStartDelay(420)
-                .setDuration(160).withEndAction(this::blink).start();
+        caret.removeCallbacks(blinking);
+        caret.postDelayed(blinking, 530);
+        caret.setAlpha(caret.getAlpha() > 0.5f ? 0f : 1f);
     }
 
     private static final class Halo extends View {

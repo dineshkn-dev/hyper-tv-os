@@ -52,9 +52,9 @@ final class Backdrop extends FrameLayout {
         }
     }
 
-    /** Pushes the artwork back behind pages that need a quiet backdrop. */
-    void recede(boolean back) {
-        stage.animate().alpha(back ? 0.28f : 1f).setDuration(320).start();
+    /** Sets how strongly the artwork shows behind the current page. */
+    void strength(float alpha) {
+        stage.animate().alpha(alpha).setDuration(320).start();
         if (onSwap != null) onSwap.run();
     }
 

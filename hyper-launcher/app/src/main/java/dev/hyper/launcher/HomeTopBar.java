@@ -54,7 +54,7 @@ final class HomeTopBar extends LinearLayout {
         Ui.setIcon(boost, R.drawable.ic_bolt, false);
         boost.setContentDescription("Optimize memory");
         network = status("", null);
-        network.setOnClickListener(v -> HomePanels.network(a, v));
+        network.setOnClickListener(v -> WifiPanel.show(a, v));
         Ui.setIcon(network, R.drawable.ic_wifi, false);
         network.setContentDescription("Network");
         TextView settings = status("", () -> open(LauncherSettingsActivity.class));

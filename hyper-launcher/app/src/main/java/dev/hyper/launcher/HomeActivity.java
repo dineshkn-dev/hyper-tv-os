@@ -27,7 +27,7 @@ import dev.hyper.launcher.ui.Ui;
 
 /**
  * Cinematic home: the focused item's artwork fills the screen, with the
- * Continue Watching and pinned-app rows floating over it.
+ * pinned-app and Continue Watching rows floating over it.
  */
 public final class HomeActivity extends Activity {
 
@@ -51,6 +51,8 @@ public final class HomeActivity extends Activity {
     private boolean userMoved;
     private View lastTop;
     private AppMover mover;
+    /** Redraws the artwork for whatever Home last focused. */
+    private Runnable homeArt;
     private int generation;
 
     private static final long SETTLE_MS = 350;
@@ -83,6 +85,7 @@ public final class HomeActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Housekeeping.run(this);
         FrameLayout root = new FrameLayout(this);
         Ui.unclip(root);
         backdrop = new Backdrop(this);
@@ -102,7 +105,8 @@ public final class HomeActivity extends Activity {
         Ui.unclip(pages);
         column.addView(pages, new LinearLayout.LayoutParams(-1, 0, 1f));
         tabs[0] = homeTab();
-        appsTab = new AppsTab(this, this::refreshAll);
+        appsTab = new AppsTab(this, this::refreshAll, app -> backdrop.show("library:" + app.pkg,
+                null, app.banner != null ? app.banner : app.icon));
         tabs[1] = appsTab;
         searchTab = new SearchTab(this, this::resume, this::refreshAll);
         tabs[2] = searchTab;
@@ -151,23 +155,22 @@ public final class HomeActivity extends Activity {
         };
         page.setOrientation(LinearLayout.VERTICAL);
         Ui.unclip(page);
-        page.setPadding(0, 0, 0, Ui.dp(this, 8));
+        page.setPadding(0, 0, 0, Ui.dp(this, 16));
         hero = new HeroPanel(this);
         page.addView(hero, new LinearLayout.LayoutParams(-1, 0, 1f));
+        appRow = new HomeRow(this, "Your apps");
+        page.addView(appRow, new LinearLayout.LayoutParams(-1, -2));
         continueRow = new HomeRow(this, "Continue watching");
         continueRow.setVisibility(View.GONE);
-        page.addView(continueRow, new LinearLayout.LayoutParams(-1, -2));
-        appRow = new HomeRow(this, "Your apps");
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.topMargin = Ui.dp(this, 6);
-        page.addView(appRow, lp);
+        page.addView(continueRow, lp);
         return new Tab() {
             @Override public View view() {
                 return page;
             }
             @Override public boolean enter() {
-                View first = continueRow.getVisibility() == View.VISIBLE
-                        ? continueRow.target() : appRow.target();
+                View first = appRow.target();
                 return first != null && first.requestFocus();
             }
             @Override public boolean move(int code, View focus) {
@@ -198,7 +201,9 @@ public final class HomeActivity extends Activity {
         tabs[index].visible(true);
         glass.select(topBar.tab(index));
         // Off Home the artwork recedes so the page reads on near-black.
-        backdrop.recede(index != 0);
+        // Home shows artwork in full, Apps a colour ambience, Search stays quiet.
+        backdrop.strength(index == 0 ? 1f : index == 1 ? 0.8f : 0.28f);
+        if (index == 0 && homeArt != null) homeArt.run();
     }
 
     private void openTab(int index) {
@@ -275,8 +280,7 @@ public final class HomeActivity extends Activity {
         show(0);
         continueRow.rewind();
         appRow.rewind();
-        View target = continueRow.getVisibility() == View.VISIBLE
-                ? continueRow.target() : appRow.target();
+        View target = appRow.target();
         if (target != null) target.requestFocus();
     }
 
@@ -317,7 +321,7 @@ public final class HomeActivity extends Activity {
 
     /** Rebuilds only rows whose contents changed, keeping focus on the same item. */
     private void bind(List<AppEntry> pinned, List<WatchNextItem> next) {
-        StringBuilder a = new StringBuilder();
+        StringBuilder a = new StringBuilder(labelState());
         for (AppEntry e : pinned) a.append(e.pkg).append(',');
         StringBuilder w = new StringBuilder();
         for (WatchNextItem i : next)
@@ -354,8 +358,7 @@ public final class HomeActivity extends Activity {
         if (!userMoved && tab == 0) {
             continueRow.rewind();
             appRow.rewind();
-            View first = continueRow.getVisibility() == View.VISIBLE
-                    ? continueRow.target() : appRow.target();
+            View first = appRow.target();
             if (first != null) first.requestFocus();
         } else if (focusedRow != null && !focusedRow.cards.contains(getCurrentFocus())) {
             int i = focusedRow.indexOf(focusedKey);
@@ -375,8 +378,9 @@ public final class HomeActivity extends Activity {
             card.setOnClickListener(v -> resume(item));
             continueRow.add(watchKey(item), card, () -> {
                 hero.show("Resume", item.title, item.meta, item.description);
-                backdrop.show(watchKey(item) + item.imageUri, item.imageUri,
+                homeArt = () -> backdrop.show(watchKey(item) + item.imageUri, item.imageUri,
                         item.appBanner != null ? item.appBanner : item.appIcon);
+                homeArt.run();
             });
         }
     }
@@ -386,6 +390,7 @@ public final class HomeActivity extends Activity {
         int width = HomeRow.cardWidth(this, HomeRow.APPS_PER_SCREEN);
         for (AppEntry app : pinned) {
             AppCard card = new AppCard(this, width, app.label);
+            if (homeLabels()) card.showCaptionAlways();
             card.setApp(app.banner, app.icon);
             card.setOnClickListener(v -> AppActions.launch(this, app));
             card.setOnLongClickListener(v -> {
@@ -395,17 +400,30 @@ public final class HomeActivity extends Activity {
             card.setTag(app);
             appRow.add(app.pkg, card, () -> {
                 showAppHero(app);
-                backdrop.show(app.pkg, null, app.banner != null ? app.banner : app.icon);
+                homeArt = () -> backdrop.show(app.pkg, null,
+                        app.banner != null ? app.banner : app.icon);
+                homeArt.run();
             });
         }
         AppCard all = new AppCard(this, width, "All apps");
+        if (homeLabels()) all.showCaptionAlways();
         all.image.setImageResource(R.drawable.ic_apps);
         all.image.setScaleType(android.widget.ImageView.ScaleType.CENTER);
         all.setOnClickListener(v -> openTab(1));
         appRow.add(ALL_APPS, all, () -> {
             hero.show("Library", "All apps", "", "Browse, search and pin everything installed.");
-            backdrop.show(ALL_APPS, null, null);
+            homeArt = () -> backdrop.show(ALL_APPS, null, null);
+            homeArt.run();
         });
+    }
+
+    private boolean homeLabels() {
+        return Prefs.of(this).getBoolean(Prefs.HOME_LABELS, false);
+    }
+
+    /** Part of the app row's signature, so changing the setting rebuilds it. */
+    private String labelState() {
+        return homeLabels() ? "labelled:" : "plain:";
     }
 
     private static String watchKey(WatchNextItem i) {
@@ -433,7 +451,7 @@ public final class HomeActivity extends Activity {
         for (String pkg : PinnedApps.load(Prefs.of(this)))
             if (!order.contains(pkg)) order.add(pkg);
         PinnedApps.save(Prefs.of(this), order);
-        StringBuilder signature = new StringBuilder();
+        StringBuilder signature = new StringBuilder(labelState());
         for (String key : appRow.keys())
             if (!key.equals(ALL_APPS)) signature.append(key).append(',');
         appSignature = signature.toString();
@@ -541,7 +559,7 @@ public final class HomeActivity extends Activity {
 
     private boolean moveHome(int code, View focus) {
         List<HomeRow> rows = new ArrayList<>();
-        for (HomeRow row : new HomeRow[]{continueRow, appRow})
+        for (HomeRow row : new HomeRow[]{appRow, continueRow})
             if (row.getVisibility() == View.VISIBLE && !row.cards.isEmpty()) rows.add(row);
         for (int r = 0; r < rows.size(); r++) {
             int i = rows.get(r).cards.indexOf(focus);

@@ -10,7 +10,7 @@ public final class Toggle extends FrameLayout {
 
     private static final int ON = 0xFF34C759;
     private final View knob;
-    private boolean on, focusedRow;
+    private boolean on;
 
     public Toggle(Context c, boolean initial) {
         super(c);
@@ -32,14 +32,8 @@ public final class Toggle extends FrameLayout {
         paint();
     }
 
-    /** Keeps the off track visible on a white focused row. */
-    public void onRowFocus(boolean focused) {
-        focusedRow = focused;
-        paint();
-    }
-
     private void paint() {
         setBackground(Ui.rounded(getContext(),
-                on ? ON : focusedRow ? 0x33000000 : 0x40FFFFFF, 12));
+                on ? ON : 0x40FFFFFF, 12));
     }
 }

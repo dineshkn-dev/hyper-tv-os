@@ -27,15 +27,26 @@ final class SearchKeyboard extends LinearLayout {
     private static final String[] LETTERS = {"qwertyuiop", "asdfghjkl'", "zxcvbnm.-&"};
     private static final String[] NUMBERS = {"1234567890", "!?:+()@#/*", ",_;\"%$=<>~"};
 
+    private static final String[] SYMBOLS = {".-'&[]{}\\|", "^`.,!?@#$%", "-_=+*/<>()"};
+
     private final Listener listener;
+    private final boolean password;
+    private TextView shift;
+    private boolean upper;
+    private int page;
     private final List<List<TextView>> rows = new ArrayList<>();
     private TextView mode;
     private TextView last;
-    private boolean numbers;
 
     SearchKeyboard(Context c, Listener l) {
+        this(c, l, false);
+    }
+
+    /** With {@code password}, adds shift and a symbols page, and "join". */
+    SearchKeyboard(Context c, Listener l, boolean password) {
         super(c);
         listener = l;
+        this.password = password;
         setOrientation(VERTICAL);
         setGravity(Gravity.CENTER_HORIZONTAL);
         Ui.unclip(this);
@@ -50,12 +61,22 @@ final class SearchKeyboard extends LinearLayout {
             }
         }
         List<TextView> row = line();
-        mode = key(row, KEY_W * 2);
+        if (password) {
+            shift = key(row, KEY_W * 3 / 2);
+            shift.setText("⇧");
+            shift.setContentDescription("shift");
+            shift.setOnClickListener(v -> {
+                upper = !upper;
+                page = 0;
+                label();
+            });
+        }
+        mode = key(row, password ? KEY_W * 3 / 2 : KEY_W * 2);
         mode.setOnClickListener(v -> {
-            numbers = !numbers;
+            page = (page + 1) % (password ? 3 : 2);
             label();
         });
-        TextView space = key(row, KEY_W * 4);
+        TextView space = key(row, password ? KEY_W * 3 : KEY_W * 4);
         space.setText("space");
         space.setOnClickListener(v -> listener.type(' '));
         TextView delete = key(row, KEY_W * 2);
@@ -63,7 +84,7 @@ final class SearchKeyboard extends LinearLayout {
         delete.setContentDescription("delete");
         delete.setOnClickListener(v -> listener.erase());
         TextView done = key(row, KEY_W * 2);
-        done.setText("done");
+        done.setText(password ? "join" : "done");
         done.setOnClickListener(v -> listener.done());
         label();
         last = rows.get(0).get(0);
@@ -101,11 +122,22 @@ final class SearchKeyboard extends LinearLayout {
     }
 
     private void label() {
-        String[] set = numbers ? NUMBERS : LETTERS;
+        String[] set = page == 1 ? NUMBERS : page == 2 ? SYMBOLS : LETTERS;
         for (int r = 0; r < set.length; r++)
-            for (int i = 0; i < set[r].length(); i++)
-                rows.get(r).get(i).setText(String.valueOf(set[r].charAt(i)));
-        mode.setText(numbers ? "abc" : "123");
+            for (int i = 0; i < set[r].length(); i++) {
+                char ch = set[r].charAt(i);
+                if (upper && page == 0) ch = Character.toUpperCase(ch);
+                rows.get(r).get(i).setText(String.valueOf(ch));
+            }
+        mode.setText(page == 0 ? "123" : page == 1 && password ? "#+=" : "abc");
+        if (shift != null) {
+            shift.setText(upper ? "⬆" : "⇧");
+            shift.setTextSize(18);
+        }
+    }
+
+    View first() {
+        return rows.get(0).get(0);
     }
 
     boolean owns(View v) {
@@ -120,7 +152,8 @@ final class SearchKeyboard extends LinearLayout {
 
     /** Forgets the last key, so the next opening starts at "q". */
     void reset() {
-        numbers = false;
+        page = 0;
+        upper = false;
         label();
         last = rows.get(0).get(0);
     }

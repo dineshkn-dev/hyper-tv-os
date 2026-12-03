@@ -99,7 +99,7 @@ public final class AmbientActivity extends Activity {
             replaceStories(latest);
             showStory(true);
         });
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        holdAwake();
         getWindow().getDecorView().setSystemUiVisibility(
                 View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                         | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
@@ -107,6 +107,22 @@ public final class AmbientActivity extends Activity {
                         | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                         | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
         showStory(false);
+    }
+
+    /** Keeps the screen on while watching, but lets an unattended TV sleep. */
+    private static final long AWAKE_MS = 30L * 60L * 1000L;
+    private final Runnable letSleep = () ->
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+
+    private void holdAwake() {
+        handler.removeCallbacks(letSleep);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        handler.postDelayed(letSleep, AWAKE_MS);
+    }
+
+    @Override public void onUserInteraction() {
+        super.onUserInteraction();
+        holdAwake();
     }
 
     @Override protected void onResume() {

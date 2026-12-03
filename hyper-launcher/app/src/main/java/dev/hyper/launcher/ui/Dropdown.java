@@ -51,6 +51,12 @@ public final class Dropdown {
         return this;
     }
 
+    /** Runs once the panel has gone, however it was closed. */
+    public Dropdown onDismiss(Runnable r) {
+        dialog.setOnDismissListener(d -> r.run());
+        return this;
+    }
+
     public Dropdown focus(View v) {
         initial = v;
         return this;

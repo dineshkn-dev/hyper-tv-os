@@ -12,6 +12,8 @@ final class Prefs {
     static final String CONTINUE = "continueWatching";
     static final String SECONDS = "clockSeconds";
     static final String WEATHER = "homeWeather";
+    static final String HOME_LABELS = "homeAppLabels";
+    static final String APPS_LABELS = "appsTabLabels";
 
     private Prefs() {}
 

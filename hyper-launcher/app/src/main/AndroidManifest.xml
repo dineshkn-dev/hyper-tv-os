@@ -10,6 +10,8 @@
     <!-- Read connectivity state for the network UI -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Joining a network chosen in the Wi-Fi menu -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <!-- Needed by Android 12+ to read the SSID and scan networks in Settings -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Lets the Optimize button sweep cached background apps (normal permission) -->
