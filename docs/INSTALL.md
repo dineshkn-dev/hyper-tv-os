@@ -1,4 +1,4 @@
-# Installing Hyper Home TV
+# Installing Hyper TV OS
 
 ## Before you start
 
@@ -10,7 +10,7 @@
 
 ```sh
 adb connect <tv-ip>:5555          # accept the prompt on the TV
-adb -s <tv-ip>:5555 install -r hyper-home-tv-<version>.apk
+adb -s <tv-ip>:5555 install -r hyper-tv-os-<version>.apk
 adb -s <tv-ip>:5555 shell am start -n dev.hyper.launcher/.HomeActivity
 ```
 
@@ -24,7 +24,7 @@ Copy the APK to a USB drive or send it with a file-transfer app, allow **Install
 adb -s <tv-ip>:5555 shell cmd package set-home-activity dev.hyper.launcher/.HomeActivity
 ```
 
-If the Home button still opens the stock launcher (common on Google TV), disable it. Check that Hyper Home TV opens correctly **first**.
+If the Home button still opens the stock launcher (common on Google TV), disable it. Check that Hyper TV OS opens correctly **first**.
 
 ```sh
 # TCL / Google TV
@@ -41,7 +41,7 @@ adb -s <tv-ip>:5555 shell pm enable com.google.android.tungsten.setupwraith
 adb -s <tv-ip>:5555 shell cmd package set-home-activity com.google.android.apps.tv.launcherx
 ```
 
-Do this **before** uninstalling Hyper Home TV.
+Do this **before** uninstalling Hyper TV OS.
 
 ## Optional permissions
 

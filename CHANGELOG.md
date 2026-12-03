@@ -2,9 +2,9 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org).
 
-## [2.0.0] - 2026-12-03
+## [2.1.0] - 2026-12-03
 
-A complete redesign.
+A complete redesign, under a new name.
 
 ### Added
 - Cinematic Home with Home, Apps and Search as tabs under a frosted top bar
@@ -16,6 +16,7 @@ A complete redesign.
 - New optimizer animation, two-pane Settings and a live performance monitor
 
 ### Changed
+- Renamed from Hyper Home TV to Hyper TV OS. The application ID is unchanged, so 1.0.0 installs upgrade in place
 - Smoother focus movement and lighter rendering throughout
 - The optimizer no longer allocates memory to force other apps out
 
@@ -30,5 +31,5 @@ A complete redesign.
 
 First public release.
 
-[2.0.0]: https://github.com/dineshkn-dev/hyper-home-tv/releases/tag/v2.0.0
-[1.0.0]: https://github.com/dineshkn-dev/hyper-home-tv/releases/tag/v1.0.0
+[2.1.0]: https://github.com/dineshkn-dev/hyper-tv-os/releases/tag/v2.1.0
+[1.0.0]: https://github.com/dineshkn-dev/hyper-tv-os/releases/tag/v1.0.0

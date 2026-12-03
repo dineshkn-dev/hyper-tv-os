@@ -2,12 +2,12 @@
 
 Releases are signed on the maintainer's machine; the signing key is never committed or uploaded.
 
-1. Bump `versionCode` and `versionName` in `hyper-launcher/app/build.gradle`.
+1. Bump `versionCode` and `versionName` in `hyper-tv-os/app/build.gradle`.
 2. Add a section for the version to `CHANGELOG.md`.
 3. Commit, push to `main`, and wait for CI to pass.
 4. Run `scripts/release.sh`. Add paths of extra files (such as recordings) as arguments to attach them.
 
-The script needs `hyper-launcher/keystore.properties`:
+The script needs `hyper-tv-os/keystore.properties`:
 
 ```properties
 storeFile=hyper-release.keystore

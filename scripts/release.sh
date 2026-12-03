@@ -9,18 +9,18 @@ CERT=e33479b3518ee374c5b4a022d145af7ad2673b6c2e08778d7b2141be0948fe60
 git fetch -q origin main
 [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || { echo "HEAD differs from origin/main."; exit 1; }
 
-version=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' hyper-launcher/app/build.gradle)
+version=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' hyper-tv-os/app/build.gradle)
 notes=$(awk -v v="## [$version]" 'index($0, v)==1 {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md)
 [ -n "$notes" ] || { echo "CHANGELOG.md has no section for $version."; exit 1; }
 
-(cd hyper-launcher && ./gradlew clean lintRelease assembleRelease)
+(cd hyper-tv-os && ./gradlew clean lintRelease assembleRelease)
 
 signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort | tail -1)
 out=$(mktemp -d)
-apk="$out/hyper-home-tv-$version.apk"
-cp hyper-launcher/app/build/outputs/apk/release/app-release.apk "$apk"
+apk="$out/hyper-tv-os-$version.apk"
+cp hyper-tv-os/app/build/outputs/apk/release/app-release.apk "$apk"
 "$signer" verify --print-certs "$apk" | grep -qi "$CERT" || { echo "Wrong signing certificate."; exit 1; }
 (cd "$out" && shasum -a 256 "$(basename "$apk")" > SHA256SUMS.txt)
 
 gh release create "v$version" "$apk" "$out/SHA256SUMS.txt" "$@" \
-    --target "$(git rev-parse HEAD)" --title "Hyper Home TV $version" --notes "$notes" --latest
+    --target "$(git rev-parse HEAD)" --title "Hyper TV OS $version" --notes "$notes" --latest

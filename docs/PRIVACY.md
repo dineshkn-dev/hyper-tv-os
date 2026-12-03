@@ -1,6 +1,6 @@
 # Privacy
 
-Hyper Home TV has no telemetry, analytics, crash reporting, advertising or accounts. The project runs no server.
+Hyper TV OS has no telemetry, analytics, crash reporting, advertising or accounts. The project runs no server.
 
 ## Network use
 

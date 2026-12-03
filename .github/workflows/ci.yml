@@ -19,11 +19,11 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v6
       - name: Lint and build
-        working-directory: hyper-launcher
+        working-directory: hyper-tv-os
         run: ./gradlew lintRelease assembleTv
       - name: Check companion tool
         run: python3 -m py_compile web/server.py
       - uses: actions/upload-artifact@v7
         with:
-          name: hyper-home-tv-debug-signed
-          path: hyper-launcher/app/build/outputs/apk/tv/app-tv.apk
+          name: hyper-tv-os-debug-signed
+          path: hyper-tv-os/app/build/outputs/apk/tv/app-tv.apk

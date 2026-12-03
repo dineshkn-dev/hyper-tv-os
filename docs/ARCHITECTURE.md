@@ -1,6 +1,6 @@
 # Architecture
 
-Java and Android framework APIs only. Views are built in code. All paths are under `hyper-launcher/app/src/main/java/dev/hyper/launcher/`.
+Java and Android framework APIs only. Views are built in code. All paths are under `hyper-tv-os/app/src/main/java/dev/hyper/launcher/`.
 
 | Area | Main classes |
 |---|---|

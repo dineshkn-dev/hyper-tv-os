@@ -9,7 +9,7 @@ Open an issue with the matching template. Include the TV model, Android version 
 ## Making a change
 
 1. For anything larger than a small fix, open an issue first.
-2. Build with `cd hyper-launcher && ./gradlew lintRelease assembleTv`.
+2. Build with `cd hyper-tv-os && ./gradlew lintRelease assembleTv`.
 3. Test on a real TV with the remote: every screen must be reachable and escapable with the D-pad and Back.
 4. Keep the pull request focused, and add a screenshot or recording for visible changes.
 

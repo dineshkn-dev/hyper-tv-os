@@ -173,7 +173,7 @@ final class VoiceInput {
             case SpeechRecognizer.ERROR_AUDIO:
                 return "The microphone isn't available";
             case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:
-                return "Allow the microphone for Hyper OS and Speech Services";
+                return "Allow the microphone for Hyper TV OS and Speech Services";
             case SpeechRecognizer.ERROR_RECOGNIZER_BUSY:
                 return "Speech service is busy. Try again";
             default:

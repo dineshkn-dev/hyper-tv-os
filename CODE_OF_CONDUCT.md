@@ -12,4 +12,4 @@ Harassment, insults, discrimination, sexual attention, publishing someone's priv
 
 ## Enforcement
 
-The maintainer may edit or remove contributions and block participants who break these rules. To report a problem privately, use [private vulnerability reporting](https://github.com/dineshkn-dev/hyper-home-tv/security/advisories/new) and mark the report "Conduct", or use GitHub's [report abuse](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) tools.
+The maintainer may edit or remove contributions and block participants who break these rules. To report a problem privately, use [private vulnerability reporting](https://github.com/dineshkn-dev/hyper-tv-os/security/advisories/new) and mark the report "Conduct", or use GitHub's [report abuse](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) tools.

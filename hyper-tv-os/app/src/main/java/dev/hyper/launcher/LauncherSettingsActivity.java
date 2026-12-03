@@ -102,7 +102,7 @@ public final class LauncherSettingsActivity extends Activity {
         category(side, R.drawable.ic_settings, "System");
         category(side, R.drawable.ic_bolt, "Performance");
         side.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 1f));
-        TextView version = Ui.text(this, "Hyper OS " + version(), 11, Ui.FAINT);
+        TextView version = Ui.text(this, "Hyper TV OS " + version(), 11, Ui.FAINT);
         version.setPadding(dp(14), 0, 0, 0);
         side.addView(version);
         return side;
@@ -442,7 +442,7 @@ public final class LauncherSettingsActivity extends Activity {
     private void chooseDelay(TextView value) {
         if (!Settings.System.canWrite(this)) {
             HyperToast.show(this, R.drawable.ic_info,
-                    "Allow Hyper OS to modify system settings first");
+                    "Allow Hyper TV OS to modify system settings first");
             AppActions.open(this, new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,
                     Uri.parse("package:" + getPackageName())));
             return;

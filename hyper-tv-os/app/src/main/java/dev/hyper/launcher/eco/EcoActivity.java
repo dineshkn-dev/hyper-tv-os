@@ -101,8 +101,8 @@ public final class EcoActivity extends Activity {
         column.addView(globe, new LinearLayout.LayoutParams(dp(230), dp(230)));
         column.addView(strong("See your screen time and its footprint", 22), at(-2, -2, 10));
         TextView text = Ui.text(this,
-                "Android needs your OK for Hyper OS to read app usage. "
-                        + "It stays on this TV.\nOn the next screen choose Hyper OS and switch it on.",
+                "Android needs your OK for Hyper TV OS to read app usage. "
+                        + "It stays on this TV.\nOn the next screen choose Hyper TV OS and switch it on.",
                 13, SOFT);
         text.setGravity(Gravity.CENTER);
         text.setLineSpacing(dp(4), 1f);

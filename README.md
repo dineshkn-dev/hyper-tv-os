@@ -1,18 +1,18 @@
 <div align="center">
 
-<img src="docs/icon.png" width="96" alt="Hyper Home TV icon">
+<img src="docs/icon.png" width="96" alt="Hyper TV OS icon">
 
-# Hyper Home TV
+# Hyper TV OS
 
 **A fast, cinematic, ad-free launcher for Android TV and Google TV.**
 
-[![Latest release](https://img.shields.io/github/v/release/dineshkn-dev/hyper-home-tv?style=flat&color=5B9DFF)](https://github.com/dineshkn-dev/hyper-home-tv/releases/latest)
-[![CI](https://github.com/dineshkn-dev/hyper-home-tv/actions/workflows/ci.yml/badge.svg)](https://github.com/dineshkn-dev/hyper-home-tv/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/dineshkn-dev/hyper-tv-os?style=flat&color=5B9DFF)](https://github.com/dineshkn-dev/hyper-tv-os/releases/latest)
+[![CI](https://github.com/dineshkn-dev/hyper-tv-os/actions/workflows/ci.yml/badge.svg)](https://github.com/dineshkn-dev/hyper-tv-os/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-8A94AA?style=flat)](LICENSE)
 ![Android TV 8.0+](https://img.shields.io/badge/Android%20TV-8.0%2B-3DDC84?style=flat&logo=android&logoColor=white)
 ![No ads, no analytics](https://img.shields.io/badge/ads%20%C2%B7%20analytics-none-success?style=flat)
 
-[**Download**](https://github.com/dineshkn-dev/hyper-home-tv/releases/latest) ·
+[**Download**](https://github.com/dineshkn-dev/hyper-tv-os/releases/latest) ·
 [Install guide](docs/INSTALL.md) ·
 [Privacy](docs/PRIVACY.md) ·
 [Build](#build-from-source) ·
@@ -22,7 +22,7 @@
 
 </div>
 
-Stock TV launchers are billboards. Hyper Home TV shows your apps and unfinished shows, and nothing you didn't ask for: no sponsored rows, no account, no tracking. It is plain Java on Android framework APIs, with **no third-party libraries**, and the download is under 1 MB.
+Stock TV launchers are billboards. Hyper TV OS shows your apps and unfinished shows, and nothing you didn't ask for: no sponsored rows, no account, no tracking. It is plain Java on Android framework APIs, with **no third-party libraries**, and the download is under 1 MB.
 
 ## Screenshots
 
@@ -44,7 +44,7 @@ Stock TV launchers are billboards. Hyper Home TV shows your apps and unfinished 
 |:---:|:---:|:---:|
 | <img src="docs/media/weather.gif" width="270" alt="Weather skies changing"> | <img src="docs/media/eco.gif" width="270" alt="Rotating globe on the Eco dashboard"> | <img src="docs/media/optimizer.gif" width="270" alt="Optimizer animation"> |
 
-Full-quality recordings are attached to the [latest release](https://github.com/dineshkn-dev/hyper-home-tv/releases/latest).
+Full-quality recordings are attached to the [latest release](https://github.com/dineshkn-dev/hyper-tv-os/releases/latest).
 
 <sub>Captured on a TCL Google TV. The city name and screen-time figures are sample data.</sub>
 
@@ -64,12 +64,12 @@ Full-quality recordings are attached to the [latest release](https://github.com/
 
 ## Install
 
-1. Download `hyper-home-tv-<version>.apk` from the [latest release](https://github.com/dineshkn-dev/hyper-home-tv/releases/latest).
+1. Download `hyper-tv-os-<version>.apk` from the [latest release](https://github.com/dineshkn-dev/hyper-tv-os/releases/latest).
 2. Turn on network debugging on the TV, then install from your computer:
 
 ```sh
 adb connect <tv-ip>:5555
-adb -s <tv-ip>:5555 install -r hyper-home-tv-<version>.apk
+adb -s <tv-ip>:5555 install -r hyper-tv-os-<version>.apk
 adb -s <tv-ip>:5555 shell cmd package set-home-activity dev.hyper.launcher/.HomeActivity
 ```
 
@@ -91,7 +91,7 @@ No telemetry, crash reporting, analytics, ads or sign-in. The network is used fo
 Needs JDK 17 and the Android SDK (platform 34).
 
 ```sh
-cd hyper-launcher
+cd hyper-tv-os
 ./gradlew assembleTv      # optimized, debug-signed: app/build/outputs/apk/tv/
 ```
 
