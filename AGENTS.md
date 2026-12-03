@@ -25,6 +25,10 @@ adb -s "$TV" exec-out screencap -p > /tmp/shot.png   # verify visually
 - To make it the default home: `adb -s "$TV" shell pm disable-user com.google.android.apps.tv.launcherx` (or equivalent stock launcher) then `cmd package set-home-activity dev.hyper.launcher/.HomeActivity`.
 - Rollback on a TCL/Google TV: `pm enable com.google.android.apps.tv.launcherx com.google.android.tungsten.setupwraith && pm set-home-activity com.google.android.apps.tv.launcherx`
 
+## Releasing
+
+See `docs/RELEASING.md`. Never commit the keystore or `keystore.properties`.
+
 ## TV cleanup reference
 
 - `web/server.py` ships a curated INFO table classifying TCL/Google TV packages as remove / optional / critical — useful for debloating any TCL Realtek-based TV.

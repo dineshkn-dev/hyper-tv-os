@@ -1,0 +1,31 @@
+# Privacy
+
+Hyper Home TV has no telemetry, analytics, crash reporting, advertising or accounts. The project runs no server.
+
+## Network use
+
+| Feature | What is contacted | What they can see |
+|---|---|---|
+| Weather (can be turned off) | [ipwho.is](https://ipwho.is), then [Open-Meteo](https://open-meteo.com) | Your IP address, and the approximate coordinates derived from it |
+| Hyper News screensaver | RSS feeds and images from publishers such as BBC, The Hindu, The Verge and TechCrunch | Your IP address and the requests |
+| Continue Watching artwork | The image address supplied by the app that added the item | Your IP address and the request |
+| Voice search | The speech service installed on the TV, which may work on the device or online | Governed by that service's own policy |
+
+## Data kept on the TV
+
+Pinned apps and preferences, the last forecast, and, if you allow usage access, daily screen-time totals for the last seven days. Android backup is disabled for the app. Uninstalling removes it all.
+
+## Permissions
+
+| Permission | Why |
+|---|---|
+| `INTERNET` | The network features above |
+| `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Network status and details |
+| `ACCESS_FINE_LOCATION` | Android requires it to read Wi-Fi names. The app does not read your GPS position |
+| `CHANGE_WIFI_STATE` | Joining a network from the Wi-Fi menu |
+| `RECORD_AUDIO` | Voice search, requested on first use |
+| `READ_TV_LISTINGS` | The Continue Watching row |
+| `PACKAGE_USAGE_STATS` | The Eco dashboard, only if you allow it |
+| `WRITE_SETTINGS` | Changing the screensaver start delay |
+| `REQUEST_DELETE_PACKAGES` | Uninstall from the app menu (Android still asks you to confirm) |
+| `KILL_BACKGROUND_PROCESSES`, `QUERY_ALL_PACKAGES` | The optimizer and app list |

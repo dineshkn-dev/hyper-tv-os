@@ -1,0 +1,10 @@
+name: Device report
+description: Tell us how it runs on your TV
+labels: [device]
+body:
+  - type: input
+    attributes: {label: TV model and Android version}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: What works and what does not, description: "Home button, Wi-Fi switching, voice search, weather, smoothness"}
+    validations: {required: true}

@@ -1,0 +1,15 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    attributes: {label: What happened, description: "What you did, what you expected and what you saw."}
+    validations: {required: true}
+  - type: input
+    attributes: {label: TV model and Android version}
+    validations: {required: true}
+  - type: input
+    attributes: {label: App version, description: "Shown in the corner of Settings."}
+    validations: {required: true}
+  - type: textarea
+    attributes: {label: Logs or screenshots, description: "Remove network names, IP addresses and personal information first."}
