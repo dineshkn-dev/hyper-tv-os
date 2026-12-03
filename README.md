@@ -33,12 +33,15 @@ No account. No ads. No tracking. No analytics.
 
 - **Cinematic Home**: full-screen artwork follows focus, with Continue Watching (optional) and your pinned apps
 - **Home, Apps and Search as tabs**: they switch in place under a frosted top bar
+- **App library**: a dock of favourites above a grid of everything else, with optional labels
 - **Search**: an on-demand QWERTY keyboard, plus voice search through the TV's speech service
 - **App options**: hold OK to open, move, pin, inspect or uninstall
-- **At a glance**: weather and air quality, network details and a calendar as dropdowns
+- **Wi-Fi menu**: see nearby networks and switch between them from the top bar
+- **At a glance**: weather and air quality, and a calendar, as dropdowns
 - **Memory optimizer**: closes background apps, with a full-screen animation
 - **Hyper News**: an ambient news screensaver
-- **Settings**: only the launcher's own preferences
+- **Settings**: only the launcher's own preferences, in a two-pane layout
+- **Performance monitor**: the launcher's processor and memory use, live, with the TV's heat status
 
 ## Install on your TV
 
@@ -83,7 +86,8 @@ No telemetry, crash reporting, analytics SDKs, ads or sign-in. The app uses the 
 |---|---|
 | `INTERNET` | The network features above |
 | `ACCESS_NETWORK_STATE` / `ACCESS_WIFI_STATE` | Network status and details |
-| `ACCESS_FINE_LOCATION` | Required by Android to read the connected Wi-Fi name |
+| `ACCESS_FINE_LOCATION` | Required by Android to read Wi-Fi names |
+| `CHANGE_WIFI_STATE` | Joining a network from the Wi-Fi menu |
 | `RECORD_AUDIO` | Voice search, asked the first time you use the microphone |
 | `READ_TV_LISTINGS` | The Continue Watching row |
 | `WRITE_SETTINGS` | Changing the screensaver start delay |
@@ -91,6 +95,8 @@ No telemetry, crash reporting, analytics SDKs, ads or sign-in. The app uses the 
 | `KILL_BACKGROUND_PROCESSES` / `QUERY_ALL_PACKAGES` | The memory optimizer |
 
 ## Build from source
+
+The app deliberately targets Android 9 (API 28), which is what allows it to switch Wi-Fi directly. It is meant to be sideloaded.
 
 ```sh
 cd hyper-launcher
