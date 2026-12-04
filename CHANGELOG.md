@@ -2,6 +2,15 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org).
 
+## [2.6.0] - 2026-12-04
+
+### Added
+- Cameras: live view of a CP Plus, Dahua or Hikvision-style recorder on your own network, four at a time or full screen, opened straight from a camera button in the top bar. The password is encrypted on the TV, and addresses outside your network are refused
+- A guided camera setup page, and Settings, System switches for hiding the camera button and editing or removing the recorder
+- Saved recorder details are kept across restarts and updates
+- Optional HD camera grid using the main streams, falling back per camera to the sub stream; each picture is labelled HD or SD
+- The live view keeps the screen on, and reconnects a camera whose picture freezes
+
 ## [2.5.1] - 2026-12-04
 
 ### Fixed

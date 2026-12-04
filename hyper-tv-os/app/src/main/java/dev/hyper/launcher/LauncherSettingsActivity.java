@@ -290,6 +290,20 @@ public final class LauncherSettingsActivity extends Activity {
         add("Check for updates", "Get the latest release now.",
                 SettingsRow.disclosure(this, current, R.drawable.ic_chevron_right),
                 () -> checkNow(current));
+        group("CAMERAS");
+        toggle("Camera button", "In the top bar, opening your cameras live.",
+                dev.hyper.launcher.cameras.CameraStore.SHOWN, true, null);
+        toggle("HD camera grid", "Sharper four-camera view. Cameras the TV can't manage stay SD.",
+                dev.hyper.launcher.cameras.CameraStore.HD_GRID, false, null);
+        TextView recorder = value("");
+        Runnable linked = () -> recorder.setText(
+                dev.hyper.launcher.cameras.CameraStore.configured(this) ? "Connected" : "Set up");
+        linked.run();
+        refreshers.add(linked);
+        add("Camera recorder", "Address, sign-in and number of cameras.",
+                SettingsRow.disclosure(this, recorder, R.drawable.ic_chevron_right),
+                () -> startActivity(new Intent(this,
+                        dev.hyper.launcher.cameras.CameraSetupActivity.class)));
         group("MAINTENANCE");
         add("Optimize memory", "Close background apps to free memory.",
                 SettingsRow.disclosure(this, null, R.drawable.ic_chevron_right),

@@ -78,6 +78,7 @@ Full-quality recordings are attached to the [2.1.0](https://github.com/dineshkn-
 | **Weather** | Hourly and weekly forecast and air quality over an animated sky; choose your town if the automatic guess is wrong |
 | **TV settings** | One shortcut from the launcher's Settings to the TV's own |
 | **Wi-Fi menu** | See nearby networks and switch between them from the top bar |
+| **Cameras** | Live view of your home recorder, four at a time or full screen, one press from the top bar |
 | **Eco dashboard** | Screen time by day and app, with an estimate of the electricity and CO₂ behind it |
 | **Optimizer** | Closes background apps |
 | **Hyper News** | An ambient news screensaver |
@@ -101,6 +102,21 @@ On many Google TV devices the stock launcher also has to be disabled. The [insta
 Hyper TV OS checks this repository's releases about every 12 hours, and when the TV starts or wakes. Only release builds update themselves. You can be reminded tomorrow, skip a version, or turn checks off.
 
 Android asks you to confirm each install. To skip that, switch on **Hyper updates** under the TV's *Device Preferences → Accessibility* (menu names vary). This optional accessibility service listens only to Android's package installer and presses Install only just after Hyper has started its own update.
+
+## Cameras
+
+Press the camera button in the top bar. The first time, it asks for your recorder's address, a view-only username and its password; after that it opens the live view directly. The four-camera view uses the lighter sub streams; **HD camera grid** under **Settings, System, Cameras** asks for the main streams instead, and any camera the TV can't manage stays on its sub stream. Each tile is labelled HD or SD. In the live view, OK shows one camera full screen and Menu (or holding OK) opens setup. **Settings, System, Cameras** can hide the button or edit and remove the recorder. While the live view is open, the app keeps the screen on and holds off the screensaver, and a frozen picture reconnects by itself. A sleep timer or automatic power-off set in the TV's own settings can still switch it off. There is no PIN, so anyone using the TV can open the cameras.
+
+On the recorder:
+
+- Enable RTSP (usually port 554) with digest authentication.
+- Create a user that is only allowed to watch live video.
+- Set the video streams, at least the sub stream, to H.264 and turn off Smart Codec / H.264+.
+- For a quick start, set the I-frame interval to one or two seconds.
+
+- Works with recorders that offer RTSP with digest sign-in at CP Plus / Dahua or Hikvision-style addresses, in H.264 (H.265 is passed to the TV's decoder but is untested). Picture only, no sound.
+- Only addresses on your own network, or a private VPN, are accepted. Video is not encrypted in transit, so don't forward the recorder's ports on your router.
+- Live view works with a real CP Plus recorder; most testing used the stand-in in [`scripts/fake_dvr.py`](scripts/fake_dvr.py). The HD grid, long unattended viewing and H.265 are not yet verified.
 
 ## Compatibility and known limits
 

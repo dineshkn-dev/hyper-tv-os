@@ -33,7 +33,7 @@ final class HomeTopBar extends LinearLayout {
     private final List<View> navItems = new ArrayList<>(), statusItems = new ArrayList<>();
 
     private final Activity activity;
-    private final TextView home, weather, network, eco;
+    private final TextView home, weather, network, eco, cameras;
     private final SteadyClock clock;
     private final TextClock date;
     private final List<View> items = new ArrayList<>();
@@ -57,6 +57,9 @@ final class HomeTopBar extends LinearLayout {
         eco = status("", () -> open(dev.hyper.launcher.eco.EcoActivity.class));
         Ui.setIcon(eco, R.drawable.ic_leaf, false);
         eco.setContentDescription("Screen time and eco");
+        cameras = status("", () -> open(dev.hyper.launcher.cameras.CamerasActivity.class));
+        Ui.setIcon(cameras, R.drawable.ic_camera, false);
+        cameras.setContentDescription("Cameras");
         TextView boost = status("", () -> OptimizeOverlay.run(a, null));
         Ui.setIcon(boost, R.drawable.ic_bolt, false);
         boost.setContentDescription("Optimize memory");
@@ -117,6 +120,8 @@ final class HomeTopBar extends LinearLayout {
         clock.setFormat24Hour(seconds ? "H:mm:ss" : "H:mm");
         fixClockWidth(seconds);
         eco.setVisibility(Prefs.of(activity).getBoolean(Prefs.ECO, true) ? VISIBLE : GONE);
+        cameras.setVisibility(Prefs.of(activity)
+                .getBoolean(dev.hyper.launcher.cameras.CameraStore.SHOWN, true) ? VISIBLE : GONE);
         updateNetwork();
         updateWeather();
     }

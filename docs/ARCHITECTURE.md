@@ -12,6 +12,7 @@ Java and Android framework APIs only. Views are built in code. All paths are und
 | Eco dashboard | `eco/`: `UsageRepository`, `Carbon` (every assumption and its source), views |
 | Settings and performance | `LauncherSettingsActivity`, `PerformancePage`, `PerformanceSampler` |
 | Self-update and first-launch setup | `update/`, `SetupActivity` |
+| Cameras | `cameras/`: encrypted settings, a small RTSP client feeding the hardware decoder |
 | Screensaver | `ambient/` (data, domain, UI) |
 | Shared views | `ui/` |
 

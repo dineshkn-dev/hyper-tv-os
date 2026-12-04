@@ -16,6 +16,10 @@ Hyper TV OS has no telemetry, analytics, crash reporting, advertising or account
 
 Pinned apps and preferences, the last forecast, and, if you allow usage access, daily screen-time totals for the last seven days. Android backup is disabled for the app. Uninstalling removes it all.
 
+## Cameras
+
+If you set up cameras, the recorder's address and username are stored on the TV, and its password is encrypted with a key held in Android's keystore. They stay across restarts and updates until you remove the recorder, clear the app's data or uninstall it. The TV connects only to that recorder, on your own network, and only while the Cameras screen or its setup is open. "Find on this network" tries the video port (554) on the other addresses of your local network. Nothing is recorded or sent anywhere else.
+
 ## Permissions
 
 | Permission | Why |

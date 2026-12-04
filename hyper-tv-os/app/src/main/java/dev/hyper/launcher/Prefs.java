@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /** Launcher preference file and keys. */
-final class Prefs {
+public final class Prefs {
 
     static final String CONTINUE = "continueWatching";
     static final String SECONDS = "clockSeconds";
@@ -18,7 +18,7 @@ final class Prefs {
 
     private Prefs() {}
 
-    static SharedPreferences of(Context c) {
+    public static SharedPreferences of(Context c) {
         return c.getSharedPreferences("hyper", Context.MODE_PRIVATE);
     }
 

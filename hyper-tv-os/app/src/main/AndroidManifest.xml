@@ -81,6 +81,16 @@
             android:exported="false" />
 
         <activity
+            android:name=".cameras.CamerasActivity"
+            android:exported="false"
+            android:excludeFromRecents="true" />
+
+        <activity
+            android:name=".cameras.CameraSetupActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustPan" />
+
+        <activity
             android:name=".SetupActivity"
             android:exported="false" />
 
