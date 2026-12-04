@@ -105,7 +105,7 @@ Android asks you to confirm each install. To skip that, switch on **Hyper update
 ## Compatibility and known limits
 
 - Android TV / Google TV on Android 8.0 or newer. Tested on two devices: a TCL Google TV running Android 14 and a Xiaomi TV running Android 11. Reports from other TVs are very welcome.
-- Silent updating has been verified on the Xiaomi TV after waking from standby, not after a full restart or on the TCL. On the Xiaomi, its Live TV screen can show for about half a minute after the install before Home returns.
+- Silent updating has been verified on the Xiaomi TV after waking from standby, not after a full restart or on the TCL. On the Xiaomi, its Live TV screen shows for some seconds after waking before the update check begins, and again briefly after the install before Home returns.
 - Switching Wi-Fi networks and recovering from a wrong password have had little real-world testing, as has voice search transcription.
 - The app targets API 28 on purpose, because newer targets are not allowed to switch Wi-Fi. It is meant to be sideloaded and is not suitable for Google Play.
 - Eco figures are estimates built from assumptions you can read in the app, not meter readings. Prices are shown in rupees.
