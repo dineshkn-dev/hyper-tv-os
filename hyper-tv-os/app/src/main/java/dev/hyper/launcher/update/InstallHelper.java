@@ -77,6 +77,8 @@ public final class InstallHelper extends AccessibilityService {
 
     @Override protected void onServiceConnected() {
         running = this;
+        // The system reconnects us right after an update, and lets us open Home.
+        Updates.returnHome(this);
     }
 
     @Override public boolean onUnbind(android.content.Intent intent) {

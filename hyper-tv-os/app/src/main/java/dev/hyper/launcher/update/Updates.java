@@ -24,6 +24,8 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
 
+import dev.hyper.launcher.HomeActivity;
+
 /**
  * Self-update from the project's GitHub releases. A new release is downloaded
  * and checked in the background. It is installed when the user chooses, or when
@@ -210,6 +212,38 @@ public final class Updates {
         if (before.isEmpty()) return null;
         clear(c);
         return now;
+    }
+
+    private static final long RETURN_MS = 3 * 60 * 1000L;
+
+    /**
+     * Installing closes the app, and some TVs then show whatever was behind it.
+     * Just after Hyper has updated itself, this brings Home back. Safe to call
+     * more than once; {@link #returned} ends it.
+     */
+    @SuppressWarnings("deprecation")
+    static void returnHome(Context c) {
+        try {
+            PackageInfo me = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
+            long age = System.currentTimeMillis() - me.lastUpdateTime;
+            if (age < 0 || age > RETURN_MS
+                    || me.lastUpdateTime == prefs(c).getLong("updateReturned", 0)
+                    || !c.getPackageName().equals(c.getPackageManager()
+                            .getInstallerPackageName(c.getPackageName()))) return;
+            c.startActivity(new Intent(c, HomeActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Exception e) {
+            android.util.Log.w("HyperUpdate", "Could not reopen Home", e);
+        }
+    }
+
+    /** Home is on screen, so there is nothing left to bring back. */
+    public static void returned(Context c) {
+        try {
+            prefs(c).edit().putLong("updateReturned", c.getPackageManager()
+                    .getPackageInfo(c.getPackageName(), 0).lastUpdateTime).apply();
+        } catch (Exception ignored) {
+        }
     }
 
     /** Hands the APK to Android's installer, which asks the user to confirm. */

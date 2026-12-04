@@ -2,6 +2,11 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org).
 
+## [2.5.1] - 2026-12-04
+
+### Fixed
+- Home reopens straight after Hyper updates itself, instead of leaving whatever the TV had behind it, such as Live TV with no signal
+
 ## [2.5.0] - 2026-12-04
 
 ### Changed
