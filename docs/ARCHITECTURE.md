@@ -11,6 +11,7 @@ Java and Android framework APIs only. Views are built in code. All paths are und
 | Weather | `weather/`: repository, forecast model, `SkyView`, `ForecastStrip` |
 | Eco dashboard | `eco/`: `UsageRepository`, `Carbon` (every assumption and its source), views |
 | Settings and performance | `LauncherSettingsActivity`, `PerformancePage`, `PerformanceSampler` |
+| Self-update and first-launch setup | `update/`, `SetupActivity` |
 | Screensaver | `ambient/` (data, domain, UI) |
 | Shared views | `ui/` |
 

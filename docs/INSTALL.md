@@ -47,6 +47,8 @@ Do this **before** uninstalling Hyper TV OS.
 
 | For | How |
 |---|---|
+| Updates | Allow installs from Hyper TV OS on the setup screen |
+| Updates without a confirmation (optional) | Switch on **Hyper updates** in the TV's Accessibility settings |
 | Eco dashboard | Allow usage access when the dashboard asks, or `adb shell appops set dev.hyper.launcher GET_USAGE_STATS allow` |
 | Wi-Fi names | Allow location when the Wi-Fi menu asks |
 | Voice search | Allow the microphone the first time you use it |
