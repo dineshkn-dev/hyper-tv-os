@@ -181,6 +181,9 @@ public final class LauncherSettingsActivity extends Activity {
 
     private void homePage() {
         title("Home screen", "What appears when you press the Home button.");
+        group("WHEN THE TV WAKES");
+        toggle("Open Home", "Whatever was on before. Needs Hyper switched on in Accessibility.",
+                Prefs.WAKE_HOME, true, null);
         group("CONTENT");
         toggle("Continue watching", "Unfinished shows and films from your apps.",
                 Prefs.CONTINUE, false, null);

@@ -3,5 +3,5 @@
     <string name="app_name">Hyper TV OS</string>
     <string name="ambient_news_screensaver">Hyper News</string>
     <string name="install_helper">Hyper updates</string>
-    <string name="install_helper_about">Presses Install for Hyper TV OS\'s own updates, behind a progress screen. It can see only Android\'s installer.</string>
+    <string name="install_helper_about">Presses Install for Hyper TV OS\'s own updates, behind a progress screen, and opens Home when the TV wakes. It can see only Android\'s installer.</string>
 </resources>

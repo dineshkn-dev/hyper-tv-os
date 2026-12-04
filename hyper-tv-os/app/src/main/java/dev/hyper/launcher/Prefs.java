@@ -9,6 +9,8 @@ import java.util.Set;
 /** Launcher preference file and keys. */
 public final class Prefs {
 
+    /** Whether waking the TV should land on Home. Needs the accessibility helper. */
+    public static final String WAKE_HOME = "homeOnWake";
     static final String CONTINUE = "continueWatching";
     static final String SECONDS = "clockSeconds";
     static final String WEATHER = "homeWeather";

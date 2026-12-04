@@ -103,6 +103,8 @@ Hyper TV OS checks this repository's releases about every 12 hours, and when the
 
 Android asks you to confirm each install. To skip that, switch on **Hyper updates** under the TV's *Device Preferences → Accessibility* (menu names vary). This optional accessibility service listens only to Android's package installer and presses Install only just after Hyper has started its own update.
 
+With it on, the TV also lands on Hyper's Home when it wakes, whatever was showing before. Switch that off under **Settings, Home screen, Open Home**. Without the helper, Android doesn't reliably let an app do this.
+
 ## Cameras
 
 Press the camera button in the top bar. The first time, it asks for your recorder's address, a view-only username and its password; after that it opens the live view directly. The four-camera view uses the lighter sub streams; **HD camera grid** under **Settings, System, Cameras** asks for the main streams instead, and any camera the TV can't manage stays on its sub stream. Each tile is labelled HD or SD. In the live view, OK shows one camera full screen and Menu (or holding OK) opens setup. **Settings, System, Cameras** can hide the button or edit and remove the recorder. While the live view is open, the app keeps the screen on and holds off the screensaver, and a frozen picture reconnects by itself. A sleep timer or automatic power-off set in the TV's own settings can still switch it off. There is no PIN, so anyone using the TV can open the cameras.

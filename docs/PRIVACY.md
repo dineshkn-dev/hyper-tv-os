@@ -33,6 +33,6 @@ If you set up cameras, the recorder's address and username are stored on the TV,
 | `PACKAGE_USAGE_STATS` | The Eco dashboard, only if you allow it |
 | `WRITE_SETTINGS` | Changing the screensaver start delay |
 | `REQUEST_INSTALL_PACKAGES` | Installing updates of this app, after you allow it and confirm |
-| Accessibility service (optional, off by default) | Pressing Install for this app's own updates. It receives events from Android's package installer only |
+| Accessibility service (optional, off by default) | Pressing Install for this app's own updates, and pressing Home when the TV wakes (can be switched off). It receives events from Android's package installer only |
 | `REQUEST_DELETE_PACKAGES` | Uninstall from the app menu (Android still asks you to confirm) |
 | `KILL_BACKGROUND_PROCESSES`, `QUERY_ALL_PACKAGES` | The optimizer and app list |

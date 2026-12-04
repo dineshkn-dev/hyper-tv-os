@@ -2,6 +2,11 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org).
 
+## [2.7.0] - 2026-12-04
+
+### Added
+- With the optional helper on, waking or starting the TV lands on Home; a Home screen switch turns this off
+
 ## [2.6.0] - 2026-12-04
 
 ### Added

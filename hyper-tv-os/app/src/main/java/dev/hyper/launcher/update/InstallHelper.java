@@ -3,6 +3,9 @@ package dev.hyper.launcher.update;
 import android.accessibilityservice.AccessibilityService;
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.IntentFilter;
+import android.content.Intent;
+import android.content.BroadcastReceiver;
 import android.graphics.PixelFormat;
 import android.os.Handler;
 import android.os.Looper;
@@ -19,13 +22,15 @@ import android.widget.TextView;
 
 import java.util.List;
 
+import dev.hyper.launcher.Prefs;
 import dev.hyper.launcher.R;
 import dev.hyper.launcher.ui.Ui;
 
 /**
- * Optional accessibility service that confirms Android's install dialog for this
- * app's own updates, behind a progress screen. It sees only the system installer,
- * and acts only for a short while after Hyper itself has started an update.
+ * Optional accessibility service. It confirms Android's install dialog for this
+ * app's own updates, behind a progress screen, and presses Home when the TV
+ * wakes. It sees only the system installer, and acts on it only for a short
+ * while after Hyper itself has started an update.
  */
 public final class InstallHelper extends AccessibilityService {
 
@@ -47,6 +52,17 @@ public final class InstallHelper extends AccessibilityService {
     private View cover;
     private final Runnable look = this::confirm;
     private final Runnable uncover = this::stop;
+    private final Runnable home = this::goHome;
+    private final BroadcastReceiver power = new BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) {
+            if (Intent.ACTION_SCREEN_ON.equals(i.getAction())) homeSoon();
+            else MAIN.removeCallbacks(home);
+        }
+    };
+    private boolean watching;
+    /** Some TVs switch to their own input a few seconds after waking. */
+    private static final long[] HOME_AFTER_MS = {300, 5_000};
+    private static final long JUST_BOOTED_MS = 2 * 60_000L;
 
     /** Whether the user has switched the helper on. */
     public static boolean enabled(Context c) {
@@ -79,9 +95,30 @@ public final class InstallHelper extends AccessibilityService {
         running = this;
         // The system reconnects us right after an update, and lets us open Home.
         Updates.returnHome(this);
+        if (!watching) {
+            IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_ON);
+            filter.addAction(Intent.ACTION_SCREEN_OFF);
+            registerReceiver(power, filter);
+            watching = true;
+        }
+        if (SystemClock.elapsedRealtime() < JUST_BOOTED_MS) homeSoon();
+    }
+
+    private void homeSoon() {
+        MAIN.removeCallbacks(home);
+        for (long after : HOME_AFTER_MS) MAIN.postDelayed(home, after);
+    }
+
+    private void goHome() {
+        // Never over an update being installed.
+        if (cover == null && Prefs.of(this).getBoolean(Prefs.WAKE_HOME, true))
+            performGlobalAction(GLOBAL_ACTION_HOME);
     }
 
     @Override public boolean onUnbind(android.content.Intent intent) {
+        MAIN.removeCallbacks(home);
+        if (watching) unregisterReceiver(power);
+        watching = false;
         stop();
         running = null;
         return false;
