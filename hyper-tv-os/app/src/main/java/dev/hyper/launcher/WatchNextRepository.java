@@ -77,6 +77,8 @@ final class WatchNextRepository {
                     TvContract.WatchNextPrograms.COLUMN_SEARCHABLE);
 
             Set<String> seen = new HashSet<>();
+            // Many entries share an app: read its name and artwork only once.
+            java.util.Map<String, Object[]> apps = new java.util.HashMap<>();
             while (c.moveToNext()) {
                 int browsable = browsableIdx < 0 || c.isNull(browsableIdx)
                         ? 1 : c.getInt(browsableIdx);
@@ -108,13 +110,21 @@ final class WatchNextRepository {
                 CharSequence appLabel = pkg;
                 Drawable appIcon = null, appBanner = null;
                 if (!pkg.isEmpty()) {
-                    try {
-                        ApplicationInfo ai = ctx.getPackageManager()
-                                .getApplicationInfo(pkg, 0);
-                        appLabel = ctx.getPackageManager().getApplicationLabel(ai);
-                        appIcon = ctx.getPackageManager().getApplicationIcon(ai);
-                        appBanner = ctx.getPackageManager().getApplicationBanner(ai);
-                    } catch (Exception ignored) {}
+                    Object[] known = apps.get(pkg);
+                    if (known == null) {
+                        known = new Object[]{pkg, null, null};
+                        try {
+                            ApplicationInfo ai = ctx.getPackageManager()
+                                    .getApplicationInfo(pkg, 0);
+                            known[0] = ctx.getPackageManager().getApplicationLabel(ai);
+                            known[1] = ctx.getPackageManager().getApplicationIcon(ai);
+                            known[2] = ctx.getPackageManager().getApplicationBanner(ai);
+                        } catch (Exception ignored) {}
+                        apps.put(pkg, known);
+                    }
+                    appLabel = (CharSequence) known[0];
+                    appIcon = (Drawable) known[1];
+                    appBanner = (Drawable) known[2];
                 }
 
                 String label = appLabel == null ? pkg : appLabel.toString();

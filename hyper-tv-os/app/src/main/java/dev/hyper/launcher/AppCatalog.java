@@ -17,8 +17,28 @@ final class AppCatalog {
 
     private AppCatalog() {}
 
-    static List<AppEntry> launchable(Context ctx) {
+    private static List<AppEntry> cached;
+    private static String cachedLocale;
+    private static int sequence;
+
+    /**
+     * Every launchable app. Reading labels and artwork is slow on old TVs, so the
+     * answer is kept until Android reports that some package changed.
+     */
+    static synchronized List<AppEntry> launchable(Context ctx) {
         PackageManager pm = ctx.getPackageManager();
+        String locale = java.util.Locale.getDefault().toString();
+        // Null means nothing was installed, removed, updated or disabled since.
+        android.content.pm.ChangedPackages changed = pm.getChangedPackages(sequence);
+        if (changed != null) sequence = changed.getSequenceNumber();
+        if (cached == null || changed != null || !locale.equals(cachedLocale)) {
+            cached = read(ctx, pm);
+            cachedLocale = locale;
+        }
+        return new ArrayList<>(cached);
+    }
+
+    private static List<AppEntry> read(Context ctx, PackageManager pm) {
         Map<String, AppEntry> found = new LinkedHashMap<>();
         addCategory(pm, found, Intent.CATEGORY_LEANBACK_LAUNCHER);
         addCategory(pm, found, Intent.CATEGORY_LAUNCHER);

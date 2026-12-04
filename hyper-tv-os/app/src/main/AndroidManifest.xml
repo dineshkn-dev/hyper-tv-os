@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <!-- Lets us trigger the system uninstall confirmation for user apps -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Installing the launcher's own updates; the user must allow it and confirm each one -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- Read connectivity state for the network UI -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -79,6 +81,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".SetupActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".LauncherSettingsActivity"
             android:exported="false" />
 
@@ -86,6 +92,27 @@
             android:name=".ambient.ui.AmbientActivity"
             android:exported="true"
             android:screenOrientation="landscape" />
+
+        <service
+            android:name=".update.UpdateJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Off until the user switches it on in Android's accessibility settings -->
+        <service
+            android:name=".update.InstallHelper"
+            android:exported="false"
+            android:label="@string/install_helper"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/install_helper" />
+        </service>
+        <receiver
+            android:name=".update.InstallReceiver"
+            android:exported="false" />
 
         <service
             android:name=".ambient.ui.AmbientDreamService"

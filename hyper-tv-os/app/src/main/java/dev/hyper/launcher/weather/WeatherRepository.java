@@ -5,14 +5,17 @@ import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Forecast and air quality for the TV's approximate location, cached on disk so
@@ -21,6 +24,8 @@ import java.util.List;
 public final class WeatherRepository {
 
     private static final long TTL_MS = 30 * 60 * 1000L;
+    /** Older than this, a forecast misleads more than it helps. */
+    private static final long EXPIRY_MS = 6 * 60 * 60 * 1000L;
     private static boolean loading;
     private static final List<Runnable> waiting = new ArrayList<>();
 
@@ -30,11 +35,63 @@ public final class WeatherRepository {
         return c.getSharedPreferences("weather", Context.MODE_PRIVATE);
     }
 
+    /** A place the user can pick for the forecast. */
+    static final class Place {
+        final String name, label;
+        final double latitude, longitude;
+        Place(String name, String label, double latitude, double longitude) {
+            this.name = name;
+            this.label = label;
+            this.latitude = latitude;
+            this.longitude = longitude;
+        }
+    }
+
+    /** Places matching a typed name. Blocking: call off the main thread. */
+    static List<Place> search(String query) throws Exception {
+        JSONObject answer = get("https://geocoding-api.open-meteo.com/v1/search?count=6"
+                + "&language=en&name=" + URLEncoder.encode(query, "UTF-8"));
+        List<Place> out = new ArrayList<>();
+        JSONArray results = answer.optJSONArray("results");
+        for (int i = 0; results != null && i < results.length(); i++) {
+            JSONObject r = results.getJSONObject(i);
+            StringBuilder label = new StringBuilder(r.getString("name"));
+            for (String key : new String[]{"admin2", "admin1", "country"}) {
+                String part = r.optString(key, "");
+                if (!part.isEmpty() && label.indexOf(part) < 0) label.append(", ").append(part);
+            }
+            out.add(new Place(r.getString("name"), label.toString(),
+                    r.getDouble("latitude"), r.getDouble("longitude")));
+        }
+        return out;
+    }
+
+    /** The chosen place's name, or null while the location is automatic. */
+    public static String chosenCity(Context c) {
+        return store(c).getString("manualName", null);
+    }
+
+    static void use(Context c, Place p) {
+        forget(store(c).edit()
+                .putString("manualName", p.name)
+                .putString("manualAt", "latitude=" + p.latitude + "&longitude=" + p.longitude));
+    }
+
+    static void useAutomatic(Context c) {
+        forget(store(c).edit().remove("manualName").remove("manualAt"));
+    }
+
+    /** Drops the old place's forecast so the next refresh fetches at once. */
+    private static void forget(SharedPreferences.Editor edit) {
+        edit.remove("weather").remove("air").remove("city").remove("at").apply();
+    }
+
     public static Forecast cached(Context c) {
         SharedPreferences p = store(c);
         try {
             String weather = p.getString("weather", null);
-            if (weather == null) return null;
+            long age = System.currentTimeMillis() - updatedAt(c);
+            if (weather == null || age > EXPIRY_MS) return null;
             String air = p.getString("air", null);
             return Forecast.parse(p.getString("city", "Local"), new JSONObject(weather),
                     air == null ? null : new JSONObject(air));
@@ -61,11 +118,17 @@ public final class WeatherRepository {
         Handler main = new Handler(Looper.getMainLooper());
         new Thread(() -> {
             try {
-                JSONObject place = get("https://ipwho.is/");
-                if (!place.optBoolean("success", false))
-                    throw new IllegalStateException("location");
-                String at = "latitude=" + place.getDouble("latitude")
-                        + "&longitude=" + place.getDouble("longitude");
+                String chosen = store(c).getString("manualAt", null);
+                String city = store(c).getString("manualName", "Local");
+                String at = chosen;
+                if (at == null) {
+                    JSONObject place = get("https://ipwho.is/");
+                    if (!place.optBoolean("success", false))
+                        throw new IllegalStateException("location");
+                    city = place.optString("city", "Local");
+                    at = "latitude=" + place.getDouble("latitude")
+                            + "&longitude=" + place.getDouble("longitude");
+                }
                 JSONObject weather = get("https://api.open-meteo.com/v1/forecast?" + at
                         + "&current=temperature_2m,apparent_temperature,relative_humidity_2m,"
                         + "wind_speed_10m,wind_direction_10m,surface_pressure,weather_code,is_day"
@@ -75,7 +138,7 @@ public final class WeatherRepository {
                         + "precipitation_probability_max,uv_index_max,sunrise,sunset"
                         + "&forecast_days=7&timezone=auto");
                 SharedPreferences.Editor edit = store(c).edit()
-                        .putString("city", place.optString("city", "Local"))
+                        .putString("city", city)
                         .putString("weather", weather.toString())
                         .putLong("at", System.currentTimeMillis());
                 try {
@@ -85,7 +148,8 @@ public final class WeatherRepository {
                 } catch (Exception noAir) {
                     edit.remove("air");
                 }
-                edit.apply();
+                // The place may have been changed while this was loading.
+                if (Objects.equals(chosen, store(c).getString("manualAt", null))) edit.apply();
             } catch (Exception ignored) {
                 // Offline: keep showing the last forecast.
             }

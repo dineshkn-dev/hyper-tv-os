@@ -20,4 +20,6 @@ It refuses to publish if the working tree is dirty or the APK is not signed with
 
 **Back up the keystore.** Without it, existing installs can never be updated.
 
+Installed TVs pick a release up within about 12 hours and offer it to the user. They look for the latest release's `hyper-tv-os-<version>.apk` and `SHA256SUMS.txt`, so keep those names. Only release-signed installs can update; the debug-signed `tv` build cannot.
+
 Set `GRADLE=gradle` to build with an installed Gradle instead of the wrapper.

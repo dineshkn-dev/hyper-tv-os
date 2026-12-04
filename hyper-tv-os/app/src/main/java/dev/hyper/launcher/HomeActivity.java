@@ -17,6 +17,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +25,9 @@ import java.util.List;
 import dev.hyper.launcher.ui.AppCard;
 import dev.hyper.launcher.ui.BarGlass;
 import dev.hyper.launcher.ui.Ui;
+import dev.hyper.launcher.update.UpdatePrompt;
+import dev.hyper.launcher.update.UpdateScreen;
+import dev.hyper.launcher.update.Updates;
 
 /**
  * Cinematic home: the focused item's artwork fills the screen, with the
@@ -58,6 +62,17 @@ public final class HomeActivity extends Activity {
     private static final long SETTLE_MS = 350;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable refresh = this::reload;
+    /** How often Home looks for a newly downloaded update to announce. */
+    private static final long OFFER_MS = 6_000;
+    private TextView updateBanner;
+    private final BroadcastReceiver screenOff = new BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) {
+            Updates.slept(c);
+        }
+    };
+    private final Runnable offerUpdate = this::offerUpdate;
+    /** Apps publish progress while Home is showing: pick it up as it happens. */
+    private android.database.ContentObserver watching;
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             topBar.updateWeather();
@@ -86,6 +101,7 @@ public final class HomeActivity extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         Housekeeping.run(this);
+        Updates.schedule(this);
         FrameLayout root = new FrameLayout(this);
         Ui.unclip(root);
         backdrop = new Backdrop(this);
@@ -127,6 +143,19 @@ public final class HomeActivity extends Activity {
                 openTab(index);
             }
         });
+        updateBanner = Ui.pill(this, "", Ui.SMOKE);
+        Ui.setIcon(updateBanner, R.drawable.ic_info, true);
+        updateBanner.setVisibility(View.GONE);
+        updateBanner.setOnClickListener(v -> {
+            Updates.Ready update = Updates.ready(this);
+            if (update != null) UpdatePrompt.show(this, update);
+        });
+        FrameLayout.LayoutParams banner = new FrameLayout.LayoutParams(
+                -2, Ui.dp(this, 36), android.view.Gravity.TOP | android.view.Gravity.END);
+        banner.topMargin = Ui.dp(this, 84);
+        banner.setMarginEnd(Ui.dp(this, 44));
+        root.addView(updateBanner, banner);
+        registerReceiver(screenOff, new IntentFilter(Intent.ACTION_SCREEN_OFF));
         setContentView(root);
         getWindow().setBackgroundDrawable(null);
         // One highlight follows focus along the top bar.
@@ -199,6 +228,7 @@ public final class HomeActivity extends Activity {
                 .setInterpolator(Ui.EASE)
                 .withEndAction(() -> to.animate().setStartDelay(0)).start();
         tabs[index].visible(true);
+        offerUpdate();
         glass.select(topBar.tab(index));
         // Off Home the artwork recedes so the page reads on near-black.
         // Home shows artwork in full, Apps a colour ambience, Search stays quiet.
@@ -230,8 +260,61 @@ public final class HomeActivity extends Activity {
         topBar.refresh();
         tabs[tab].resumed();
         handler.postDelayed(tick, 10_000L);
+        watching = new android.database.ContentObserver(handler) {
+            @Override public void onChange(boolean self) {
+                // Players write often: gather a burst into one reload.
+                handler.removeCallbacks(refresh);
+                handler.postDelayed(refresh, 1_000);
+            }
+        };
+        try {
+            getContentResolver().registerContentObserver(
+                    android.media.tv.TvContract.WatchNextPrograms.CONTENT_URI, true, watching);
+        } catch (SecurityException withoutAccess) {
+            // The next return to Home still reloads.
+        }
         // Let the return transition finish before competing with it for the CPU.
         handler.postDelayed(refresh, SETTLE_MS);
+        String updated = Updates.justUpdated(this);
+        if (updated != null)
+            HyperToast.show(this, R.drawable.ic_check, "Updated to Hyper TV OS " + updated);
+        // First launch asks for access before anything else competes for the screen.
+        if (SetupActivity.needed(this)) startActivity(new Intent(this, SetupActivity.class));
+        else if (Updates.poweredOn(this)) UpdateScreen.start(this);
+        else if (Updates.due(this)) checkForUpdate();
+        offerUpdate();
+    }
+
+    private void checkForUpdate() {
+        Context app = getApplicationContext();
+        new Thread(() -> {
+            try {
+                Updates.check(app);
+            } catch (Exception e) {
+                android.util.Log.w("HyperUpdate", "Check failed", e);
+            }
+        }, "update-check").start();
+    }
+
+    /** Announces a downloaded update with a banner on Home; never interrupts. */
+    private void offerUpdate() {
+        handler.removeCallbacks(offerUpdate);
+        Updates.Ready update = Updates.ready(this);
+        boolean show = tab == 0 && Updates.shouldPrompt(this, update);
+        if (show) updateBanner.setText("Update " + update.version + " available");
+        if (!show && updateBanner.isFocused()) topBar.tab(tab).requestFocus();
+        updateBanner.setVisibility(show ? View.VISIBLE : View.GONE);
+        handler.postDelayed(offerUpdate, OFFER_MS);
+    }
+
+    @Override public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        if (level >= TRIM_MEMORY_UI_HIDDEN) Backdrop.release();
+    }
+
+    @Override protected void onDestroy() {
+        unregisterReceiver(screenOff);
+        super.onDestroy();
     }
 
     @Override protected void onPause() {
@@ -242,8 +325,10 @@ public final class HomeActivity extends Activity {
         }
         handler.removeCallbacks(tick);
         handler.removeCallbacks(refresh);
+        handler.removeCallbacks(offerUpdate);
         tabs[tab].paused();
         unregisterReceiver(packages);
+        getContentResolver().unregisterContentObserver(watching);
         getSystemService(ConnectivityManager.class).unregisterNetworkCallback(network);
     }
 
@@ -315,6 +400,11 @@ public final class HomeActivity extends Activity {
                 searchTab.bind(apps, pinned, next);
                 topBar.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
                 HomeCache.save(this, pinned, next);
+                // Backgrounds are then already on the TV when a card takes focus.
+                List<String> art = new ArrayList<>();
+                for (WatchNextItem i : next.subList(0, Math.min(12, next.size())))
+                    if (!i.imageUri.isEmpty()) art.add(LargerArt.of(i.imageUri));
+                BitmapLoader.prefetch(this, art);
             });
         }, "home-loader").start();
     }
@@ -372,15 +462,22 @@ public final class HomeActivity extends Activity {
     private void bindContinue(List<WatchNextItem> next) {
         continueRow.clear();
         continueRow.setVisibility(next.isEmpty() ? View.GONE : View.VISIBLE);
-        for (WatchNextItem item : next) {
+        for (int n = 0; n < next.size(); n++) {
+            WatchNextItem item = next.get(n);
+            int at = n;
+            if (n < 2) backdrop.prepare(artKey(item), item.imageUri);
             AppCard card = WatchCard.create(this,
                     HomeRow.cardWidth(this, HomeRow.WATCH_PER_SCREEN), item);
             card.setOnClickListener(v -> resume(item));
             continueRow.add(watchKey(item), card, () -> {
                 hero.show("Resume", item.title, item.meta, item.description);
-                homeArt = () -> backdrop.show(watchKey(item) + item.imageUri, item.imageUri,
+                homeArt = () -> backdrop.show(artKey(item), item.imageUri,
                         item.appBanner != null ? item.appBanner : item.appIcon);
                 homeArt.run();
+                // Have the neighbours ready before the D-pad reaches them.
+                for (int to : new int[]{at + 1, at - 1, at + 2})
+                    if (to >= 0 && to < next.size())
+                        backdrop.prepare(artKey(next.get(to)), next.get(to).imageUri);
             });
         }
     }
@@ -424,6 +521,10 @@ public final class HomeActivity extends Activity {
     /** Part of the app row's signature, so changing the setting rebuilds it. */
     private String labelState() {
         return homeLabels() ? "labelled:" : "plain:";
+    }
+
+    private static String artKey(WatchNextItem i) {
+        return watchKey(i) + i.imageUri;
     }
 
     private static String watchKey(WatchNextItem i) {
@@ -532,11 +633,17 @@ public final class HomeActivity extends Activity {
         List<View> bar = topBar.focusables();
         int at = bar.indexOf(focus);
         View next = null;
-        if (at >= 0) {
+        boolean banner = updateBanner.getVisibility() == View.VISIBLE;
+        if (focus == updateBanner) {
+            if (code == KeyEvent.KEYCODE_DPAD_UP) next = topBar.tab(tab);
+            else if (code == KeyEvent.KEYCODE_DPAD_DOWN) tabs[tab].enter();
+        } else if (at >= 0) {
             lastTop = focus;
             if (code == KeyEvent.KEYCODE_DPAD_LEFT && at > 0) next = bar.get(at - 1);
             else if (code == KeyEvent.KEYCODE_DPAD_RIGHT && at + 1 < bar.size())
                 next = bar.get(at + 1);
+            else if (code == KeyEvent.KEYCODE_DPAD_DOWN && banner && wantedTab == 0
+                    && tab == 0) next = updateBanner;
             else if (code == KeyEvent.KEYCODE_DPAD_DOWN) {
                 // Settle on the page being previewed before stepping into it.
                 show(wantedTab);

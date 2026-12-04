@@ -14,6 +14,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
 
+import dev.hyper.launcher.ui.SteadyClock;
 import dev.hyper.launcher.ui.Ui;
 import dev.hyper.launcher.weather.Forecast;
 import dev.hyper.launcher.weather.WeatherRepository;
@@ -33,7 +34,8 @@ final class HomeTopBar extends LinearLayout {
 
     private final Activity activity;
     private final TextView home, weather, network, eco;
-    private final TextClock clock, date;
+    private final SteadyClock clock;
+    private final TextClock date;
     private final List<View> items = new ArrayList<>();
 
     HomeTopBar(Activity a) {
@@ -72,11 +74,14 @@ final class HomeTopBar extends LinearLayout {
         time.setPadding(Ui.dp(a, 12), Ui.dp(a, 3), Ui.dp(a, 12), Ui.dp(a, 3));
         time.setFocusable(true);
         time.setClickable(true);
-        clock = new TextClock(a);
+        clock = new SteadyClock(a);
         clock.setTextSize(18);
         clock.setTextColor(Ui.TEXT);
         clock.setIncludeFontPadding(false);
+        // A fixed box with equal-width digits, so ticking never moves anything.
+        clock.setSingleLine(true);
         date = new TextClock(a);
+        date.setGravity(Gravity.END);
         date.setFormat12Hour("EEE, d MMM");
         date.setFormat24Hour("EEE, d MMM");
         date.setTextSize(10);
@@ -110,9 +115,20 @@ final class HomeTopBar extends LinearLayout {
         boolean seconds = Prefs.of(activity).getBoolean(Prefs.SECONDS, false);
         clock.setFormat12Hour(seconds ? "h:mm:ss a" : "h:mm a");
         clock.setFormat24Hour(seconds ? "H:mm:ss" : "H:mm");
+        fixClockWidth(seconds);
         eco.setVisibility(Prefs.of(activity).getBoolean(Prefs.ECO, true) ? VISIBLE : GONE);
         updateNetwork();
         updateWeather();
+    }
+
+    /** Reserves room for the widest time the current format can show. */
+    private void fixClockWidth(boolean seconds) {
+        String digits = seconds ? "00:00:00" : "00:00";
+        float widest = clock.widthOf(digits);
+        if (!android.text.format.DateFormat.is24HourFormat(activity))
+            for (String half : new java.text.DateFormatSymbols().getAmPmStrings())
+                widest = Math.max(widest, clock.widthOf(digits + " " + half));
+        clock.setWidth((int) Math.ceil(widest) + Ui.dp(activity, 2));
     }
 
     void updateNetwork() {

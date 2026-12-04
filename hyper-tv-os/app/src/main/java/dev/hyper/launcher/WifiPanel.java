@@ -28,6 +28,9 @@ import dev.hyper.launcher.ui.Ui;
 final class WifiPanel {
 
     private static final int OTHERS = 12;
+    private static final int REQ_LOCATION = 43;
+    private static final String LOCATION = android.Manifest.permission.ACCESS_FINE_LOCATION;
+    private static boolean asked;
 
     private final Activity activity;
     private final View anchor;
@@ -47,7 +50,23 @@ final class WifiPanel {
     };
 
     static void show(Activity a, View anchor) {
+        // Android hides network names, including the current one, without it.
+        if (!allowed(a) && !asked) {
+            asked = true;
+            askLocation(a);
+            return;
+        }
         new WifiPanel(a, anchor).open();
+    }
+
+    private static boolean allowed(Activity a) {
+        return a.checkSelfPermission(LOCATION)
+                == android.content.pm.PackageManager.PERMISSION_GRANTED;
+    }
+
+    private static void askLocation(Activity a) {
+        a.requestPermissions(new String[]{LOCATION,
+                android.Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_LOCATION);
     }
 
     private WifiPanel(Activity a, View anchor) {
@@ -163,6 +182,18 @@ final class WifiPanel {
         list.removeAllViews();
         if (networks == null) {
             note("Wi-Fi is turned off");
+            return;
+        }
+        if (!allowed(activity)) {
+            note("Allow location to see network names");
+            TextView allow = Ui.pill(activity, "Allow", Ui.GLASS);
+            allow.setOnClickListener(v -> {
+                panel.close();
+                askLocation(activity);
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+            lp.topMargin = dp(12);
+            list.addView(allow, lp);
             return;
         }
         if (networks.isEmpty()) {

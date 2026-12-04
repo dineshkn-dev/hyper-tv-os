@@ -2,6 +2,39 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org).
 
+## [2.5.0] - 2026-12-04
+
+### Changed
+- Faster returns to Home: the app list is kept until a package actually changes, Continue Watching updates as apps report progress, and its backgrounds are fetched ahead
+- A forecast more than six hours old is no longer shown as current
+
+### Fixed
+- Full-screen artwork for JioHotstar titles is fetched at 720p instead of stretching the card image
+- Backgrounds change much sooner: neighbouring titles are prepared ahead and recent ones kept ready
+- First launch asks for every permission on one setup screen, also reachable from Settings
+- The Wi-Fi menu asks for the location permission Android needs to show network names
+- The top bar no longer shifts as the clock ticks
+
+### Added
+- Optional install helper: an accessibility service, off by default, that confirms Android's dialog for this app's own updates behind a progress screen
+
+## [2.4.0] - 2026-12-04
+
+### Changed
+- When the TV starts or wakes, updates are checked for and installed with each step shown on screen. Android may still ask you to confirm
+- While the TV is on, an available update appears as a banner on Home instead of a pop-up
+
+## [2.3.0] - 2026-12-04
+
+### Added
+- Choose your own town for weather and air quality when the automatic location is wrong
+- A TV settings shortcut in the Settings sidebar
+
+## [2.2.0] - 2026-12-04
+
+### Added
+- In-app updates: new releases are found and downloaded in the background, shown with their notes, and installed only after you confirm. You can be reminded tomorrow, skip a version, or turn checks off in Settings
+
 ## [2.1.0] - 2026-12-03
 
 A complete redesign, under a new name.

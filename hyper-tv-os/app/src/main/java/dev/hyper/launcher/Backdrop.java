@@ -11,6 +11,7 @@ import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.util.LruCache;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
@@ -28,13 +29,20 @@ import dev.hyper.launcher.ui.Ui;
  */
 final class Backdrop extends FrameLayout {
 
-    private static final ExecutorService COMPOSER = Executors.newSingleThreadExecutor();
+    /** For the picture being waited on. */
+    private static final ExecutorService COMPOSER = Executors.newFixedThreadPool(2);
+    /** For pictures likely to be wanted next, never in the way of that one. */
+    private static final ExecutorService AHEAD = Executors.newSingleThreadExecutor();
+    /** Finished pictures, about 3.6 MB each: moving back and forth is then instant. */
+    private static final LruCache<String, Bitmap> READY = new LruCache<>(7);
+    private static final int WIDTH = 1280, HEIGHT = 720;
+    private static final long SETTLE_MS = 80, FADE_MS = 180;
 
     private final ImageView[] layers = new ImageView[2];
     /** Holds the artwork, so it can recede while this view stays opaque. */
     private final FrameLayout stage;
     private int front;
-    private int request;
+    private volatile int request;
     private String shown = "";
     private Runnable pending;
     private Runnable onSwap;
@@ -69,29 +77,63 @@ final class Backdrop extends FrameLayout {
         shown = key;
         int token = ++request;
         removeCallbacks(pending);
+        Bitmap ready = READY.get(key);
+        if (ready != null) {
+            swap(new BitmapDrawable(getResources(), ready));
+            return;
+        }
         // Debounced so holding a direction key doesn't decode every card passed.
         pending = () -> {
             // Drawables are read here, on the main thread; composing happens off it.
             int tint = dominant(fallback);
-            if (imageUri == null || imageUri.isEmpty()) {
-                compose(token, null, tint);
-                return;
-            }
-            BitmapLoader.load(getContext(), imageUri, 1280, 720, bmp -> {
-                if (token == request) compose(token, bmp, tint);
+            Context app = getContext().getApplicationContext();
+            COMPOSER.execute(() -> {
+                if (token != request) return;
+                Bitmap made = make(app, key, imageUri);
+                Bitmap result = made != null ? made : wash(tint);
+                // A wash standing in for art that failed isn't kept: try again next time.
+                if (made == null && empty(imageUri)) READY.put(key, result);
+                result.prepareToDraw();
+                post(() -> {
+                    if (token == request) swap(new BitmapDrawable(getResources(), result));
+                });
             });
         };
-        postDelayed(pending, 170);
+        postDelayed(pending, SETTLE_MS);
     }
 
-    private void compose(int token, Bitmap art, int tint) {
-        COMPOSER.execute(() -> {
-            Bitmap ready = art != null ? picture(art) : wash(tint);
-            ready.prepareToDraw();
-            post(() -> {
-                if (token == request) swap(new BitmapDrawable(getResources(), ready));
-            });
+    /** Composes artwork that is likely to be focused next. */
+    void prepare(String key, String imageUri) {
+        if (empty(imageUri) || READY.get(key) != null) return;
+        Context app = getContext().getApplicationContext();
+        AHEAD.execute(() -> {
+            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
+            if (READY.get(key) == null) make(app, key, imageUri);
         });
+    }
+
+    /** Loads, grades and remembers one picture. Off the main thread only. */
+    private static Bitmap make(Context app, String key, String imageUri) {
+        if (empty(imageUri)) return null;
+        String large = LargerArt.of(imageUri);
+        Bitmap art = BitmapLoader.read(app, large, WIDTH, HEIGHT);
+        // The bigger copy isn't there: use what the app supplied.
+        if (art == null && !large.equals(imageUri))
+            art = BitmapLoader.read(app, imageUri, WIDTH, HEIGHT);
+        if (art == null) return null;
+        Bitmap out = picture(art);
+        out.prepareToDraw();
+        READY.put(key, out);
+        return out;
+    }
+
+    /** Gives the memory back while something else, such as a film, is on screen. */
+    static void release() {
+        READY.evictAll();
+    }
+
+    private static boolean empty(String uri) {
+        return uri == null || uri.isEmpty();
     }
 
     private void swap(Drawable d) {
@@ -104,14 +146,14 @@ final class Backdrop extends FrameLayout {
         next.setAlpha(0f);
         next.bringToFront();
         // The old picture is dropped once covered, so it costs nothing at rest.
-        next.animate().alpha(1f).setDuration(300)
+        next.animate().alpha(1f).setDuration(FADE_MS)
                 .withEndAction(() -> old.setAlpha(0f)).start();
         front = back;
         if (onSwap != null) onSwap.run();
     }
 
     private static Bitmap picture(Bitmap source) {
-        Bitmap out = Bitmap.createBitmap(1280, 720, Bitmap.Config.ARGB_8888);
+        Bitmap out = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
         ColorMatrix m = new ColorMatrix();
         m.setSaturation(1.18f);
@@ -129,7 +171,7 @@ final class Backdrop extends FrameLayout {
         Rect from = new Rect((w - cropW) / 2, (h - cropH) / 2,
                 (w + cropW) / 2, (h + cropH) / 2);
         c.drawColor(Ui.BLACK);
-        c.drawBitmap(source, from, new Rect(0, 0, 1280, 720), p);
+        c.drawBitmap(source, from, new Rect(0, 0, WIDTH, HEIGHT), p);
         shade(c);
         out.setHasAlpha(false);
         return out;

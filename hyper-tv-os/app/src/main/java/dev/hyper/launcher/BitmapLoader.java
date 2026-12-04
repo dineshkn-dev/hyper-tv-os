@@ -61,6 +61,29 @@ final class BitmapLoader {
         });
     }
 
+    /** Decodes on the calling thread without keeping the result. */
+    static Bitmap read(Context ctx, String uri, int reqW, int reqH) {
+        return decode(ctx.getApplicationContext(), uri, reqW, reqH);
+    }
+
+    private static final ExecutorService AHEAD = Executors.newSingleThreadExecutor();
+
+    /**
+     * Fetches pictures to disk before they are asked for, one at a time. Nothing
+     * is decoded, and ones already there cost a file check. An address always
+     * names the same picture, so these never go stale: new art has a new address.
+     */
+    static void prefetch(Context ctx, java.util.List<String> uris) {
+        Context app = ctx.getApplicationContext();
+        AHEAD.execute(() -> {
+            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
+            for (String uri : uris) {
+                File f = diskFile(app, uri);
+                if (f != null && !f.exists()) bytes(app, uri);
+            }
+        });
+    }
+
     private static String key(String uri, int width) {
         return width + "|" + uri;
     }
@@ -94,6 +117,8 @@ final class BitmapLoader {
     private static byte[] bytes(Context ctx, String uri) {
         File f = diskFile(ctx, uri);
         if (f != null && f.exists()) {
+            // Recently used pictures are the last to be trimmed.
+            f.setLastModified(System.currentTimeMillis());
             try {
                 return java.nio.file.Files.readAllBytes(f.toPath());
             } catch (Exception ignored) {}
@@ -111,9 +136,12 @@ final class BitmapLoader {
             try {
                 File dir = f.getParentFile();
                 if (dir != null) dir.mkdirs();
-                try (FileOutputStream out = new FileOutputStream(f)) {
+                // Renamed into place, so another thread never reads half a picture.
+                File part = File.createTempFile("art", ".part", dir);
+                try (FileOutputStream out = new FileOutputStream(part)) {
                     out.write(data);
                 }
+                if (!part.renameTo(f)) part.delete();
             } catch (Exception ignored) {}
         }
         return data;

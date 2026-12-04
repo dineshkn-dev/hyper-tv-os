@@ -28,6 +28,11 @@ import dev.hyper.launcher.ui.SettingsRow;
 import dev.hyper.launcher.ui.SidebarItem;
 import dev.hyper.launcher.ui.Toggle;
 import dev.hyper.launcher.ui.Ui;
+import dev.hyper.launcher.update.InstallHelper;
+import dev.hyper.launcher.update.UpdatePrompt;
+import dev.hyper.launcher.update.Updates;
+import dev.hyper.launcher.weather.CityPicker;
+import dev.hyper.launcher.weather.WeatherRepository;
 
 /**
  * Launcher preferences: categories on the left, the chosen category's settings
@@ -37,6 +42,8 @@ public final class LauncherSettingsActivity extends Activity {
 
     private static final int[] TIMEOUTS = {60_000, 120_000, 300_000, 600_000,
             900_000, 1_800_000, 3_600_000};
+
+    private static final int PAGES = 5;
 
     private final List<SidebarItem> sidebar = new ArrayList<>();
     private final List<View> rows = new ArrayList<>();
@@ -102,6 +109,14 @@ public final class LauncherSettingsActivity extends Activity {
         category(side, R.drawable.ic_settings, "System");
         category(side, R.drawable.ic_bolt, "Performance");
         side.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 1f));
+        // A shortcut rather than a page: reachable from every category.
+        SidebarItem system = new SidebarItem(this, R.drawable.ic_display, "TV settings");
+        system.setOnClickListener(v ->
+                AppActions.open(this, new Intent(Settings.ACTION_SETTINGS)));
+        LinearLayout.LayoutParams shortcut = new LinearLayout.LayoutParams(-1, dp(42));
+        shortcut.bottomMargin = dp(12);
+        side.addView(system, shortcut);
+        sidebar.add(system);
         TextView version = Ui.text(this, "Hyper TV OS " + version(), 11, Ui.FAINT);
         version.setPadding(dp(14), 0, 0, 0);
         side.addView(version);
@@ -173,6 +188,13 @@ public final class LauncherSettingsActivity extends Activity {
         toggle("Weather and air quality",
                 "Local conditions, located approximately through your network.",
                 Prefs.WEATHER, true, null);
+        TextView city = value(cityName());
+        add("Weather location", "Set your town if the automatic guess is wrong.",
+                SettingsRow.disclosure(this, city, R.drawable.ic_chevron_right),
+                () -> CityPicker.show(this, () -> {
+                    city.setText(cityName());
+                    WeatherRepository.refresh(this, () -> { });
+                }));
         toggle("Clock seconds", "Show seconds beside the time.", Prefs.SECONDS, false, null);
         toggle("Eco dashboard", "Screen time and carbon estimate, behind the leaf button.",
                 Prefs.ECO, true, null);
@@ -252,10 +274,29 @@ public final class LauncherSettingsActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.topMargin = dp(14);
         page.addView(stats, lp);
+        group("UPDATES");
+        toggle("Check automatically",
+                "Installs when the TV starts; while it is on, shows a banner.",
+                Updates.AUTO, true, () -> Updates.schedule(this));
+        TextView helper = value("");
+        Runnable state = () -> helper.setText(InstallHelper.enabled(this) ? "On" : "Off");
+        state.run();
+        refreshers.add(state);
+        add("Install without asking",
+                "Device Preferences, Accessibility, Hyper updates.",
+                SettingsRow.disclosure(this, helper, R.drawable.ic_chevron_right),
+                () -> AppActions.open(this, new Intent(Settings.ACTION_SETTINGS)));
+        TextView current = value(Updates.installed(this));
+        add("Check for updates", "Get the latest release now.",
+                SettingsRow.disclosure(this, current, R.drawable.ic_chevron_right),
+                () -> checkNow(current));
         group("MAINTENANCE");
         add("Optimize memory", "Close background apps to free memory.",
                 SettingsRow.disclosure(this, null, R.drawable.ic_chevron_right),
                 () -> OptimizeOverlay.run(this, read));
+        add("Permissions", "What Hyper TV OS may use, and switches still off.",
+                SettingsRow.disclosure(this, null, R.drawable.ic_chevron_right),
+                () -> startActivity(new Intent(this, SetupActivity.class)));
         add("TV settings", "Picture, sound, network, accounts and everything else.",
                 SettingsRow.disclosure(this, null, R.drawable.ic_chevron_right),
                 () -> AppActions.open(this, new Intent(Settings.ACTION_SETTINGS)));
@@ -369,7 +410,8 @@ public final class LauncherSettingsActivity extends Activity {
         } else {
             int side = sidebar.indexOf(focus);
             if (side < 0) sidebar.get(open).requestFocus();
-            else if (code == KeyEvent.KEYCODE_DPAD_RIGHT) enterPage();
+            // The TV settings shortcut has no page of its own to step into.
+            else if (code == KeyEvent.KEYCODE_DPAD_RIGHT && side < PAGES) enterPage();
             else if (step != 0 && side + step >= 0 && side + step < sidebar.size())
                 sidebar.get(side + step).requestFocus();
         }
@@ -418,12 +460,34 @@ public final class LauncherSettingsActivity extends Activity {
                 fs.getAvailableBytes() / 1_000_000_000f);
     }
 
+    private String cityName() {
+        String chosen = WeatherRepository.chosenCity(this);
+        return chosen == null ? "Automatic" : chosen;
+    }
+
     private String version() {
         try {
             return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (Exception e) {
             return "";
         }
+    }
+
+    private void checkNow(TextView status) {
+        status.setText("Checking…");
+        android.content.Context app = getApplicationContext();
+        new Thread(() -> {
+            try {
+                Updates.Ready found = Updates.check(app);
+                runOnUiThread(() -> {
+                    status.setText(found == null ? "Up to date" : found.version + " ready");
+                    if (found != null) UpdatePrompt.show(this, found);
+                });
+            } catch (Exception e) {
+                android.util.Log.w("HyperUpdate", "Check failed", e);
+                runOnUiThread(() -> status.setText("Couldn't check"));
+            }
+        }, "update-check").start();
     }
 
     private int delay() {
