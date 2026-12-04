@@ -17,11 +17,8 @@ import java.util.List;
 final class VideoStream extends Thread {
 
     interface Listener {
-        /**
-         * A null message means pictures are showing, from the sub stream if
-         * {@code sub}. Called off the main thread.
-         */
-        void status(String message, boolean sub);
+        /** Null once pictures are showing. Called off the main thread. */
+        void status(String message);
     }
 
     private final Recorder recorder;
@@ -70,7 +67,7 @@ final class VideoStream extends Thread {
         long delay = 2_000;
         int misses = 0;
         while (!stopped) {
-            report("Connecting…");
+            listener.status("Connecting…");
             boolean playing = false;
             showing = false;
             try (RtspSession s = new RtspSession(recorder)) {
@@ -104,7 +101,7 @@ final class VideoStream extends Thread {
                     sub = true;
                     continue;
                 }
-                if (!stopped) report(e.getMessage());
+                if (!stopped) listener.status(e.getMessage());
                 return;
             } catch (IllegalArgumentException | IllegalStateException e) {
                 if (stopped) break;
@@ -112,11 +109,11 @@ final class VideoStream extends Thread {
                     sub = true;
                     continue;
                 }
-                report("The TV can't decode this stream right now");
+                listener.status("The TV can't decode this stream right now");
             } catch (IOException e) {
                 // A main stream that keeps dropping before any picture.
                 if (!sub && playing && !showing && ++misses >= 2) sub = true;
-                if (!stopped) report("No connection. Retrying…");
+                if (!stopped) listener.status("No connection. Retrying…");
             } finally {
                 release();
             }
@@ -127,10 +124,6 @@ final class VideoStream extends Thread {
             }
             delay = Math.min(30_000, delay * 2);
         }
-    }
-
-    private void report(String message) {
-        listener.status(message, sub);
     }
 
     private void reset() {
@@ -288,7 +281,7 @@ final class VideoStream extends Thread {
             lastPicture = System.nanoTime();
             if (!showing) {
                 showing = true;
-                report(null);
+                listener.status(null);
             }
         }
     }

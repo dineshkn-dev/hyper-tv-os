@@ -2,6 +2,11 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org).
 
+## [2.7.1] - 2026-12-04
+
+### Changed
+- Camera pictures no longer carry the app's own camera number or HD/SD label, which covered part of the view
+
 ## [2.7.0] - 2026-12-04
 
 ### Added
