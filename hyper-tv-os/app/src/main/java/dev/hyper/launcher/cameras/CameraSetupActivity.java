@@ -32,7 +32,7 @@ import dev.hyper.launcher.ui.Ui;
 public final class CameraSetupActivity extends Activity {
 
     static final String FROM_VIEWER = "fromViewer";
-    private static final int[] COUNTS = {1, 4, 8, 16};
+    private static final int[] COUNTS = {1, 4, 6, 8, 16};
     private static final int CARD = 0x0FFFFFFF, QUIET = 0xFF9C9CA3;
     private static final int GOOD = 0xFF32D74B, BAD = 0xFFFF6961;
 

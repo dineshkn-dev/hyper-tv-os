@@ -10,7 +10,9 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import dev.hyper.launcher.HyperToast;
 import dev.hyper.launcher.Prefs;
+import dev.hyper.launcher.R;
 import dev.hyper.launcher.ui.Ui;
 
 /**
@@ -19,11 +21,20 @@ import dev.hyper.launcher.ui.Ui;
  */
 public final class CamerasActivity extends Activity {
 
-    private static final int PER_PAGE = 4;
+    /** Four fill two by two, six three by two, more four by two. */
+    private int perPage() {
+        return channels <= 4 ? 4 : channels <= 6 ? 6 : 8;
+    }
+
+    private int columns() {
+        return perPage() / 2;
+    }
 
     private FrameLayout root;
     private Recorder recorder;
     private boolean hdGrid;
+    private int audioChannel;
+    private final java.util.List<CameraTile> tiles = new java.util.ArrayList<>();
     private int channels, page, single, focus = 1;
 
     @Override protected void onCreate(Bundle b) {
@@ -69,16 +80,25 @@ public final class CamerasActivity extends Activity {
 
     private void show() {
         root.removeAllViews();
+        tiles.clear();
         if (single > 0) {
             CameraTile tile = new CameraTile(this, recorder, single, false);
+            tiles.add(tile);
+            tile.setAudible(single == audioChannel);
             tile.setFocusable(true);
+            tile.setClickable(true);
+            tile.setOnLongClickListener(v -> {
+                toggleSound(tile);
+                return true;
+            });
             root.addView(tile);
             tile.requestFocus();
             tile.setForeground(null);
             return;
         }
-        page = (focus - 1) / PER_PAGE;
-        int pages = (channels + PER_PAGE - 1) / PER_PAGE;
+        int per = perPage(), across = columns();
+        page = (focus - 1) / per;
+        int pages = (channels + per - 1) / per;
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         int edge = Ui.dp(this, 20);
@@ -89,14 +109,25 @@ public final class CamerasActivity extends Activity {
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView hint = Ui.text(this, "OK: full screen   Menu or hold OK: setup", 10, Ui.FAINT);
+        TextView hint = Ui.text(this, "OK: full screen   Hold OK: sound", 10, Ui.FAINT);
         head.addView(hint);
-        column.addView(head, new LinearLayout.LayoutParams(-1, Ui.dp(this, 28)));
-        int first = page * PER_PAGE + 1;
+        sound = Ui.text(this, "", 11, Ui.WHITE);
+        Ui.setIcon(sound, R.drawable.ic_volume, true);
+        sound.setPadding(Ui.dp(this, 14), 0, 0, 0);
+        head.addView(sound);
+        TextView gear = Ui.pill(this, "Settings", Ui.GLASS);
+        Ui.setIcon(gear, R.drawable.ic_settings, true);
+        gear.setOnClickListener(v -> setup());
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(-2, -2);
+        gp.setMarginStart(Ui.dp(this, 14));
+        head.addView(gear, gp);
+        showSoundLabel();
+        column.addView(head, new LinearLayout.LayoutParams(-1, Ui.dp(this, 40)));
+        int first = page * per + 1;
         for (int r = 0; r < 2; r++) {
             LinearLayout row = new LinearLayout(this);
-            for (int i = 0; i < 2; i++) {
-                int channel = first + r * 2 + i;
+            for (int i = 0; i < across; i++) {
+                int channel = first + r * across + i;
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1);
                 lp.setMargins(Ui.dp(this, 3), Ui.dp(this, 3), Ui.dp(this, 3), Ui.dp(this, 3));
                 if (channel > channels) {
@@ -104,6 +135,8 @@ public final class CamerasActivity extends Activity {
                     continue;
                 }
                 CameraTile tile = new CameraTile(this, recorder, channel, !hdGrid);
+                tiles.add(tile);
+                tile.setAudible(channel == audioChannel);
                 tile.setId(100 + channel);
                 tile.setFocusable(true);
                 tile.setClickable(true);
@@ -112,7 +145,7 @@ public final class CamerasActivity extends Activity {
                     show();
                 });
                 tile.setOnLongClickListener(v -> {
-                    setup();
+                    toggleSound(tile);
                     return true;
                 });
                 tile.setOnFocusChangeListener((v, has) -> {
@@ -128,6 +161,25 @@ public final class CamerasActivity extends Activity {
             android.view.View v = column.findViewById(100 + wanted);
             if (v != null) v.requestFocus();
         });
+    }
+
+    private TextView sound;
+
+    private void showSoundLabel() {
+        if (sound == null) return;
+        sound.setVisibility(audioChannel > 0 ? android.view.View.VISIBLE : android.view.View.GONE);
+        sound.setText("Camera " + audioChannel);
+    }
+
+    /** Sound from one camera at a time; holding OK on it again turns it off. */
+    private void toggleSound(CameraTile tile) {
+        audioChannel = audioChannel == tile.channel() ? 0 : tile.channel();
+        for (CameraTile t : tiles) t.setAudible(t.channel() == audioChannel);
+        showSoundLabel();
+        String message = audioChannel == 0 ? "Sound off"
+                : tile.hasAudio() ? "Sound on, camera " + audioChannel
+                : "No sound in this camera's stream. Turn audio on for it on the recorder";
+        HyperToast.show(this, R.drawable.ic_volume, message);
     }
 
     private void setup() {
@@ -149,16 +201,17 @@ public final class CamerasActivity extends Activity {
                 return true;
             }
             // At the grid's edge, move to the neighbouring page.
-            int column = (focus - 1) % 2;
-            int next = right && column == 1 ? focus + PER_PAGE - 1
-                    : left && column == 0 ? focus - PER_PAGE + 1 : 0;
+            int per = perPage(), across = columns();
+            int column = ((focus - 1) % per) % across;
+            int next = right && column == across - 1 ? focus + per - across + 1
+                    : left && column == 0 ? focus - per + across - 1 : 0;
             if (next >= 1 && next <= channels) {
                 focus = next;
                 show();
                 return true;
             }
-            if (right && column == 1 && (page + 1) * PER_PAGE < channels) {
-                focus = (page + 1) * PER_PAGE + 1;
+            if (right && column == across - 1 && (page + 1) * per < channels) {
+                focus = (page + 1) * per + 1;
                 show();
                 return true;
             }

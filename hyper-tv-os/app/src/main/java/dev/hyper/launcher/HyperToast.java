@@ -10,11 +10,11 @@ import android.widget.Toast;
 import dev.hyper.launcher.ui.Ui;
 
 /** Short feedback as a floating capsule at the top of the screen. */
-final class HyperToast {
+public final class HyperToast {
     private HyperToast() {}
 
     @SuppressWarnings("deprecation")
-    static void show(Context c, int icon, CharSequence message) {
+    public static void show(Context c, int icon, CharSequence message) {
         LinearLayout pill = new LinearLayout(c);
         pill.setGravity(Gravity.CENTER_VERTICAL);
         pill.setPadding(Ui.dp(c, 8), Ui.dp(c, 8), Ui.dp(c, 20), Ui.dp(c, 8));

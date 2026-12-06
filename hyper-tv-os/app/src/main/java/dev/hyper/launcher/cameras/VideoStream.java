@@ -21,6 +21,9 @@ final class VideoStream extends Thread {
         void status(String message);
     }
 
+    /** Unread bytes that mean this camera is lagging, in the order of a second of video. */
+    private static final int BEHIND = 160 * 1024;
+
     private final Recorder recorder;
     private final int channel;
     /** Whether the low-resolution sub stream is playing, by choice or fallback. */
@@ -28,6 +31,11 @@ final class VideoStream extends Thread {
     private final Surface surface;
     private final Listener listener;
     private volatile boolean stopped;
+    private volatile boolean audible;
+    /** Whether this stream carries sound the TV can play. */
+    volatile boolean hasAudio;
+    private AudioPlayer player;
+    private boolean soundFailed;
     private volatile RtspSession session;
 
     private MediaCodec decoder;
@@ -48,6 +56,33 @@ final class VideoStream extends Thread {
         this.sub = small;
         this.surface = surface;
         this.listener = listener;
+    }
+
+    /** Sound on or off for this camera. Takes effect with the next sound packet. */
+    void setAudible(boolean on) {
+        if (on) soundFailed = false;
+        audible = on;
+    }
+
+    private void sound(RtspSession s, byte[] packet) {
+        if (!audible) {
+            closePlayer();
+            return;
+        }
+        if (player == null && !soundFailed) {
+            try {
+                player = new AudioPlayer(s);
+            } catch (IOException | RuntimeException e) {
+                soundFailed = true;
+            }
+        }
+        if (player != null) player.feed(packet);
+    }
+
+    private void closePlayer() {
+        AudioPlayer p = player;
+        player = null;
+        if (p != null) p.close();
     }
 
     /** Stops and waits briefly, so the surface is free when this returns. */
@@ -73,13 +108,22 @@ final class VideoStream extends Thread {
             try (RtspSession s = new RtspSession(recorder)) {
                 session = s;
                 if (stopped) break;
+                s.audio = packet -> sound(s, packet);
                 s.play(recorder.path(channel, sub));
+                hasAudio = s.audioCodec != null;
                 playing = true;
                 reset();
                 long began = System.nanoTime();
                 behind = 0;
                 for (byte[] set : s.parameters) keep(set, s.hevc);
                 while (!stopped) {
+                    // Behind the live picture: let go of the old video and
+                    // pick up again at the next key frame.
+                    if (s.backlog() > BEHIND) {
+                        frame.reset();
+                        fragmenting = false;
+                        waiting = true;
+                    }
                     receive(s.packet(), s.hevc);
                     // Left on for hours, a picture must not quietly freeze.
                     if (showing && System.nanoTime() - lastPicture > 20_000_000_000L)
@@ -115,6 +159,8 @@ final class VideoStream extends Thread {
                 if (!sub && playing && !showing && ++misses >= 2) sub = true;
                 if (!stopped) listener.status("No connection. Retrying…");
             } finally {
+                closePlayer();
+                hasAudio = false;
                 release();
             }
             try {
@@ -247,6 +293,7 @@ final class VideoStream extends Thread {
                     sub ? 704 : 1920, sub ? 576 : 1080);
             format.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, sub ? 512 * 1024 : 2 << 20);
             format.setInteger("low-latency", 1);
+            format.setInteger(MediaFormat.KEY_PRIORITY, 0);   // real time
             decoder = MediaCodec.createDecoderByType(mime);
             decoder.configure(format, surface, null, 0);
             decoder.start();
@@ -255,7 +302,7 @@ final class VideoStream extends Thread {
         // frame then would leave the picture waiting for the next key frame.
         int in = decoder.dequeueInputBuffer(10_000);
         for (int tries = 0; in < 0 && tries < 60 && !stopped; tries++) {
-            drain();
+            drain(0);
             in = decoder.dequeueInputBuffer(10_000);
         }
         if (in >= 0) {
@@ -271,18 +318,27 @@ final class VideoStream extends Thread {
             waiting = true;   // fallen behind: resume from the next key frame
             behind++;
         }
-        drain();
+        drain(4_000);
     }
 
-    private void drain() {
-        for (int out; (out = decoder.dequeueOutputBuffer(info, 0)) != MediaCodec.INFO_TRY_AGAIN_LATER; ) {
+    /**
+     * Shows the newest decoded picture and skips any older ones, so the screen
+     * never trails the camera. Waits a moment for the picture just queued.
+     */
+    private void drain(long waitUs) {
+        int newest = -1;
+        for (int out; (out = decoder.dequeueOutputBuffer(info, newest < 0 ? waitUs : 0))
+                != MediaCodec.INFO_TRY_AGAIN_LATER; ) {
             if (out < 0) continue;
-            decoder.releaseOutputBuffer(out, true);
-            lastPicture = System.nanoTime();
-            if (!showing) {
-                showing = true;
-                listener.status(null);
-            }
+            if (newest >= 0) decoder.releaseOutputBuffer(newest, false);
+            newest = out;
+        }
+        if (newest < 0) return;
+        decoder.releaseOutputBuffer(newest, true);
+        lastPicture = System.nanoTime();
+        if (!showing) {
+            showing = true;
+            listener.status(null);
         }
     }
 }

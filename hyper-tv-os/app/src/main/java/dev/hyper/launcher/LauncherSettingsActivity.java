@@ -296,7 +296,7 @@ public final class LauncherSettingsActivity extends Activity {
         group("CAMERAS");
         toggle("Camera button", "In the top bar, opening your cameras live.",
                 dev.hyper.launcher.cameras.CameraStore.SHOWN, true, null);
-        toggle("HD camera grid", "Sharper four-camera view. Cameras the TV can't manage stay SD.",
+        toggle("HD camera grid", "Sharper camera grid. Cameras the TV can't manage stay SD.",
                 dev.hyper.launcher.cameras.CameraStore.HD_GRID, false, null);
         TextView recorder = value("");
         Runnable linked = () -> recorder.setText(

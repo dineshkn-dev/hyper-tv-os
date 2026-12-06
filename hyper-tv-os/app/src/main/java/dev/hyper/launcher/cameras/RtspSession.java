@@ -55,6 +55,13 @@ final class RtspSession implements Closeable {
     private long keepAliveEvery = 25_000, keptAlive;
 
     boolean hevc;
+    /** The camera's sound, if its stream carries a kind the TV can play. */
+    String audioCodec;
+    int audioRate = 8000, audioChannels = 1, audioSizeBits = 13, audioIndexBits = 3;
+    byte[] audioConfig;
+    /** Receives each sound packet, on the reading thread. */
+    java.util.function.Consumer<byte[]> audio;
+    private int audioChannel = 2;
     /** Parameter sets from the description, as bare NAL units. */
     final List<byte[]> parameters = new ArrayList<>();
 
@@ -64,6 +71,10 @@ final class RtspSession implements Closeable {
 
     /** Connects and asks for the stream's description. */
     String describe(String path) throws IOException {
+        // A small receive buffer: a backlog is old video, and the recorder
+        // should be the one to drop it.
+        socket.setReceiveBufferSize(128 * 1024);
+        socket.setTcpNoDelay(true);
         socket.connect(Recorder.local(recorder.address), 6_000);
         socket.setSoTimeout(10_000);
         in = new DataInputStream(new BufferedInputStream(socket.getInputStream(), 64 * 1024));
@@ -79,30 +90,59 @@ final class RtspSession implements Closeable {
     /** Starts the video; {@link #packet} then delivers it. */
     void play(String path) throws IOException {
         String sdp = describe(path);
-        String control = null;
-        boolean video = false, supported = false;
+        String control = null, soundControl = null, codec = null, kind = "";
+        boolean supported = false, soundSeen = false;
         for (String line : sdp.split("\r?\n")) {
-            if (line.startsWith("m=")) video = line.startsWith("m=video");
-            if (!video) continue;
+            if (line.startsWith("m=")) {
+                kind = line.startsWith("m=video") ? "video"
+                        : line.startsWith("m=audio") && !soundSeen ? "audio" : "";
+                if (kind.equals("audio")) {
+                    soundSeen = true;
+                    String[] f = line.split(" ");
+                    String type = f.length > 3 ? f[3] : "";
+                    codec = type.equals("0") ? "PCMU" : type.equals("8") ? "PCMA" : null;
+                }
+                continue;
+            }
             String upper = line.toUpperCase(Locale.ROOT);
-            if (upper.startsWith("A=RTPMAP:")) {
-                hevc = upper.contains("H265") || upper.contains("HEVC");
-                supported = hevc || upper.contains("H264");
-            } else if (line.startsWith("a=control:")) {
-                control = line.substring(10).trim();
-            } else if (line.startsWith("a=fmtp:")) {
-                Matcher m = Pattern.compile("sprop-(?:parameter-sets|vps|sps|pps)=([^;\\s]+)")
-                        .matcher(line);
-                while (m.find())
-                    for (String set : m.group(1).split(","))
-                        parameters.add(Base64.decode(set, Base64.DEFAULT));
+            if (kind.equals("video")) {
+                if (upper.startsWith("A=RTPMAP:")) {
+                    hevc = upper.contains("H265") || upper.contains("HEVC");
+                    supported = hevc || upper.contains("H264");
+                } else if (line.startsWith("a=control:")) {
+                    control = line.substring(10).trim();
+                } else if (line.startsWith("a=fmtp:")) {
+                    Matcher m = Pattern.compile("sprop-(?:parameter-sets|vps|sps|pps)=([^;\\s]+)")
+                            .matcher(line);
+                    while (m.find())
+                        for (String set : m.group(1).split(","))
+                            parameters.add(Base64.decode(set, Base64.DEFAULT));
+                }
+            } else if (kind.equals("audio")) {
+                if (upper.startsWith("A=RTPMAP:")) {
+                    Matcher m = Pattern.compile("(?i)a=rtpmap:\\d+\\s+([^/\\s]+)/(\\d+)(?:/(\\d+))?")
+                            .matcher(line);
+                    if (m.find()) {
+                        String name = m.group(1).toUpperCase(Locale.ROOT);
+                        codec = name.equals("PCMA") || name.equals("PCMU") ? name
+                                : name.equals("MPEG4-GENERIC") ? "AAC" : null;
+                        audioRate = Integer.parseInt(m.group(2));
+                        audioChannels = m.group(3) == null ? 1 : Integer.parseInt(m.group(3));
+                    }
+                } else if (line.startsWith("a=control:")) {
+                    soundControl = line.substring(10).trim();
+                } else if (line.startsWith("a=fmtp:")) {
+                    Matcher config = Pattern.compile("(?i)config=([0-9a-f]+)").matcher(line);
+                    if (config.find()) audioConfig = hex(config.group(1));
+                    Matcher size = Pattern.compile("(?i)sizelength=(\\d+)").matcher(line);
+                    if (size.find()) audioSizeBits = Integer.parseInt(size.group(1));
+                    Matcher index = Pattern.compile("(?i)indexlength=(\\d+)").matcher(line);
+                    if (index.find()) audioIndexBits = Integer.parseInt(index.group(1));
+                }
             }
         }
         if (!supported) throw new Unplayable("Set this camera's stream to H.264 on the recorder");
-        String track = control == null || control.equals("*") ? url
-                : control.startsWith("rtsp://") ? control
-                : url.endsWith("/") ? url + control : url + "/" + control;
-        Response setup = request("SETUP", track,
+        Response setup = request("SETUP", trackUrl(control),
                 "Transport: RTP/AVP/TCP;unicast;interleaved=0-1\r\n");
         String s = setup.headers.get("session");
         if (s == null) throw new IOException("Recorder gave no session");
@@ -110,11 +150,48 @@ final class RtspSession implements Closeable {
         Matcher timeout = Pattern.compile("timeout=(\\d+)").matcher(s);
         if (timeout.find())
             keepAliveEvery = Math.max(5, Integer.parseInt(timeout.group(1)) / 2) * 1000L;
+        boolean playable = "PCMA".equals(codec) || "PCMU".equals(codec)
+                || "AAC".equals(codec) && audioConfig != null && audioSizeBits > 0
+                        && audioSizeBits <= 16 && audioIndexBits >= 0 && audioIndexBits <= 8;
+        if (playable && audioRate >= 8000 && audioRate <= 48000 && audioChannels >= 1
+                && audioChannels <= 2) {
+            try {
+                Response sound = request("SETUP", trackUrl(soundControl),
+                        "Transport: RTP/AVP/TCP;unicast;interleaved=2-3\r\n");
+                Matcher on = Pattern.compile("interleaved=(\\d+)")
+                        .matcher(String.valueOf(sound.headers.get("transport")));
+                if (on.find()) audioChannel = Integer.parseInt(on.group(1));
+                audioCodec = codec;
+            } catch (EOFException | Refused | java.net.SocketException
+                     | java.io.InterruptedIOException e) {
+                throw e;
+            } catch (IOException e) {
+                audioCodec = null;   // the picture goes on without sound
+            }
+        }
         request("PLAY", url, "Range: npt=0.000-\r\n");
         keptAlive = System.currentTimeMillis();
     }
 
-    /** The next video RTP packet. */
+    private String trackUrl(String control) {
+        return control == null || control.equals("*") ? url
+                : control.startsWith("rtsp://") ? control
+                : url.endsWith("/") ? url + control : url + "/" + control;
+    }
+
+    private static byte[] hex(String s) {
+        byte[] out = new byte[s.length() / 2];
+        for (int i = 0; i < out.length; i++)
+            out[i] = (byte) Integer.parseInt(s.substring(2 * i, 2 * i + 2), 16);
+        return out;
+    }
+
+    /** Bytes already received but not yet read: how far behind the live picture is. */
+    int backlog() throws IOException {
+        return in.available();
+    }
+
+    /** The next video RTP packet; sound packets go to {@link #audio} meanwhile. */
     byte[] packet() throws IOException {
         while (true) {
             if (System.currentTimeMillis() - keptAlive > keepAliveEvery) {
@@ -128,6 +205,8 @@ final class RtspSession implements Closeable {
                 byte[] data = new byte[in.readUnsignedShort()];
                 in.readFully(data);
                 if (channel == 0) return data;
+                if (channel == audioChannel && audioCodec != null && audio != null)
+                    audio.accept(data);
             } else {
                 response((char) first);   // the answer to a keep-alive
             }

@@ -19,6 +19,7 @@ final class CameraTile extends FrameLayout implements TextureView.SurfaceTexture
     private final boolean small;
     private final TextView state;
     private VideoStream stream;
+    private boolean audible;
     private Surface surface;
 
     CameraTile(Context c, Recorder recorder, int channel, boolean small) {
@@ -48,6 +49,15 @@ final class CameraTile extends FrameLayout implements TextureView.SurfaceTexture
         return channel;
     }
 
+    void setAudible(boolean on) {
+        audible = on;
+        if (stream != null) stream.setAudible(on);
+    }
+
+    boolean hasAudio() {
+        return stream != null && stream.hasAudio;
+    }
+
     @Override protected void onFocusChanged(boolean has, int direction,
                                             android.graphics.Rect previous) {
         super.onFocusChanged(has, direction, previous);
@@ -67,6 +77,7 @@ final class CameraTile extends FrameLayout implements TextureView.SurfaceTexture
                     state.setText(message);
                     state.setVisibility(message == null ? GONE : VISIBLE);
                 }));
+        stream.setAudible(audible);
         stream.start();
     }
 

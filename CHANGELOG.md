@@ -2,6 +2,16 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org).
 
+## [2.8.0] - 2026-12-06
+
+### Added
+- A 6-camera choice, shown three by two; 7 or 8 cameras show four by two
+- Live view stays closer to live: a camera that falls behind skips ahead to the newest key frame, the newest picture is shown instead of queued ones, and the connection keeps a smaller backlog
+- Camera sound: hold OK on a camera to hear it, one at a time, for G.711 and AAC streams
+
+### Changed
+- Camera setup is opened from a Settings button at the top right of the live view (the Menu key still works); holding OK now controls sound
+
 ## [2.7.1] - 2026-12-04
 
 ### Changed
