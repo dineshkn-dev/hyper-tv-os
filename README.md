@@ -107,7 +107,7 @@ With it on, the TV also lands on Hyper's Home when it wakes, whatever was showin
 
 ## Cameras
 
-Press the camera button in the top bar. The first time, it asks for your recorder's address, a view-only username and its password; after that it opens the live view directly. The camera grid uses the lighter sub streams; **HD camera grid** under **Settings, System, Cameras** asks for the main streams instead, and any camera the TV can't manage stays on its sub stream. In the live view, OK shows one camera full screen, holding OK on a camera turns its sound on or off (one camera at a time), and the **Settings** button at the top right, or the Menu key, opens setup. **Settings, System, Cameras** can hide the button or edit and remove the recorder. While the live view is open, the app keeps the screen on and holds off the screensaver, and a frozen picture reconnects by itself. A sleep timer or automatic power-off set in the TV's own settings can still switch it off. There is no PIN, so anyone using the TV can open the cameras.
+Press the camera button in the top bar. The first time, it asks for your recorder's address, a view-only username and its password; after that it opens the live view directly. The grid uses each camera's light sub stream and full screen uses its main stream; a camera whose main stream fails falls back to its sub stream. **Main streams in the grid** under **Settings, System, Cameras** is sharper but heavy on the TV and the recorder. In the live view, OK shows one camera full screen, holding OK on a camera turns its sound on or off (one camera at a time), and the **Settings** button at the top right, or the Menu key, opens setup. **Settings, System, Cameras** can hide the button or edit and remove the recorder. While the live view is open, the app keeps the screen on and holds off the screensaver, and a frozen picture reconnects by itself. A sleep timer or automatic power-off set in the TV's own settings can still switch it off. There is no PIN, so anyone using the TV can open the cameras.
 
 On the recorder:
 
@@ -118,7 +118,7 @@ On the recorder:
 
 - Works with recorders that offer RTSP with digest sign-in at CP Plus / Dahua or Hikvision-style addresses, in H.264 (H.265 is passed to the TV's decoder but is untested). Sound plays for G.711 and AAC streams; each stream needs audio switched on at the recorder.
 - Only addresses on your own network, or a private VPN, are accepted. Video is not encrypted in transit, so don't forward the recorder's ports on your router.
-- Live view works with a real CP Plus recorder; most testing used the stand-in in [`scripts/fake_dvr.py`](scripts/fake_dvr.py). The HD grid, long unattended viewing and H.265 are not yet verified.
+- Live view works with a real CP Plus recorder; most testing used the stand-in in [`scripts/fake_dvr.py`](scripts/fake_dvr.py). Main streams in the grid, long unattended viewing and H.265 are not yet verified.
 
 ## Compatibility and known limits
 

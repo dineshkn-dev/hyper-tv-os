@@ -32,7 +32,7 @@ public final class CamerasActivity extends Activity {
 
     private FrameLayout root;
     private Recorder recorder;
-    private boolean hdGrid;
+    private boolean mainGrid;
     private int audioChannel;
     private final java.util.List<CameraTile> tiles = new java.util.ArrayList<>();
     private int channels, page, single, focus = 1;
@@ -72,7 +72,10 @@ public final class CamerasActivity extends Activity {
             return;
         }
         channels = CameraStore.channels(this);
-        hdGrid = Prefs.of(this).getBoolean(CameraStore.HD_GRID, false);
+        // The grid uses the light sub streams. Several full-size pictures at
+        // once strain the TV and the recorder, so main streams in the grid are
+        // an option, up to eight cameras. Full screen always uses the main stream.
+        mainGrid = Prefs.of(this).getBoolean(CameraStore.MAIN_GRID, false) && channels <= 8;
         if (single > channels) single = 0;
         focus = Math.min(focus, channels);
         show();
@@ -134,7 +137,7 @@ public final class CamerasActivity extends Activity {
                     row.addView(new android.view.View(this), lp);
                     continue;
                 }
-                CameraTile tile = new CameraTile(this, recorder, channel, !hdGrid);
+                CameraTile tile = new CameraTile(this, recorder, channel, !mainGrid);
                 tiles.add(tile);
                 tile.setAudible(channel == audioChannel);
                 tile.setId(100 + channel);

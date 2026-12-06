@@ -24,6 +24,11 @@ final class VideoStream extends Thread {
     /** Unread bytes that mean this camera is lagging, in the order of a second of video. */
     private static final int BEHIND = 160 * 1024;
 
+    /** Decoders are made one at a time: several starting together can exhaust the TV's video memory. */
+    private static final Object DECODERS = new Object();
+    /** Connections are opened one at a time too: a recorder under strain can answer with rubbish. */
+    private static final Object CONNECTING = new Object();
+
     private final Recorder recorder;
     private final int channel;
     /** Whether the low-resolution sub stream is playing, by choice or fallback. */
@@ -100,7 +105,7 @@ final class VideoStream extends Thread {
 
     @Override public void run() {
         long delay = 2_000;
-        int misses = 0;
+        int misses = 0, failures = 0;
         while (!stopped) {
             listener.status("Connecting…");
             boolean playing = false;
@@ -109,8 +114,16 @@ final class VideoStream extends Thread {
                 session = s;
                 if (stopped) break;
                 s.audio = packet -> sound(s, packet);
-                s.play(recorder.path(channel, sub));
+                synchronized (CONNECTING) {
+                    s.play(recorder.path(channel, sub));
+                    try {
+                        Thread.sleep(100);
+                    } catch (InterruptedException e) {
+                        break;
+                    }
+                }
                 hasAudio = s.audioCodec != null;
+                hevc = s.hevc;
                 playing = true;
                 reset();
                 long began = System.nanoTime();
@@ -130,17 +143,18 @@ final class VideoStream extends Thread {
                         throw new IOException("Picture stopped");
                     if (showing) {
                         delay = 2_000;
-                        misses = 0;
+                        misses = failures = 0;
                     }
                     // A main stream the TV can't keep up with, or never shows.
                     if (!sub && (behind >= 4
-                            || !showing && System.nanoTime() - began > 12_000_000_000L)) {
+                            || !showing && System.nanoTime() - began > 25_000_000_000L)) {
                         sub = true;
                         break;
                     }
                 }
             } catch (RtspSession.Refused | RtspSession.Unplayable e) {
                 // A main stream the TV can't play falls back to the sub stream.
+                note(e);
                 if (!sub && e instanceof RtspSession.Unplayable) {
                     sub = true;
                     continue;
@@ -149,15 +163,26 @@ final class VideoStream extends Thread {
                 return;
             } catch (IllegalArgumentException | IllegalStateException e) {
                 if (stopped) break;
+                note(e);
                 if (!sub) {
                     sub = true;
                     continue;
                 }
-                listener.status("The TV can't decode this stream right now");
+                // One failed start is routine while the others are starting.
+                listener.status(++failures < 3 ? "Connecting…"
+                        : "The TV can't decode this stream right now");
             } catch (IOException e) {
-                // A main stream that keeps dropping before any picture.
-                if (!sub && playing && !showing && ++misses >= 2) sub = true;
-                if (!stopped) listener.status("No connection. Retrying…");
+                // A main stream that fails before showing anything: the recorder
+                // or the TV can't carry it, so this camera settles for the sub stream.
+                if (!sub && !showing && ++misses >= 2) {
+                    note(e);
+                    sub = true;
+                    continue;
+                }
+                if (!stopped) {
+                    note(e);
+                    listener.status(++failures < 3 ? "Connecting…" : "No connection. Retrying…");
+                }
             } finally {
                 closePlayer();
                 hasAudio = false;
@@ -171,6 +196,83 @@ final class VideoStream extends Thread {
             delay = Math.min(30_000, delay * 2);
         }
     }
+
+    /** Width and height from an H.264 sequence parameter set, or null if it can't be read. */
+    private static int[] size(byte[] nal) {
+        try {
+            // Undo the escape bytes that keep start codes out of the data.
+            byte[] r = new byte[nal.length];
+            int n = 0;
+            for (int i = 1; i < nal.length; i++) {
+                if (i > 2 && nal[i] == 3 && nal[i - 1] == 0 && nal[i - 2] == 0) continue;
+                r[n++] = nal[i];
+            }
+            int[] at = {24};   // profile, constraints and level are skipped
+            int profile = r[0] & 255, chroma = 1;
+            ue(r, at);
+            if (profile == 100 || profile == 110 || profile == 122 || profile == 244
+                    || profile == 44 || profile == 83 || profile == 86 || profile == 118
+                    || profile == 128 || profile == 138 || profile == 139 || profile == 134
+                    || profile == 135) {
+                chroma = ue(r, at);
+                if (chroma == 3) at[0]++;
+                ue(r, at);
+                ue(r, at);
+                at[0]++;
+                if (bit(r, at) == 1) return null;   // scaling lists: not handled
+            }
+            ue(r, at);
+            int poc = ue(r, at);
+            if (poc == 0) ue(r, at);
+            else if (poc == 1) {
+                at[0]++;
+                ue(r, at);
+                ue(r, at);
+                for (int i = ue(r, at); i > 0; i--) ue(r, at);
+            }
+            ue(r, at);
+            at[0]++;
+            int width = (ue(r, at) + 1) * 16, height = (ue(r, at) + 1) * 16;
+            int frameOnly = bit(r, at);
+            if (frameOnly == 0) at[0]++;
+            height *= 2 - frameOnly;
+            at[0]++;
+            if (bit(r, at) == 1) {
+                int unitX = chroma == 3 ? 1 : 2, unitY = (chroma == 3 ? 1 : 2) * (2 - frameOnly);
+                width -= (ue(r, at) + ue(r, at)) * unitX;
+                height -= (ue(r, at) + ue(r, at)) * unitY;
+            }
+            return width >= 64 && height >= 64 && width <= 4096 && height <= 4096
+                    ? new int[]{width, height} : null;
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    private static int bit(byte[] r, int[] at) {
+        int i = at[0]++;
+        return (r[i >> 3] >> (7 - (i & 7))) & 1;
+    }
+
+    private static int ue(byte[] r, int[] at) {
+        int zeros = 0;
+        while (bit(r, at) == 0) {
+            if (++zeros > 31) throw new IllegalStateException();
+        }
+        int v = 0;
+        for (int i = 0; i < zeros; i++) v = (v << 1) | bit(r, at);
+        return (1 << zeros) - 1 + v;
+    }
+
+    /** Why a camera restarted, for finding trouble from the TV's log. */
+    private void note(Exception e) {
+        android.util.Log.i("HyperCam", "camera " + channel + (sub ? " sub" : " main")
+                + (hevc ? " h265" : "") + ": " + e + " at "
+                + (e.getStackTrace().length > 1 ? e.getStackTrace()[1] : "?")
+                + " / " + (e.getStackTrace().length > 2 ? e.getStackTrace()[2] : "?"));
+    }
+
+    private boolean hevc;
 
     private void reset() {
         java.util.Arrays.fill(sets, null);
@@ -289,14 +391,23 @@ final class VideoStream extends Thread {
                 return;
             }
             String mime = hevc ? MediaFormat.MIMETYPE_VIDEO_HEVC : MediaFormat.MIMETYPE_VIDEO_AVC;
+            int[] size = hevc ? null : size(sets[0]);
             MediaFormat format = MediaFormat.createVideoFormat(mime,
-                    sub ? 704 : 1920, sub ? 576 : 1080);
+                    size != null ? size[0] : sub ? 704 : 1920,
+                    size != null ? size[1] : sub ? 576 : 1080);
             format.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, sub ? 512 * 1024 : 2 << 20);
             format.setInteger("low-latency", 1);
             format.setInteger(MediaFormat.KEY_PRIORITY, 0);   // real time
-            decoder = MediaCodec.createDecoderByType(mime);
-            decoder.configure(format, surface, null, 0);
-            decoder.start();
+            synchronized (DECODERS) {
+                decoder = MediaCodec.createDecoderByType(mime);
+                decoder.configure(format, surface, null, 0);
+                decoder.start();
+                try {
+                    Thread.sleep(150);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
         }
         // A decoder that is still starting up can be briefly full. Dropping a
         // frame then would leave the picture waiting for the next key frame.

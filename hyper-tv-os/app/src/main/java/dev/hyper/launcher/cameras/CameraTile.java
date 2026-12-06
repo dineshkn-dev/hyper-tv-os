@@ -20,6 +20,7 @@ final class CameraTile extends FrameLayout implements TextureView.SurfaceTexture
     private final TextView state;
     private VideoStream stream;
     private boolean audible;
+    private final Runnable showState;
     private Surface surface;
 
     CameraTile(Context c, Recorder recorder, int channel, boolean small) {
@@ -39,6 +40,7 @@ final class CameraTile extends FrameLayout implements TextureView.SurfaceTexture
         state.setBackground(Ui.rounded(c, Ui.SMOKE, 8));
         state.setPadding(Ui.dp(c, 10), Ui.dp(c, 6), Ui.dp(c, 10), Ui.dp(c, 6));
         state.setVisibility(GONE);
+        showState = () -> state.setVisibility(VISIBLE);
         addView(state, new LayoutParams(-2, -2, Gravity.CENTER));
         setContentDescription("Camera " + channel);
         setDefaultFocusHighlightEnabled(false);
@@ -74,8 +76,15 @@ final class CameraTile extends FrameLayout implements TextureView.SurfaceTexture
         surface = new Surface(texture);
         stream = new VideoStream(recorder, channel, small, surface,
                 message -> post(() -> {
+                    removeCallbacks(showState);
+                    if (message == null) {
+                        state.setVisibility(GONE);
+                        return;
+                    }
                     state.setText(message);
-                    state.setVisibility(message == null ? GONE : VISIBLE);
+                    // A quick reconnect isn't worth a flash over the picture.
+                    if (message.startsWith("Connecting")) postDelayed(showState, 3_000);
+                    else state.setVisibility(VISIBLE);
                 }));
         stream.setAudible(audible);
         stream.start();

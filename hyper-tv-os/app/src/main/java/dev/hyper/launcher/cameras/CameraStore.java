@@ -23,8 +23,8 @@ public final class CameraStore {
     private static final String KEY = "hyperCameras";
     /** Whether the camera button is offered at all. Kept with the launcher's settings. */
     public static final String SHOWN = "camerasShown";
-    /** Whether the four-camera view asks for the sharper main streams. */
-    public static final String HD_GRID = "camerasHdGrid";
+    /** Whether the grid asks for the main streams. Off: the grid uses the lighter sub streams. */
+    public static final String MAIN_GRID = "camerasMainGrid";
 
     private CameraStore() {}
 

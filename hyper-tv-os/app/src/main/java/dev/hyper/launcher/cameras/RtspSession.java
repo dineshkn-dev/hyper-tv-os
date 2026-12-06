@@ -53,6 +53,9 @@ final class RtspSession implements Closeable {
     private int sequence;
     private String realm, nonce, qop, opaque, session, url;
     private long keepAliveEvery = 25_000, keptAlive;
+    // Kept for the log when the stream stops making sense.
+    private int frames, lastChannel, lastLength, replies;
+    private long playedAt;
 
     boolean hevc;
     /** The camera's sound, if its stream carries a kind the TV can play. */
@@ -170,7 +173,7 @@ final class RtspSession implements Closeable {
             }
         }
         request("PLAY", url, "Range: npt=0.000-\r\n");
-        keptAlive = System.currentTimeMillis();
+        keptAlive = playedAt = System.currentTimeMillis();
     }
 
     private String trackUrl(String control) {
@@ -201,16 +204,53 @@ final class RtspSession implements Closeable {
             int first = in.read();
             if (first < 0) throw new EOFException("Recorder closed the connection");
             if (first == '$') {
+                // Some recorders now and then leave the stream a few bytes out.
+                // A real frame header is followed by RTP or RTCP, so anything
+                // else is skipped until one is found, rather than giving up.
+                in.mark(8);
                 int channel = in.readUnsignedByte();
+                int length = in.readUnsignedShort();
+                int kind = in.read();
+                in.reset();
+                if (channel > Math.max(3, audioChannel + 1) || length < 8 || (kind & 0xC0) != 0x80) {
+                    skipped(1);
+                    continue;
+                }
+                in.readUnsignedByte();
                 byte[] data = new byte[in.readUnsignedShort()];
                 in.readFully(data);
+                frames++;
+                lost = 0;
+                lastChannel = channel;
+                lastLength = data.length;
                 if (channel == 0) return data;
                 if (channel == audioChannel && audioCodec != null && audio != null)
                     audio.accept(data);
-            } else {
+            } else if (first == 'R' && answer()) {
+                replies++;
                 response((char) first);   // the answer to a keep-alive
+            } else {
+                skipped(1);
             }
         }
+    }
+
+    private int lost;
+
+    /** Whether "RTSP/" follows the R just read; the stream is left as it was. */
+    private boolean answer() throws IOException {
+        in.mark(8);
+        boolean yes = in.read() == 'T' && in.read() == 'S' && in.read() == 'P' && in.read() == '/';
+        in.reset();
+        return yes;
+    }
+
+    private void skipped(int bytes) throws IOException {
+        if (lost == 0)
+            android.util.Log.i("HyperCam", "stream out of step after " + frames
+                    + " frames; looking for the next one");
+        lost += bytes;
+        if (lost > 256 * 1024) throw new IOException("That device isn't speaking RTSP");
     }
 
     private Response request(String method, String target, String headers) throws IOException {
@@ -263,8 +303,17 @@ final class RtspSession implements Closeable {
         Response r = new Response();
         String status = first + line();
         String[] parts = status.split(" ");
-        if (!status.startsWith("RTSP/") || parts.length < 2)
+        if (!status.startsWith("RTSP/") || parts.length < 2) {
+            // What arrived instead, for the log: server data only, nothing of ours.
+            StringBuilder seen = new StringBuilder();
+            for (int i = 0; i < Math.min(40, status.length()); i++)
+                seen.append(String.format(Locale.ROOT, "%02x ", (int) status.charAt(i) & 255));
+            android.util.Log.i("HyperCam", "unexpected bytes: " + seen + "after " + frames
+                    + " frames, last on channel " + lastChannel + " of " + lastLength
+                    + " bytes, " + replies + " replies, " + (System.currentTimeMillis() - playedAt)
+                    + " ms in, keep-alive every " + keepAliveEvery + " ms, audio " + audioCodec);
             throw new IOException("That device isn't speaking RTSP");
+        }
         try {
             r.code = Integer.parseInt(parts[1]);
             int length = 0, count = 0;
