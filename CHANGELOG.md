@@ -5,7 +5,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ## [2.8.1] - 2026-12-06
 
 ### Fixed
-- Cameras no longer fight over the TV's video memory: decoders start one at a time, main streams in the grid are used for up to eight cameras, and "Connecting" or "can't decode" shows only after repeated failures
+- Cameras no longer fight over the TV's video memory: decoders and connections start one at a time, the grid uses the light sub streams (full screen uses the main stream), and "Connecting" or "can't decode" shows only after repeated failures
 - Decoders are sized from the stream itself, a camera that loses its place in the recorder's data finds it again instead of restarting, and a quick reconnect no longer flashes "Connecting"
 - "HD camera grid" is now "Main streams in the grid", off by default
 - Camera restarts are written to the TV's log (tag HyperCam) with the reason
