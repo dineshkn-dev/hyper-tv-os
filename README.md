@@ -123,7 +123,7 @@ On the recorder:
 ## Compatibility and known limits
 
 - Android TV / Google TV on Android 8.0 or newer. Tested on two devices: a TCL Google TV running Android 14 and a Xiaomi TV running Android 11. Reports from other TVs are very welcome.
-- Updating without a confirmation has been verified with the helper on the Xiaomi TV (Android 11) after waking from standby. The Android 12+ route has not yet been verified on a TV.
+- Updating without a confirmation has been verified on the TCL Google TV (Android 14), and with the helper on the Xiaomi TV (Android 11) after waking from standby. On the TCL with the helper off, Home did not reopen after the update: the TV blocked the app's restart and showed the app behind it.
 - Voice search transcription has had little real-world testing.
 - The app is meant to be sideloaded and is not published on Google Play. Camera access on Android 17 has not been tested on a device.
 - Eco figures are estimates built from assumptions you can read in the app, not meter readings. Prices are shown in rupees.
