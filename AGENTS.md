@@ -27,7 +27,7 @@ adb -s "$TV" exec-out screencap -p > /tmp/shot.png   # verify visually
 
 ## Releasing
 
-See `docs/RELEASING.md`. Never commit the keystore or `keystore.properties`.
+See `docs/RELEASING.md`. Every release also updates `README.md`. Never commit the keystore or `keystore.properties`.
 
 ## TV cleanup reference
 
