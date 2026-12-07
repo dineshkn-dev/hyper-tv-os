@@ -20,8 +20,8 @@ android {
         // Deliberately 28: Android only lets apps targeting 9 or older list saved
         // networks and switch Wi-Fi directly. Raising this breaks the Wi-Fi menu.
         targetSdk 28
-        versionCode 12
-        versionName "2.8.1"
+        versionCode 13
+        versionName "2.8.2"
     }
 
     signingConfigs {

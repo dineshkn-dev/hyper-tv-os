@@ -87,11 +87,35 @@ public final class WeatherRepository {
     }
 
     public static Forecast cached(Context c) {
+        return System.currentTimeMillis() - updatedAt(c) > EXPIRY_MS ? null : stored(c);
+    }
+
+    /**
+     * What Home can show the moment it draws. Once the saved reading has expired,
+     * this is the saved forecast for the present hour, without air quality. Null
+     * only when that forecast has run out too.
+     */
+    public static Forecast glance(Context c) {
+        Forecast fresh = cached(c);
+        if (fresh != null) return fresh;
+        Forecast old = stored(c);
+        if (old == null) return null;
+        // Hour times are wall-clock at the forecast's place, read as UTC.
+        long now = System.currentTimeMillis() + old.utcOffsetMs;
+        for (Forecast.Hour h : old.hours) {
+            if (now < h.time || now >= h.time + 60 * 60 * 1000L) continue;
+            old.temp = h.temp;
+            old.aqi = -1;
+            return old;
+        }
+        return null;
+    }
+
+    private static Forecast stored(Context c) {
         SharedPreferences p = store(c);
         try {
             String weather = p.getString("weather", null);
-            long age = System.currentTimeMillis() - updatedAt(c);
-            if (weather == null || age > EXPIRY_MS) return null;
+            if (weather == null) return null;
             String air = p.getString("air", null);
             return Forecast.parse(p.getString("city", "Local"), new JSONObject(weather),
                     air == null ? null : new JSONObject(air));

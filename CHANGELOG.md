@@ -2,6 +2,11 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org).
 
+## [2.8.2] - 2026-12-07
+
+### Fixed
+- Home shows the weather as soon as it draws: after the TV has been off for a while, the saved forecast for the present hour fills in until a fresh reading arrives, instead of the word "Weather"
+
 ## [2.8.1] - 2026-12-06
 
 ### Fixed

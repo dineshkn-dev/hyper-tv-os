@@ -151,7 +151,7 @@ final class HomeTopBar extends LinearLayout {
     }
 
     private void showCachedWeather() {
-        Forecast f = WeatherRepository.cached(activity);
+        Forecast f = WeatherRepository.glance(activity);
         weather.setText(f == null ? "Weather" : f.temp + "°  " + f.city
                 + (f.aqi < 0 ? "" : "  ·  AQI " + f.aqi));
     }

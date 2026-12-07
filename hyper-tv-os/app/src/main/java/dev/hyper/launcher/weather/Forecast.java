@@ -33,6 +33,7 @@ public final class Forecast {
     }
 
     public String city = "";
+    long utcOffsetMs;
     public int temp, feels, humidity, wind, windFrom, pressure, aqi = -1, pm25 = -1;
     public Sky sky = Sky.CLEAR;
     public boolean day = true;
@@ -56,6 +57,7 @@ public final class Forecast {
             throws JSONException, ParseException {
         Forecast f = new Forecast();
         f.city = city;
+        f.utcOffsetMs = weather.optLong("utc_offset_seconds") * 1000L;
         JSONObject now = weather.getJSONObject("current");
         f.temp = round(now.getDouble("temperature_2m"));
         f.feels = round(now.optDouble("apparent_temperature", f.temp));
