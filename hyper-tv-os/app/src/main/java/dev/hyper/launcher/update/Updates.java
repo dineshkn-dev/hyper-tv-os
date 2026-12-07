@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
+import android.os.Build;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -29,8 +30,8 @@ import dev.hyper.launcher.HomeActivity;
 /**
  * Self-update from the project's GitHub releases. A new release is downloaded
  * and checked in the background. It is installed when the user chooses, or when
- * the TV starts or wakes; Android asks them to confirm unless they have
- * switched on {@link InstallHelper}.
+ * the TV starts or wakes; before Android 12 it asks them to confirm unless they
+ * have switched on {@link InstallHelper}.
  */
 public final class Updates {
 
@@ -252,6 +253,10 @@ public final class Updates {
         PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(
                 PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         params.setAppPackageName(c.getPackageName());
+        // From Android 12 an app may update itself without a confirmation.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+            params.setRequireUserAction(
+                    PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
         int id = installer.createSession(params);
         try (PackageInstaller.Session session = installer.openSession(id)) {
             try (InputStream in = new FileInputStream(r.apk);
@@ -259,8 +264,12 @@ public final class Updates {
                 copy(in, out);
                 session.fsync(out);
             }
+            // Mutable: the installer adds its status to this intent.
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+                flags |= PendingIntent.FLAG_MUTABLE;
             PendingIntent status = PendingIntent.getBroadcast(c, id,
-                    new Intent(c, InstallReceiver.class), PendingIntent.FLAG_UPDATE_CURRENT);
+                    new Intent(c, InstallReceiver.class), flags);
             InstallHelper.arm(r.version);
             session.commit(status.getIntentSender());
         } catch (IOException | RuntimeException e) {

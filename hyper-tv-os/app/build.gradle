@@ -12,16 +12,18 @@ if (kspFile.exists()) {
 
 android {
     namespace 'dev.hyper.launcher'
-    compileSdk 34
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId "dev.hyper.launcher"
         minSdk 26
-        // Deliberately 28: Android only lets apps targeting 9 or older list saved
-        // networks and switch Wi-Fi directly. Raising this breaks the Wi-Fi menu.
-        targetSdk 28
-        versionCode 13
-        versionName "2.8.2"
+        targetSdk 37
+        versionCode 14
+        versionName "2.9.0"
     }
 
     signingConfigs {
@@ -35,8 +37,9 @@ android {
         }
     }
 
+    // A sideloaded launcher has to see every app.
     lint {
-        disable 'ExpiredTargetSdkVersion', 'OldTargetApi'
+        disable 'QueryAllPackagesPermission'
     }
 
     buildTypes {
@@ -57,7 +60,7 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
     }
 }

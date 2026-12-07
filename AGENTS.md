@@ -9,7 +9,7 @@
 
 ```sh
 cd hyper-tv-os
-JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home \
+JAVA_HOME=/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home \
 ANDROID_HOME=/opt/homebrew/share/android-commandlinetools \
 gradle assembleTv        # optimised, debug-signed; use this on the TV (assembleDebug lags)
 
@@ -20,8 +20,9 @@ adb -s "$TV" shell am start -n dev.hyper.launcher/.HomeActivity
 adb -s "$TV" exec-out screencap -p > /tmp/shot.png   # verify visually
 ```
 
+- A TV that should self-update holds a release-signed install: put `assembleRelease` on it, since the `tv` build cannot install over it (and uninstalling erases settings).
 - On this dev machine, SDK root is Homebrew's cmdline-tools dir, NOT ~/Library/Android/sdk.
-- Gradle 9.8.1 (brew) + AGP 9.4.1 + platform-34 + build-tools 36.
+- Gradle 9.9.3 (brew) + AGP 9.5.3 + platform 37.2 + JDK 25 (`openjdk@25`).
 - To make it the default home: `adb -s "$TV" shell pm disable-user com.google.android.apps.tv.launcherx` (or equivalent stock launcher) then `cmd package set-home-activity dev.hyper.launcher/.HomeActivity`.
 - Rollback on a TCL/Google TV: `pm enable com.google.android.apps.tv.launcherx com.google.android.tungsten.setupwraith && pm set-home-activity com.google.android.apps.tv.launcherx`
 

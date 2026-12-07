@@ -2,6 +2,16 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org).
 
+## [2.9.0] - 2026-12-07
+
+### Changed
+- The app now targets Android 17 (API 37), built with the current Android tools, so Play Protect no longer blocks it as built for an older Android
+- The Wi-Fi button shows the current connection (name, signal, band, speed and addresses) with a button to the TV's Wi-Fi settings
+- On Android 12 and newer, updates are installed without a confirmation. The optional helper is still what opens Home on wake
+
+### Removed
+- Switching networks and entering Wi-Fi passwords inside the launcher: Android allows that only to apps built for Android 9 or older
+
 ## [2.8.2] - 2026-12-07
 
 ### Fixed

@@ -43,7 +43,8 @@ public final class UpdatePrompt {
         panel.addView(title);
         TextView about = Ui.text(a, "You have " + Updates.installed(a)
                 + ". Installing takes under a minute"
-                + (InstallHelper.enabled(a) ? "" : ". Android will ask you to confirm")
+                + (InstallHelper.enabled(a) || android.os.Build.VERSION.SDK_INT >= 31 ? ""
+                        : ". Android will ask you to confirm")
                 + ", and your pins and settings are kept.", 12, Ui.DIM);
         about.setPadding(0, Ui.dp(a, 10), 0, 0);
         panel.addView(about);

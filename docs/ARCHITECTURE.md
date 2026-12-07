@@ -7,7 +7,7 @@ Java and Android framework APIs only. Views are built in code. All paths are und
 | Home screen, tabs and D-pad routing | `HomeActivity`, `HomeTopBar`, `HomeRow`, `HeroPanel`, `Backdrop`, `Tab` |
 | Apps | `AppsTab`, `AppDock`, `AppCatalog`, `PinnedApps`, `AppActions`, `AppMover` |
 | Search | `SearchTab`, `SearchKeyboard`, `VoiceInput` |
-| Wi-Fi | `WifiPanel`, `WifiPassword`, `WifiSwitcher` |
+| Wi-Fi | `WifiPanel` |
 | Weather | `weather/`: repository, forecast model, `SkyView`, `ForecastStrip` |
 | Eco dashboard | `eco/`: `UsageRepository`, `Carbon` (every assumption and its source), views |
 | Settings and performance | `LauncherSettingsActivity`, `PerformancePage`, `PerformanceSampler` |
@@ -27,4 +27,4 @@ Many TVs are limited by how many pixels they can fill, and have little memory.
 
 ## Target SDK
 
-`targetSdk` stays at 28. Android only lets apps targeting 9 or older list saved networks and switch Wi-Fi directly.
+`targetSdk` follows the latest Android release. Apps targeting 10 or newer cannot switch Wi-Fi, so the launcher shows the connection and hands over to the TV's settings.

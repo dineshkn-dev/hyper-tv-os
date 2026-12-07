@@ -26,8 +26,9 @@ If you set up cameras, the recorder's address and username are stored on the TV,
 |---|---|
 | `INTERNET` | The network features above |
 | `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Network status and details |
-| `ACCESS_FINE_LOCATION` | Android requires it to read Wi-Fi names. The app does not read your GPS position |
-| `CHANGE_WIFI_STATE` | Joining a network from the Wi-Fi menu |
+| `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | Android requires it to read the Wi-Fi name. The app does not read your GPS position |
+| `UPDATE_PACKAGES_WITHOUT_USER_ACTION` | Installing the app's own updates without a confirmation, on Android 12 and newer |
+| `ACCESS_LOCAL_NETWORK` | Reaching your camera recorder, on Android 17 and newer |
 | `RECORD_AUDIO` | Voice search, requested on first use |
 | `READ_TV_LISTINGS` | The Continue Watching row |
 | `PACKAGE_USAGE_STATS` | The Eco dashboard, only if you allow it |

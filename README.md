@@ -22,7 +22,7 @@
 
 </div>
 
-**New in 2.8:** a live view of your home cameras with sound and up to eight at a time, steadier camera streams, and weather that is on Home as soon as it draws (2.8.2). See the [changelog](CHANGELOG.md).
+**New in 2.9:** built for current Android, a Wi-Fi dropdown showing your connection, and updates without a confirmation on Android 12 and newer. See the [changelog](CHANGELOG.md).
 
 Stock TV launchers are billboards. Hyper TV OS shows your apps and unfinished shows, and nothing you didn't ask for: no sponsored rows, no account, no tracking. It is plain Java on Android framework APIs, with **no third-party libraries**, and the download is under 1 MB.
 
@@ -77,7 +77,7 @@ Full-quality recordings are attached to the [2.1.0](https://github.com/dineshkn-
 | **Search** | An on-demand QWERTY keyboard, plus voice search through the TV's speech service |
 | **Weather** | Hourly and weekly forecast and air quality over an animated sky, shown on Home as soon as it draws; choose your town if the automatic guess is wrong |
 | **TV settings** | One shortcut from the launcher's Settings to the TV's own |
-| **Wi-Fi menu** | See nearby networks and switch between them from the top bar |
+| **Wi-Fi menu** | Name, signal, band, speed and addresses of the current connection, with a shortcut to the TV's Wi-Fi settings |
 | **Cameras** | Live view of your home recorder, up to eight at a time or full screen, with sound from one camera, one press from the top bar |
 | **Eco dashboard** | Screen time by day and app, with an estimate of the electricity and CO₂ behind it |
 | **Optimizer** | Closes background apps |
@@ -101,7 +101,7 @@ On many Google TV devices the stock launcher also has to be disabled. The [insta
 
 Hyper TV OS checks this repository's releases about every 12 hours, and when the TV starts or wakes. Only release builds update themselves. You can be reminded tomorrow, skip a version, or turn checks off.
 
-Android asks you to confirm each install. To skip that, switch on **Hyper updates** under the TV's *Device Preferences → Accessibility* (menu names vary). This optional accessibility service listens only to Android's package installer and presses Install only just after Hyper has started its own update.
+On Android 12 and newer, Hyper updates itself without asking. On older versions Android asks you to confirm each install; to skip that, switch on **Hyper updates** under the TV's *Device Preferences → Accessibility* (menu names vary). This optional accessibility service listens only to Android's package installer and presses Install only just after Hyper has started its own update.
 
 With it on, the TV also lands on Hyper's Home when it wakes, whatever was showing before. Switch that off under **Settings, Home screen, Open Home**. Without the helper, Android doesn't reliably let an app do this.
 
@@ -123,9 +123,9 @@ On the recorder:
 ## Compatibility and known limits
 
 - Android TV / Google TV on Android 8.0 or newer. Tested on two devices: a TCL Google TV running Android 14 and a Xiaomi TV running Android 11. Reports from other TVs are very welcome.
-- Silent updating has been verified on the Xiaomi TV after waking from standby, not after a full restart or on the TCL. On the Xiaomi, its Live TV screen shows for some seconds after waking before the update check begins, and again briefly after the install before Home returns.
-- Switching Wi-Fi networks and recovering from a wrong password have had little real-world testing, as has voice search transcription.
-- The app targets API 28 on purpose, because newer targets are not allowed to switch Wi-Fi. It is meant to be sideloaded and is not suitable for Google Play.
+- Updating without a confirmation has been verified with the helper on the Xiaomi TV (Android 11) after waking from standby. The Android 12+ route has not yet been verified on a TV.
+- Voice search transcription has had little real-world testing.
+- The app is meant to be sideloaded and is not published on Google Play. Camera access on Android 17 has not been tested on a device.
 - Eco figures are estimates built from assumptions you can read in the app, not meter readings. Prices are shown in rupees.
 
 ## Privacy
@@ -134,7 +134,7 @@ No telemetry, crash reporting, analytics, ads or sign-in. The network is used fo
 
 ## Build from source
 
-Needs JDK 17 and the Android SDK (platform 34).
+Needs JDK 25 and the Android SDK (platform 37.2).
 
 ```sh
 cd hyper-tv-os

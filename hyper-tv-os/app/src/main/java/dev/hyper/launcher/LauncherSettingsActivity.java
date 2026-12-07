@@ -269,7 +269,7 @@ public final class LauncherSettingsActivity extends Activity {
         Runnable read = () -> {
             memory.setText(freeMemory());
             storage.setText(freeStorage());
-            String ssid = new WifiSwitcher(this).currentSsid();
+            String ssid = WifiPanel.ssid(this);
             network.setText(ssid.isEmpty() ? "—" : ssid);
         };
         read.run();

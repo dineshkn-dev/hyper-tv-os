@@ -39,6 +39,12 @@ public final class CamerasActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        // Android 17 asks before an app may reach devices on the home network.
+        if (android.os.Build.VERSION.SDK_INT >= 37
+                && checkSelfPermission(android.Manifest.permission.ACCESS_LOCAL_NETWORK)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{
+                    android.Manifest.permission.ACCESS_LOCAL_NETWORK}, 61);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         root = new FrameLayout(this);
         root.setBackgroundColor(Ui.BLACK);

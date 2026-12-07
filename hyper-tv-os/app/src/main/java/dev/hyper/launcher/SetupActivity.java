@@ -77,7 +77,9 @@ public final class SetupActivity extends Activity {
                 () -> getPackageManager().canRequestPackageInstalls(),
                 () -> special(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, true,
                         "Apps, Security and restrictions, Unknown sources"));
-        row("Install without asking",
+        // Android 12 and newer need no helper to update; it still opens Home on wake.
+        row(android.os.Build.VERSION.SDK_INT >= 31 ? "Open Home on wake"
+                        : "Install without asking",
                 "Optional. In TV settings: Device Preferences, Accessibility, Hyper updates.",
                 () -> InstallHelper.enabled(this),
                 () -> special(Settings.ACTION_SETTINGS, false,
