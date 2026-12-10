@@ -71,6 +71,32 @@ public final class HomeActivity extends Activity {
         }
     };
     private final Runnable offerUpdate = this::offerUpdate;
+    /**
+     * When the TV wakes, the TCL framework can flag this window "screen off" and stop
+     * drawing it for good, though input keeps arriving. Notice and rebuild the window.
+     */
+    private static final long FROZEN_CHECK_MS = 4_000;
+    private long lastDraw;
+    private final Runnable frozenCheck = new Runnable() {
+        @Override public void run() {
+            View decor = getWindow().getDecorView();
+            long asked = android.os.SystemClock.uptimeMillis();
+            decor.invalidate();
+            handler.postDelayed(() -> frozenVerdict(asked), 1_500);
+        }
+    };
+    private boolean drawWatch;
+    private void frozenVerdict(long asked) {
+        if (!drawWatch) return;
+        boolean live = hasWindowFocus()
+                && getSystemService(android.os.PowerManager.class).isInteractive();
+        if (live && lastDraw < asked) {
+            android.util.Log.w("HyperHome", "Window stopped drawing; recreating");
+            recreate();
+        } else {
+            handler.postDelayed(frozenCheck, FROZEN_CHECK_MS);
+        }
+    }
     /** Apps publish progress while Home is showing: pick it up as it happens. */
     private android.database.ContentObserver watching;
     private final Runnable tick = new Runnable() {
@@ -158,6 +184,8 @@ public final class HomeActivity extends Activity {
         registerReceiver(screenOff, new IntentFilter(Intent.ACTION_SCREEN_OFF));
         setContentView(root);
         getWindow().setBackgroundDrawable(null);
+        root.getViewTreeObserver().addOnDrawListener(
+                () -> lastDraw = android.os.SystemClock.uptimeMillis());
         // One highlight follows focus along the top bar.
         root.getViewTreeObserver().addOnGlobalFocusChangeListener((old, now) -> {
             if (!topBar.focusables().contains(now)) glass.focus(null);
@@ -261,6 +289,9 @@ public final class HomeActivity extends Activity {
         topBar.refresh();
         tabs[tab].resumed();
         handler.postDelayed(tick, 10_000L);
+        lastDraw = android.os.SystemClock.uptimeMillis();
+        drawWatch = true;
+        handler.postDelayed(frozenCheck, FROZEN_CHECK_MS);
         watching = new android.database.ContentObserver(handler) {
             @Override public void onChange(boolean self) {
                 // Players write often: gather a burst into one reload.
@@ -325,6 +356,8 @@ public final class HomeActivity extends Activity {
             saveOrder();
         }
         handler.removeCallbacks(tick);
+        drawWatch = false;
+        handler.removeCallbacks(frozenCheck);
         handler.removeCallbacks(refresh);
         handler.removeCallbacks(offerUpdate);
         tabs[tab].paused();

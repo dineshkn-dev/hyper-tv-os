@@ -22,7 +22,9 @@
 
 </div>
 
-**New in 2.9:** built for current Android, a Wi-Fi dropdown showing your connection, and updates without a confirmation on Android 12 and newer. See the [changelog](CHANGELOG.md).
+**New in 2.9.1:** Home recovers by itself if the TV wakes with a frozen screen.
+
+**In 2.9:** built for current Android, a Wi-Fi dropdown showing your connection, and updates without a confirmation on Android 12 and newer. See the [changelog](CHANGELOG.md).
 
 Stock TV launchers are billboards. Hyper TV OS shows your apps and unfinished shows, and nothing you didn't ask for: no sponsored rows, no account, no tracking. It is plain Java on Android framework APIs, with **no third-party libraries**, and the download is under 1 MB.
 

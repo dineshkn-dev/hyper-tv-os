@@ -2,6 +2,11 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org).
 
+## [2.9.1] - 2026-12-10
+
+### Fixed
+- Home no longer freezes after the TV wakes: on some TCL TVs the system stops drawing Home's window while the buttons still register. Home now notices that it has stopped drawing and rebuilds its window
+
 ## [2.9.0] - 2026-12-07
 
 ### Changed

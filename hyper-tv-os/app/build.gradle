@@ -22,8 +22,8 @@ android {
         applicationId "dev.hyper.launcher"
         minSdk 26
         targetSdk 37
-        versionCode 14
-        versionName "2.9.0"
+        versionCode 15
+        versionName "2.9.1"
     }
 
     signingConfigs {
