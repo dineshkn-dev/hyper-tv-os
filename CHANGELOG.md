@@ -4,6 +4,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-29
+
 ### Added
 - Live TV: Tamil, Telugu, Kannada and Hindi music channels, opened from a button in the top bar. Up and Down change channel, OK opens the channel list, holding OK keeps a favourite and number keys jump to a channel
 

@@ -22,7 +22,7 @@
 
 </div>
 
-**New in 2.9.1:** Home recovers by itself if the TV wakes with a frozen screen.
+**New in 2.10:** Live TV with Tamil, Telugu, Kannada and Hindi music channels, from a button in the top bar. See [Live TV](#live-tv).
 
 **In 2.9:** built for current Android, a Wi-Fi dropdown showing your connection, and updates without a confirmation on Android 12 and newer. See the [changelog](CHANGELOG.md).
 
@@ -144,6 +144,7 @@ The channels are streams run by third parties, found in public lists and bundled
 - Updating without a confirmation has been verified on the TCL Google TV (Android 14), and with the helper on the Xiaomi TV (Android 11) after waking from standby. On the TCL with the helper off, Home did not reopen after the update: the TV blocked the app's restart and showed the app behind it.
 - Voice search transcription has had little real-world testing.
 - The app is meant to be sideloaded and is not published on Google Play. Camera access on Android 17 has not been tested on a device.
+- Live TV streams are run by third parties. Some do not play, a few have sound without picture, and most have not been watched on a TV.
 - Eco figures are estimates built from assumptions you can read in the app, not meter readings. Prices are shown in rupees.
 
 ## Privacy
