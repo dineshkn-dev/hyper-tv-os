@@ -55,11 +55,9 @@ final class Tuner {
         open(0);
     }
 
-    /** Tries the channel again if it was given up on. False when there was nothing to do. */
-    boolean retry() {
-        if (!gaveUp) return false;
-        play(channel);
-        return true;
+    /** True once every source has failed, until the next zap, play or stop. */
+    boolean gaveUp() {
+        return gaveUp;
     }
 
     /** Ends the current attempt. The channel stays selected. */

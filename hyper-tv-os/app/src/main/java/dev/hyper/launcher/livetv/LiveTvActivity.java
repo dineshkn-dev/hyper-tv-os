@@ -36,7 +36,7 @@ import dev.hyper.launcher.ui.Ui;
 
 /**
  * Live TV, full screen. Up and down or the channel keys change channel, OK tries a
- * failed channel again. The player exists only while this screen is visible.
+ * failed channel again or resumes a paused one. The player exists only while this screen is visible.
  */
 @OptIn(markerClass = UnstableApi.class)
 public final class LiveTvActivity extends Activity {
@@ -66,7 +66,7 @@ public final class LiveTvActivity extends Activity {
 
         @Override public void unavailable(Channel channel) {
             clearPlayer();
-            showMessage("This channel is not available\nPress OK to try again");
+            showMessage("This channel is not available\nPress OK to try again", 0);
             root.setKeepScreenOn(false);
         }
     }, new Tuner.Timer() {
@@ -144,7 +144,7 @@ public final class LiveTvActivity extends Activity {
         super.onStart();
         Channel channel = tuner.channel() != null ? tuner.channel() : store.last();
         if (channel == null) {
-            showMessage("There are no channels");
+            showMessage("There are no channels", 0);
             return;
         }
         player = new ExoPlayer.Builder(this).build();
@@ -206,10 +206,17 @@ public final class LiveTvActivity extends Activity {
         tuner.zap(next);
     }
 
-    /** Tries a failed channel again. False when the channel has not failed. */
+    /**
+     * Tries a failed channel again, or resumes one that another app's sound paused.
+     * False when there was nothing to do.
+     */
     boolean retry() {
-        if (!tuner.retry()) return false;
-        announce(tuner.channel());
+        if (tuner.gaveUp()) {
+            play(group, tuner.channel());
+            return true;
+        }
+        if (player == null || player.getPlayWhenReady()) return false;
+        player.play();
         return true;
     }
 
@@ -237,8 +244,9 @@ public final class LiveTvActivity extends Activity {
     // Playback.
 
     private void open(Channel channel, Channel.Source source, int attempt) {
-        root.setKeepScreenOn(true);
         showLogo(channel);
+        // Below the loading spinner, which sits in the middle.
+        if (source != channel.sources.get(0)) showMessage("Trying another source", 56);
         Map<String, String> headers = new HashMap<>();
         headers.put("User-Agent", USER_AGENT);
         headers.putAll(source.headers);
@@ -253,6 +261,16 @@ public final class LiveTvActivity extends Activity {
                 .createMediaSource(MediaItem.fromUri(source.url)));
         player.prepare();
         player.play();
+        keepScreenOn();
+    }
+
+    /**
+     * On while playing or trying to, which the tuner limits to 15 s per source, so a
+     * short stall cannot start the screensaver. Off when paused by another app.
+     */
+    private void keepScreenOn() {
+        root.setKeepScreenOn(player.getPlayWhenReady() && player.getPlaybackSuppressionReason()
+                == Player.PLAYBACK_SUPPRESSION_REASON_NONE);
     }
 
     private void clearPlayer() {
@@ -276,6 +294,14 @@ public final class LiveTvActivity extends Activity {
             else if (state == Player.STATE_READY) check();
             // A live stream has no end, so this one went off the air.
             else if (state == Player.STATE_ENDED) tuner.failed(attempt);
+        }
+
+        @Override public void onPlayWhenReadyChanged(boolean play, int reason) {
+            keepScreenOn();
+        }
+
+        @Override public void onPlaybackSuppressionReasonChanged(int reason) {
+            keepScreenOn();
         }
 
         @Override public void onRenderedFirstFrame() {
@@ -306,7 +332,9 @@ public final class LiveTvActivity extends Activity {
         private void check() {
             if (player.getPlaybackState() != Player.STATE_READY) return;
             if (!frame && player.getCurrentTracks().containsType(C.TRACK_TYPE_VIDEO)) return;
-            if (tuner.playing(attempt)) store.setLast(tuner.channel());
+            if (!tuner.playing(attempt)) return;
+            message.setVisibility(View.GONE);
+            store.setLast(tuner.channel());
         }
     }
 
@@ -342,8 +370,9 @@ public final class LiveTvActivity extends Activity {
         banner.animate().alpha(alpha).setDuration(Ui.MOTION_MS).setInterpolator(Ui.EASE).start();
     }
 
-    private void showMessage(String text) {
+    private void showMessage(String text, int belowCentreDp) {
         message.setText(text);
+        message.setTranslationY(Ui.dp(this, belowCentreDp));
         message.setVisibility(View.VISIBLE);
     }
 }

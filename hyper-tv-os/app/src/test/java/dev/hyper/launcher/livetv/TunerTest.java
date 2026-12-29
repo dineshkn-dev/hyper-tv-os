@@ -164,21 +164,23 @@ public class TunerTest {
         assertCalls("load a1", "load a2");
     }
 
-    @Test public void retryStartsOverOnlyAfterGivingUp() {
-        assertFalse(tuner.retry());
-        tuner.play(b);
-        assertFalse(tuner.retry());
+    @Test public void playAfterGivingUpStartsOverAtTheFirstSource() {
+        assertFalse(tuner.gaveUp());
+        tuner.play(a);
         tuner.failed(attempt);
-        assertTrue(tuner.retry());
-        assertCalls("load b1", "unavailable B", "load b1");
-        assertFalse(tuner.retry());
+        assertFalse(tuner.gaveUp());
+        tuner.failed(attempt);
+        assertTrue(tuner.gaveUp());
+        tuner.play(tuner.channel());
+        assertFalse(tuner.gaveUp());
+        assertCalls("load a1", "load a2", "unavailable A", "load a1");
     }
 
     @Test public void zapLeavesTheFailedState() {
         tuner.play(b);
         tuner.failed(attempt);
         tuner.zap(c);
-        assertFalse(tuner.retry());
+        assertFalse(tuner.gaveUp());
         timer.advance(300);
         assertCalls("load b1", "unavailable B", "load c1");
     }
