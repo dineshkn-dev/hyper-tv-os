@@ -19,11 +19,11 @@ import java.security.MessageDigest;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Image loader for Watch Next art.
+/** Image loader for Watch Next art and channel logos.
  *  Two-level cache: memory LRU + on-disk cache in the cache directory. */
-final class BitmapLoader {
+public final class BitmapLoader {
 
-    interface Callback {
+    public interface Callback {
         void onBitmap(Bitmap bitmap);
     }
 
@@ -39,7 +39,7 @@ final class BitmapLoader {
 
     private BitmapLoader() {}
 
-    static void load(Context ctx, String uri, int reqW, int reqH, Callback cb) {
+    public static void load(Context ctx, String uri, int reqW, int reqH, Callback cb) {
         if (uri == null || uri.isEmpty()) {
             cb.onBitmap(null);
             return;

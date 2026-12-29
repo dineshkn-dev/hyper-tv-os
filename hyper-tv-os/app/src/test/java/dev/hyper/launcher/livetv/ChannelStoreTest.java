@@ -121,4 +121,9 @@ public class ChannelStoreTest {
         saved.put("liveFavourites", "Tamil/Removed\nTamil/Beta");
         assertEquals(List.of("Tamil/Beta"), names(store().inGroup("Favourites")));
     }
+
+    @Test public void groupsAreInScreenOrder() {
+        assertEquals(java.util.Arrays.asList(
+                "Favourites", "Tamil", "Telugu", "Kannada", "Hindi Music"), ChannelStore.GROUPS);
+    }
 }

@@ -66,6 +66,10 @@ android {
 }
 
 dependencies {
+    // Live TV playback. The only shipped library.
+    implementation 'androidx.media3:media3-exoplayer:1.11.2'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.11.2'
+    implementation 'androidx.media3:media3-ui:1.11.2'
     testImplementation 'junit:junit:4.13.2'
     // android.jar only has org.json stubs, so local tests need a real copy.
     testImplementation 'org.json:json:20250517'

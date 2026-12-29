@@ -21,6 +21,10 @@ public final class ChannelStore {
     /** A group made of the favourite channels, not one found in the list. */
     public static final String FAVOURITES = "Favourites";
 
+    /** Every group, in the order the screen offers them. */
+    public static final List<String> GROUPS = Collections.unmodifiableList(
+            Arrays.asList(FAVOURITES, "Tamil", "Telugu", "Kannada", "Hindi Music"));
+
     private static final String FAVOURITES_KEY = "liveFavourites";
     private static final String LAST_KEY = "liveLast";
 
