@@ -37,6 +37,17 @@ UNSUPPORTED = re.compile(r"token=|hdnea|hdntl|\.mpd|youtube|/live/[^/]+/[^/]+/\d
 BLOCKED = re.compile(r"jalworld|tataplay|tatasky|cdn\.jio\.com|githubusercontent\.com/amazeyourself|146\.59\.253\.52|psk=", re.I)
 CREDENTIALS = re.compile(r"//[^/?#]*@|password=|auth=|wmsauthsign=|md5=|expires=", re.I)
 ALLOWED_HEADERS = {"User-Agent", "Referer"}
+# Free channels that the brand filter would drop, each tied to the host that was checked.
+FREE = [(re.compile(n, re.I), h) for n, h in [
+    (r"^9XM\b", "wiselp.wiseplayout.com"), (r"^DD Sports", "cdn.pishow.tv"),
+    (r"^ETV ", ".cloudfront.net"), (r"^ETV ", ".akamaized.net"), (r"^History TV18", ".amagi.tv"),
+    (r"^Zee (Kannada|Telugu) News", ".cloudfront.net"), (r"^Public Movies", "fta.ektv.in"),
+    (r"^Roja Movies", "stream.rojatv.cloud"), (r"^Tamil Star TV", "acv.7starcloud.com")]]
+
+
+def is_free(ch):
+    host = urllib.parse.urlsplit(ch["url"]).hostname or ""
+    return any(n.search(ch["name"]) and (host == h or h[0] == "." and host.endswith(h)) for n, h in FREE)
 
 
 def get(url, headers=None, limit=3_000_000, timeout=12):
@@ -118,7 +129,7 @@ def select(sources):
             if reason:
                 skipped.append({"name": ch["name"], "reason": reason})
                 continue
-            if PAID.search(ch["name"]):
+            if PAID.search(ch["name"]) and not is_free(ch):
                 skipped.append({"name": ch["name"], "reason": "paid brand"})
                 continue
             seen.add(ch["url"])
