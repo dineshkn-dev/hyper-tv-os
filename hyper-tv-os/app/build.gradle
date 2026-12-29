@@ -64,3 +64,9 @@ android {
         targetCompatibility JavaVersion.VERSION_21
     }
 }
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    // android.jar only has org.json stubs, so local tests need a real copy.
+    testImplementation 'org.json:json:20250517'
+}
