@@ -35,22 +35,32 @@ import dev.hyper.launcher.BitmapLoader;
 import dev.hyper.launcher.ui.Ui;
 
 /**
- * Live TV, full screen. Up and down or the channel keys change channel, OK tries a
- * failed channel again or resumes a paused one. The player exists only while this screen is visible.
+ * Live TV, full screen. Up and down or the channel keys change channel, and number keys
+ * jump to one. OK opens the channel list, or first tries a failed channel again or resumes
+ * a paused one. Holding OK adds or removes a favourite. The player exists only while this
+ * screen is visible.
  */
 @OptIn(markerClass = UnstableApi.class)
 public final class LiveTvActivity extends Activity {
 
     private static final long BANNER_MS = 4000;
+    /** How long to wait for another digit. */
+    private static final long TYPING_MS = 1500;
+    private static final int MAX_DIGITS = 3;
     /** The list was tested with this one, and some hosts refuse unknown players. */
     private static final String USER_AGENT = "Mozilla/5.0 (Linux; Android 14) ExoPlayerLib/1.8";
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable hideBanner = () -> fadeBanner(0);
+    private final Runnable jump = this::jumpToTyped;
+    private final Runnable hideTyped = this::clearTyped;
 
     private FrameLayout root;
     private PlayerView picture;
-    private TextView message, number, name, groupLabel;
+    private TextView message, number, name, groupLabel, typedLabel;
+    /** The digits entered so far. */
+    private String typed = "";
+    private ChannelListPanel list;
     private LinearLayout banner;
     private ImageView logo;
 
@@ -100,9 +110,31 @@ public final class LiveTvActivity extends Activity {
         message.setVisibility(View.GONE);
         root.addView(message, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
         buildBanner();
-        setContentView(root);
-
         store = ChannelLoader.load(this);
+        list = new ChannelListPanel(this, store, (inGroup, channel) -> {
+            list.close();
+            // Choosing what is already playing only closes the list.
+            if (channel == tuner.channel() && !tuner.gaveUp()) {
+                group = inGroup;
+                retry();
+                announce(channel);
+                showLogo(channel);
+            } else {
+                play(inGroup, channel);
+            }
+        });
+        root.addView(list, new FrameLayout.LayoutParams(
+                Ui.dp(this, ChannelListPanel.WIDTH_DP), -1, Gravity.START));
+        typedLabel = Ui.text(this, "", 32, Ui.WHITE);
+        typedLabel.setTypeface(Ui.medium());
+        typedLabel.setPadding(Ui.dp(this, 24), Ui.dp(this, 14), Ui.dp(this, 24), Ui.dp(this, 14));
+        typedLabel.setBackground(Ui.rounded(this, 0xD91C1C1E, 20));
+        typedLabel.setVisibility(View.GONE);
+        FrameLayout.LayoutParams tp =
+                new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
+        tp.setMargins(0, Ui.dp(this, 36), Ui.dp(this, 48), 0);
+        root.addView(typedLabel, tp);
+        setContentView(root);
     }
 
     private void buildBanner() {
@@ -160,6 +192,8 @@ public final class LiveTvActivity extends Activity {
         super.onStop();
         tuner.stop();
         main.removeCallbacks(hideBanner);
+        list.close();
+        clearTyped();
         root.setKeepScreenOn(false);
         if (player == null) return;
         picture.setPlayer(null);
@@ -168,21 +202,7 @@ public final class LiveTvActivity extends Activity {
         events = null;
     }
 
-    // What the channel list needs.
-
-    ChannelStore store() {
-        return store;
-    }
-
-    /** The selected channel, which may still be loading. Null when there are none. */
-    Channel channel() {
-        return tuner.channel();
-    }
-
-    /** The group that up and down move through. Null when there are no channels. */
-    String group() {
-        return group;
-    }
+    // Changing channel.
 
     /** Plays a channel now. Up and down then move through the given group. */
     void play(String inGroup, Channel channel) {
@@ -193,14 +213,14 @@ public final class LiveTvActivity extends Activity {
 
     /** Moves through the group, and loads once the remote rests. */
     void zap(int delta) {
-        List<Channel> list = store.inGroup(group);
+        List<Channel> channels = store.inGroup(group);
         Channel current = tuner.channel();
-        if (list.isEmpty() && current != null) {
+        if (channels.isEmpty() && current != null) {
             // The last favourite was removed while watching it.
             group = current.group;
-            list = store.inGroup(group);
+            channels = store.inGroup(group);
         }
-        Channel next = store.step(list, current, delta);
+        Channel next = store.step(channels, current, delta);
         if (next == null) return;
         announce(next);
         tuner.zap(next);
@@ -220,25 +240,128 @@ public final class LiveTvActivity extends Activity {
         return true;
     }
 
+    private void openList() {
+        main.removeCallbacks(hideBanner);
+        fadeBanner(0);
+        list.open(group, tuner.channel());
+    }
+
+    /** Adds or removes the channel on screen, and says which in the banner. */
+    private void toggleFavourite() {
+        Channel channel = tuner.channel();
+        store.toggleFavourite(channel);
+        showBanner(store.isFavourite(channel) ? "Added to Favourites" : "Removed from Favourites");
+    }
+
+    // The remote. While the list is open it has the focus, and only the keys it
+    // does not use arrive here.
+
     @Override public boolean onKeyDown(int code, KeyEvent event) {
         if (player == null) return super.onKeyDown(code, event);
+        int digit = digit(code);
+        if (digit >= 0) {
+            if (event.getRepeatCount() == 0) type(digit);
+            return true;
+        }
         switch (code) {
-            case KeyEvent.KEYCODE_DPAD_UP:
             case KeyEvent.KEYCODE_CHANNEL_DOWN:
-                zap(-1);
-                return true;
-            case KeyEvent.KEYCODE_DPAD_DOWN:
             case KeyEvent.KEYCODE_CHANNEL_UP:
-                zap(1);
+                clearTyped();
+                list.close();
+                zap(code == KeyEvent.KEYCODE_CHANNEL_UP ? 1 : -1);
+                return true;
+            case KeyEvent.KEYCODE_DPAD_UP:
+            case KeyEvent.KEYCODE_DPAD_DOWN:
+                int delta = code == KeyEvent.KEYCODE_DPAD_DOWN ? 1 : -1;
+                if (list.isOpen()) {
+                    // The list is at its end. Holding the key stops there.
+                    if (event.getRepeatCount() == 0) list.wrap(delta);
+                } else {
+                    clearTyped();
+                    zap(delta);
+                }
+                return true;
+            case KeyEvent.KEYCODE_DPAD_LEFT:
+            case KeyEvent.KEYCODE_DPAD_RIGHT:
+                if (!list.isOpen()) return super.onKeyDown(code, event);
+                list.switchGroup(code == KeyEvent.KEYCODE_DPAD_RIGHT ? 1 : -1);
                 return true;
             case KeyEvent.KEYCODE_DPAD_CENTER:
             case KeyEvent.KEYCODE_ENTER:
             case KeyEvent.KEYCODE_NUMPAD_ENTER:
-                if (event.getRepeatCount() == 0) retry();
+                // Acts on release, so that holding can mean something else.
+                if (event.getRepeatCount() == 0 && !list.isOpen()) event.startTracking();
                 return true;
             default:
                 return super.onKeyDown(code, event);
         }
+    }
+
+    @Override public boolean onKeyLongPress(int code, KeyEvent event) {
+        if (player == null || !isOk(code)) return super.onKeyLongPress(code, event);
+        clearTyped();
+        toggleFavourite();
+        return true;
+    }
+
+    @Override public boolean onKeyUp(int code, KeyEvent event) {
+        if (player == null || !isOk(code)) return super.onKeyUp(code, event);
+        if (!event.isTracking() || event.isCanceled() || list.isOpen()) return true;
+        if (!typed.isEmpty()) jumpToTyped();
+        else if (!retry()) openList();
+        return true;
+    }
+
+    @Override public void onBackPressed() {
+        if (!typed.isEmpty()) clearTyped();
+        else if (list.isOpen()) list.close();
+        else super.onBackPressed();
+    }
+
+    private static boolean isOk(int code) {
+        return code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER
+                || code == KeyEvent.KEYCODE_NUMPAD_ENTER;
+    }
+
+    private static int digit(int code) {
+        if (code >= KeyEvent.KEYCODE_0 && code <= KeyEvent.KEYCODE_9)
+            return code - KeyEvent.KEYCODE_0;
+        if (code >= KeyEvent.KEYCODE_NUMPAD_0 && code <= KeyEvent.KEYCODE_NUMPAD_9)
+            return code - KeyEvent.KEYCODE_NUMPAD_0;
+        return -1;
+    }
+
+    private void type(int digit) {
+        // No channel number starts with zero.
+        if (typed.isEmpty() && digit == 0) return;
+        typed += digit;
+        typedLabel.setText(typed);
+        typedLabel.setVisibility(View.VISIBLE);
+        main.removeCallbacks(hideTyped);
+        main.removeCallbacks(jump);
+        if (typed.length() == MAX_DIGITS) jumpToTyped();
+        else main.postDelayed(jump, TYPING_MS);
+    }
+
+    private void jumpToTyped() {
+        Channel channel = store.byNumber(Integer.parseInt(typed));
+        if (channel != null) {
+            clearTyped();
+            list.close();
+            play(channel.group, channel);
+            return;
+        }
+        typedLabel.setText("No channel " + typed);
+        typed = "";
+        main.removeCallbacks(jump);
+        main.postDelayed(hideTyped, TYPING_MS);
+    }
+
+    private void clearTyped() {
+        typed = "";
+        main.removeCallbacks(jump);
+        main.removeCallbacks(hideTyped);
+        typedLabel.setVisibility(View.GONE);
     }
 
     // Playback.
@@ -257,7 +380,10 @@ public final class LiveTvActivity extends Activity {
         events = new Events(attempt);
         player.addListener(events);
         // Every source is HLS, including the few whose address does not say so.
+        // Reads the stream itself to find its tracks: some playlists forget to name the
+        // video, which would then play as sound only.
         player.setMediaSource(new HlsMediaSource.Factory(http)
+                .setAllowChunklessPreparation(false)
                 .createMediaSource(MediaItem.fromUri(source.url)));
         player.prepare();
         player.play();
@@ -344,9 +470,13 @@ public final class LiveTvActivity extends Activity {
         message.setVisibility(View.GONE);
         number.setText(String.valueOf(channel.number));
         name.setText(channel.name);
-        groupLabel.setText(group);
         logo.setTag(null);
         logo.setVisibility(View.GONE);
+        showBanner(group);
+    }
+
+    private void showBanner(String detail) {
+        groupLabel.setText(detail);
         fadeBanner(1);
         main.removeCallbacks(hideBanner);
         main.postDelayed(hideBanner, BANNER_MS);

@@ -2,7 +2,7 @@
 
 ## Projects
 
-- `hyper-tv-os/` — Android TV launcher app (`dev.hyper.launcher`). Java and framework APIs only; no third-party dependencies.
+- `hyper-tv-os/` — Android TV launcher app (`dev.hyper.launcher`). Java and framework APIs only. Media3 (Live TV playback) is the only third-party dependency allowed.
 - `web/` — ADB package dashboard (can disable/uninstall packages). Run: `python3 web/server.py <tv-ip>:5555` or `TV_ADDR=<tv-ip>:5555 python3 web/server.py` (serves :8787).
 
 ## Build & deploy hyper-tv-os
@@ -25,6 +25,10 @@ adb -s "$TV" exec-out screencap -p > /tmp/shot.png   # verify visually
 - Gradle 9.9.3 (brew) + AGP 9.5.3 + platform 37.2 + JDK 25 (`openjdk@25`).
 - To make it the default home: `adb -s "$TV" shell pm disable-user com.google.android.apps.tv.launcherx` (or equivalent stock launcher) then `cmd package set-home-activity dev.hyper.launcher/.HomeActivity`.
 - Rollback on a TCL/Google TV: `pm enable com.google.android.apps.tv.launcherx com.google.android.tungsten.setupwraith && pm set-home-activity com.google.android.apps.tv.launcherx`
+
+## Live TV channels
+
+The app plays the bundled list `hyper-tv-os/app/src/main/assets/channels.json`. Rebuild it with `python3 tools/livetv/build_channels.py` (needs the network and a logged in `gh`). It tests every stream, keeps the working ones and writes `tools/livetv/report.txt`. Run its tests with `python3 -m unittest discover -s tools/livetv`.
 
 ## Releasing
 

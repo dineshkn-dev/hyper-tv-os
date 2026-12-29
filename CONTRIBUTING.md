@@ -15,7 +15,7 @@ Open an issue with the matching template. Include the TV model, Android version 
 
 ## House rules
 
-- Java and framework APIs only. No third-party dependencies without a very strong reason.
+- Java and framework APIs only, plus Media3 for Live TV. No other third-party dependencies without a very strong reason.
 - Respect the [performance rules](docs/ARCHITECTURE.md#performance-rules).
 - No ads, analytics or tracking.
 - Do not raise `targetSdk` (see the architecture notes).

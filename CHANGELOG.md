@@ -2,6 +2,15 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+- Live TV: Tamil, Telugu, Kannada and Hindi music channels, opened from a button in the top bar. Up and Down change channel, OK opens the channel list, holding OK keeps a favourite and number keys jump to a channel
+
+### Changed
+- The app now includes its first third-party library, Media3, to play Live TV. The download grows from under 1 MB to about 4 MB
+- Plain http connections are allowed, because some Live TV streams are not offered over https
+
 ## [2.9.1] - 2026-12-10
 
 ### Fixed

@@ -26,7 +26,7 @@
 
 **In 2.9:** built for current Android, a Wi-Fi dropdown showing your connection, and updates without a confirmation on Android 12 and newer. See the [changelog](CHANGELOG.md).
 
-Stock TV launchers are billboards. Hyper TV OS shows your apps and unfinished shows, and nothing you didn't ask for: no sponsored rows, no account, no tracking. It is plain Java on Android framework APIs, with **no third-party libraries**, and the download is under 1 MB.
+Stock TV launchers are billboards. Hyper TV OS shows your apps and unfinished shows, and nothing you didn't ask for: no sponsored rows, no account, no tracking. It is plain Java on Android framework APIs. The only third-party library is Media3, which plays Live TV, and the download is about 4 MB.
 
 ## Screenshots
 
@@ -81,6 +81,7 @@ Full-quality recordings are attached to the [2.1.0](https://github.com/dineshkn-
 | **TV settings** | One shortcut from the launcher's Settings to the TV's own |
 | **Wi-Fi menu** | Name, signal, band, speed and addresses of the current connection, with a shortcut to the TV's Wi-Fi settings |
 | **Cameras** | Live view of your home recorder, up to eight at a time or full screen, with sound from one camera, one press from the top bar |
+| **Live TV** | Tamil, Telugu, Kannada and Hindi music channels from openly published lists, with favourites and a channel list over the video |
 | **Eco dashboard** | Screen time by day and app, with an estimate of the electricity and CO₂ behind it |
 | **Optimizer** | Closes background apps |
 | **Hyper News** | An ambient news screensaver |
@@ -122,6 +123,21 @@ On the recorder:
 - Only addresses on your own network, or a private VPN, are accepted. Video is not encrypted in transit, so don't forward the recorder's ports on your router.
 - Live view works with a real CP Plus recorder; most testing used the stand-in in [`scripts/fake_dvr.py`](scripts/fake_dvr.py). Main streams in the grid, long unattended viewing and H.265 are not yet verified.
 
+## Live TV
+
+Press the TV button in the top bar. It opens on the last channel you watched.
+
+| Button | What it does |
+|---|---|
+| Up, Down, CH+ and CH- | Change channel |
+| OK | Open the channel list, or try again when a channel is not available |
+| Hold OK | Add or remove a favourite, in the list or while watching |
+| Left, Right (in the list) | Switch between Favourites, Tamil, Telugu, Kannada and Hindi Music |
+| Number keys | Jump to a channel |
+| Back | Close the list, then leave Live TV |
+
+The channels are streams run by third parties, found in public lists and bundled with the app. They can stop working or change at any time, and this project does not control them. Some of them are only offered over plain http, which is not encrypted.
+
 ## Compatibility and known limits
 
 - Android TV / Google TV on Android 8.0 or newer. Tested on two devices: a TCL Google TV running Android 14 and a Xiaomi TV running Android 11. Reports from other TVs are very welcome.
@@ -132,7 +148,7 @@ On the recorder:
 
 ## Privacy
 
-No telemetry, crash reporting, analytics, ads or sign-in. The network is used for update checks (GitHub), weather ([ipwho.is](https://ipwho.is) for an approximate location, then [Open-Meteo](https://open-meteo.com)), the news screensaver, artwork supplied by your apps, your camera recorder on your own network or VPN, and your TV's speech service. Every permission is explained in [PRIVACY.md](docs/PRIVACY.md).
+No telemetry, crash reporting, analytics, ads or sign-in. The network is used for update checks (GitHub), weather ([ipwho.is](https://ipwho.is) for an approximate location, then [Open-Meteo](https://open-meteo.com)), the news screensaver, artwork supplied by your apps, Live TV streams and channel logos from third-party hosts, your camera recorder on your own network or VPN, and your TV's speech service. Every permission is explained in [PRIVACY.md](docs/PRIVACY.md).
 
 ## Build from source
 

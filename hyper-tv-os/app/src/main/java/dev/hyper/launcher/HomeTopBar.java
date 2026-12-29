@@ -57,6 +57,10 @@ final class HomeTopBar extends LinearLayout {
         eco = status("", () -> open(dev.hyper.launcher.eco.EcoActivity.class));
         Ui.setIcon(eco, R.drawable.ic_leaf, false);
         eco.setContentDescription("Screen time and eco");
+        TextView liveTv = status("",
+                () -> open(dev.hyper.launcher.livetv.LiveTvActivity.class));
+        Ui.setIcon(liveTv, R.drawable.ic_live_tv, false);
+        liveTv.setContentDescription("Live TV");
         cameras = status("", () -> open(dev.hyper.launcher.cameras.CamerasActivity.class));
         Ui.setIcon(cameras, R.drawable.ic_camera, false);
         cameras.setContentDescription("Cameras");

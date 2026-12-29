@@ -49,6 +49,11 @@ public class ChannelStoreTest {
         return out;
     }
 
+    @Test public void findsByNumber() throws JSONException {
+        assertEquals("Gamma", store().byNumber(3).name);
+        assertNull(store().byNumber(9));
+    }
+
     @Test public void parsesSourcesAndHeaders() throws JSONException {
         Channel c = store().inGroup("Telugu").get(0);
         assertEquals(4, c.number);

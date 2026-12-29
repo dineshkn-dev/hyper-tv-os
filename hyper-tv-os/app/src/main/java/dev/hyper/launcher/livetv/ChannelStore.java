@@ -83,6 +83,13 @@ public final class ChannelStore {
         return out;
     }
 
+    /** The channel with this number, or null. */
+    public Channel byNumber(int number) {
+        for (Channel c : channels)
+            if (c.number == number) return c;
+        return null;
+    }
+
     /**
      * The channel delta places from current, wrapping at both ends. When current is not
      * in the list, going up enters at the first channel and going down at the last.
