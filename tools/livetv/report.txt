@@ -1,0 +1,422 @@
+Sources (entries read)
+  112  https://iptv-org.github.io/iptv/languages/tam.m3u
+  70  https://iptv-org.github.io/iptv/languages/tel.m3u
+  31  https://iptv-org.github.io/iptv/languages/kan.m3u
+  348  https://iptv-org.github.io/iptv/languages/hin.m3u
+  834  https://iptv-org.github.io/iptv/countries/in.m3u
+  774  https://iptv-org.github.io/iptv/categories/music.m3u
+  2194  https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8
+  0  https://raw.githubusercontent.com/naveenland4/News_Channels/HEAD/assets/info.m3u8
+  80  https://raw.githubusercontent.com/naveenland4/News_Channels/HEAD/news_channels.m3u
+  4  https://raw.githubusercontent.com/maniisme/IPTV-Tamil/HEAD/tamiltv.m3u
+  573  https://raw.githubusercontent.com/arunnivas85/IPTV-Tamil/HEAD/TWCIPTV.m3u
+  554  https://raw.githubusercontent.com/arunnivas85/IPTV-Tamil/HEAD/TamilTvPlaylist.m3u
+  29  https://raw.githubusercontent.com/raghsss/TV/HEAD/kan.m3u
+  223  https://raw.githubusercontent.com/uvharris/Indian-IPTV/HEAD/IN-M3u-File-1-1904-2020.m3u
+
+Dead streams (198)
+  Kannada | Aastha Kannada | https://cdn-3.pishow.tv/live/234/master.m3u8
+  Kannada | Republic Kannada | https://cdn-3.pishow.tv/live/298/master.m3u8
+  Kannada | Republic Kannada | https://vg-republictvlive.akamaized.net/ptnr-republicweb/title-Republic_TV_Kannada/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/1acd1ce1-c6a7-4ae4-afa1-133ffb111ebb/main.m3u8
+  Tamil | A2A TV | https://live.sscloud7.in/live/a2atv/index.m3u8
+  Tamil | ACP TV Madurai | https://stream.iplive.xyz/acptvclassic/acptvhd/index.m3u8
+  Tamil | Aadvik TV | https://ipcloud.live/sachintv/aadviktv/index.m3u8
+  Tamil | Aalaya Magimai TV | https://app.ashokadigital.net/aalayamagimaitv/aalayamagimaitv/index.m3u8
+  Tamil | Aaryaa TV | https://live.sscloud7.in/live/aaryaatv/index.m3u8
+  Tamil | Aasai TV | https://notvstream.in/aasaitv/aasaitv.m3u8
+  Tamil | Advika TV | http://stream.advikadigital.in/advika/advika/index.m3u8
+  Tamil | Ajay TV | https://server.sscloud7.in/live/ajaytv/index.m3u8
+  Tamil | Akash TV | https://account2.livebox.co.in/AkashTvhls/live.m3u8
+  Tamil | Amman TV | https://app.ashokadigital.net/app/7d1a23ef/index.m3u8
+  Tamil | Anandam TV | https://live1.sscloud7.com/live/anandhamtv/index.m3u8
+  Tamil | Anandam TV | https://notvstream.in/anandamtv/anandamtv.m3u8
+  Tamil | Anandham TV | https://stream.galaxyott.live/live/anandhamtv/index.m3u8
+  Tamil | Anbu TV | https://ipcloud.live/anbutv/anbutvhd/index.m3u8
+  Tamil | Apple TV Nagercoil | https://play.applelive.in/appletv/appletv.m3u8
+  Tamil | Apple TV TAMILNADU BY TWC | https://stream.iplive.xyz/appletv/4kpondy/index.m3u8
+  Tamil | Apple TV | https://stream.iplive.xyz/mayatv/mayatv/index.m3u8
+  Tamil | Apple TV | https://view.rcserver.in/tmp_hls18/index.m3u8
+  Tamil | Arunai TV | https://notvstream.in/arunaitv/arunaitv.m3u8
+  Tamil | Ashoka TV | https://app.ashokadigital.net/app/12f5e922/index.m3u8
+  Tamil | Asia TV | https://stream.asiatvnet.com/1/live/master.m3u8
+  Tamil | Ayya Vaikuntar TV | https://server.sscloud7.in/live/ayyatv/index.m3u8
+  Tamil | BK TV | https://view.apserver.in/tmp_hls3/bktv/index.m3u8
+  Tamil | Bhagyam TV | https://ott.bhagyam.net/hls/bhagyamweb/index-1409148900-now.m3u8
+  Tamil | Bharathi TV | https://server.sscloud7.in/live/bharathitv/index.m3u8
+  Tamil | Boobsh TV | https://rtmp.applelive.in/boobsh/boobsh/index.m3u8
+  Tamil | Boss Television | https://play.applelive.in/vasantv/vasantv.m3u8
+  Tamil | Bright Simrose TV | https://notvstream.in/brightsimrosetv/brightsimrosetv.m3u8
+  Tamil | CSK TV | http://csktv.7starcloud.com:1935/csktv/csktvdpi/playlist.m3u8
+  Tamil | Chakra TV | https://stream.onecloudlive.in/chakratv/chekratvtju/index.m3u8
+  Tamil | City TV | https://hd.singamcloud.in/citytv/citytv/index.m3u8
+  Tamil | Dark Television | https://play.applelive.in/darktv/darktv.m3u8
+  Tamil | Deavathai TV | https://hdbox.singamcloud.in/Deavathaitv/Deavathaitv/index.m3u8
+  Tamil | Deiva Oli | https://stream.sscloud7.in/live/deivaoli/index.m3u8
+  Tamil | Deiveega Oli TV | https://app.ashokadigital.net/app/e9fa0994/index.m3u8
+  Tamil | Devi TV | http://server.mindspell.in/live/devitv/index.m3u8
+  Tamil | Dharshan TV | https://galaxyott.live/hls/dharshantv.m3u8
+  Tamil | Dharumai Adeenam TV | https://stream.onecloudlive.in/taitaltv/livetv/index.m3u8
+  Tamil | Dhejes TV | https://view.apserver.in/tmp_hls4/lingaatv/index.m3u8
+  Tamil | Dhoni TV | https://ipcloud.live/sachintv/dhonitv/index.m3u8
+  Tamil | Digital TV | https://play.applelive.in/digitaltv/digitaltv.m3u8
+  Tamil | Dtv | https://stream.d6-pro.com/Dtv/live/index.m3u8
+  Tamil | Everest TV | https://view.apserver.in/tmp_hls11/everesttv/index.m3u8
+  Tamil | G Music | https://rtmp.applelive.in/gmusic/gmusic/index.m3u8
+  Tamil | Ganesh TV | https://live.thendralcloud.in/ganeshtvlive/d0dbe915091d400bd8ee7f27f0791303.sdp/playlist.m3u8
+  Tamil | Hai TV | https://play.applelive.in/haitv/haitv.m3u8
+  Tamil | Hari TV | http://haritv.stream.ashokadigital.net/haritv/haritvhd/index.m3u8
+  Tamil | Hitech TV | https://notvstream.in/hitechtv/hitechtv.m3u8
+  Tamil | Hosanna TV | https://asia.mslivestream.net/mslive/bfba54c5c96a6359e2da0ca35f4998af.sdp/playlist.m3u8
+  Tamil | JC TV | https://play.applelive.in/jctv/jctv.m3u8
+  Tamil | JCV Musix | https://play.applelive.in/jcvtv/jcvmusix.m3u8
+  Tamil | JCV | https://play.applelive.in/jcvtv/jcvtv.m3u8
+  Tamil | JJ News Tamil | https://live.skystream.in/live/jjnewstamil/index.m3u8
+  Tamil | JR Malar TV | https://server.sscloud7.in/live/malartv/index.m3u8
+  Tamil | JRP TV | https://ipcloud.live/jrptv/jrphd/index.m3u8
+  Tamil | Jayam TV TAMILNADU BY TWC | https://view.rcserver.in/tmp_hls10/jayamtvTAMILNADU BY TWC/index.m3u8
+  Tamil | Jayam TV | https://app.ashokadigital.net/app/db285ebc/index.m3u8
+  Tamil | Jayam TV | https://view.rcserver.in/tmp_hls20/index.m3u8
+  Tamil | Jeyam TV Madurai | https://stream.onecloudlive.in/jeyam/jeyammdu/index.m3u8
+  Tamil | Jeyasubbu TV | https://view.rcserver.in/tmp_hls11/jayasubbutv/index.m3u8
+  Tamil | Jeyson TV | https://play.applelive.in/jeysontv/jeysontv.m3u8
+  Tamil | KCTN TV | http://ttv.7starcloud.com:1935/kctn/tv/playlist.m3u8
+  Tamil | KM Music | http://168.220.233.77:1935/kmmusic/kmmusic/playlist.m3u8
+  Tamil | King 24x7 | https://notvstream.in/kingtv/kingtv.m3u8
+  Tamil | Krishna TV | https://notvstream.in/krishnatv/krishnatv.m3u8
+  Tamil | Kumaran TV | https://stream.rojatv.cloud/kumarantv/gobi/index.m3u8
+  Tamil | Kumari Kathir TV | https://play.applelive.in/jjmax/jjmax.m3u8
+  Tamil | L TV | https://live.singamcloud.in/rtv/rtv/index.m3u8
+  Tamil | Leaf TV | https://view.apserver.in/tmp_hls15/leaftv/index.m3u8
+  Tamil | Like TV | https://view.apserver.in/tmp_hls16/liketv/index.m3u8
+  Tamil | Lotus TV | http:///lotustv.phoenixcreations.online/lotustv/lotustv/index.m3u8
+  Tamil | M&M TV | https://notvstream.in/mmtv/mmtv.m3u8
+  Tamil | ME24 Tamil | https://stream.onecloudlive.in/orange/ME24TAMIL/index.m3u8
+  Tamil | MP TV | https://stream.sscloud7.in/live/mptv/index.m3u8
+  Tamil | MR TV | https://view.apserver.in/tmp_hls8/mrtv/index.m3u8
+  Tamil | MTA6 Asia | https://livemtaasia.akamaized.net/hls/live/2039224/mta6asia/playlist.m3u8
+  Tamil | MTA7 Asia | https://livemtaasia.akamaized.net/hls/live/2039224/mtaasia2/playlist.m3u8
+  Tamil | Magizh TV | http://magizhtv.phoenixcreations.online/magizhtv/magizhtv/index.m3u8
+  Tamil | Malar TV | https://sscloud7.com/live/malartv/index.m3u8
+  Tamil | Malathi TV | https://ipcloud.live/malathitv/malathitv/index.m3u8
+  Tamil | Maran TV | https://server.sscloud7.in/marantv/marantv/index.m3u8
+  Tamil | Maruthi TV | https://stream.onecloudlive.in/maruthitv/maruthitvhd/index.m3u8
+  Tamil | Mathi TV | https://notvstream.in/mathitv/mathitv.m3u8
+  Tamil | Max Music | https://live.maxtn.in/maxmusic/maxmusic/index.m3u8
+  Tamil | Minnal TV | https://ipcloud.live/app/minnaltv/minnalhd/index.m3u8
+  Tamil | Monara TV | https://jk3lz8xklw79-hls-live.5centscdn.com/lpl/d0dbe915091d400bd8ee7f27f0791303.sdp/playlist.m3u8
+  Tamil | Mullai TV | https://view.apserver.in/tmp_hls12/bakthimanam/index.m3u8
+  Tamil | NDTV LANKA | https://g4wlkqqwl23a-hls-live.5centscdn.com/NDTVLANKA/1ff5fa54d14c3ff6c6bd3918bbb7db5d.sdp/playlist.m3u8
+  Tamil | NTV Nellai | http://ntv.phoenixcreations.online/ntv/ntv/index.m3u8
+  Tamil | NTV Trichy | https://notvstream.in/ntv/ntv.m3u8
+  Tamil | Namma Gobi TV | https://stream.rojatv.cloud/nammagobi/tv/index.m3u8
+  Tamil | Nellai TV | https://stream.onecloudlive.in/nellaitv/nellaitv/index.m3u8
+  Tamil | NewsTamil 24x7 | https://raw.githubusercontent.com/naveenland4/News_Channels/main/assets/info.m3u8
+  Tamil | Nila TV Nellai | https://ipcloud.live/nilatvnellai/nilahd/index.m3u8
+  Tamil | Nila TV | https://ipcloud.live/nilatv/nilatv/index.m3u8
+  Tamil | Nisha TV | https://app.ashokadigital.net/app/acde2e67/index.m3u8
+  Tamil | No 1 TV | https://live.skystream.in/live/no1tv/index.m3u8
+  Tamil | OPV TV | https://view.apserver.in/tmp_hls5/opvtv/index.m3u8
+  Tamil | Om Sakthi TV | https://live1.sscloud7.com/live/omsakthitv/index.m3u8
+  Tamil | Orange TV | https://notvstream.in/orangetv/orangetv.m3u8
+  Tamil | Oscar TV | https://account21.livebox.co.in/oscartvhls/live.m3u8
+  Tamil | PCV Channel | https://stream.sscloud7.in/live/livepcv/index.m3u8
+  Tamil | PR TV | https://play.applelive.in/prtv/prtv.m3u8
+  Tamil | Paavai TV | https://ipcloud.live/paavai/live/index.m3u8
+  Tamil | Panjami TV | https://uiptv.iptv.pics/hls/tcclamman/index.m3u8
+  Tamil | Params TV | https://app.ashokadigital.net/app/a3e0b02f/index.m3u8
+  Tamil | Phoenix TV | https://stream.onecloudlive.in/phoenixtv/phoenixtv/index.m3u8
+  Tamil | Punithan TV | https://stream.singamcloud.in/punithantv/punithantv/index.m3u8
+  Tamil | QMax Plus | https://view.rcserver.in/tmp_hls21/qmaxtv/index.m3u8
+  Tamil | Queens 143 | https://notvstream.in/queens/queens.m3u8
+  Tamil | R TV | https://live.olidigital.in/rtv/rtv/index.m3u8
+  Tamil | RJ Tamil | https://ipcloud.live/rjtamiltv/rjtamil/index.m3u8
+  Tamil | RR TV | https://notvstream.in/rrtv/rrtv.m3u8
+  Tamil | Raghul TV | http://alk.sscloud7.in:1935/live/raghultv/index.m3u8
+  Tamil | Rainbow TV TAMILNADU BY TWC | https://notvstream.in/rainbowtv/rainbowtv.m3u8
+  Tamil | Rainbow TV | https://live.skystream.in/live/rainbowtv/index.m3u8
+  Tamil | Raj Musix Tamil | http://87.255.35.150:18477
+  Tamil | Rasi Classic | http://rasinetworks.in:1935/rasiclassic/rasiclassic.stream_aac/playlist.m3u8
+  Tamil | Rasi Comedy | http://rasinetworks.in:1935/rasicomedy/rasicomedy.stream_aac/playlist.m3u8
+  Tamil | Rasi Hollywood | http://rasinetworks.in:1935/rasihollywood/rasihollywood.stream_aac/playlist.m3u8
+  Tamil | Rasi Music | http://rasinetworks.in:1935/rasimusic/rasimusic.stream_aac/playlist.m3u8
+  Tamil | Rasi TV | http://rasinetworks.in:1935/rasitvhd/rasitvhd.stream_aac/playlist.m3u8
+  Tamil | Rasi Tamil | http://rasinetworks.in:1935/rasitamil/rasitamil.stream_aac/playlist.m3u8
+  Tamil | Rio TV | https://stream.onecloudlive.in/riotv/riotvhd/index.m3u8
+  Tamil | Riya TV | https://play.applelive.in/riyatv/riyatv.m3u8
+  Tamil | Rock TV | https://apis.avmediawork.in/tvhls/rocktv.m3u8
+  Tamil | S Max TV | http://play.applelive.in/smaxtv/smaxtv.m3u8
+  Tamil | S TV | https://play.applelive.in/stv/stv.m3u8
+  Tamil | SG MEDIACORP ENTERTAINMENT TAMIL | https://d35j504z0x2vu2.cloudfront.net/v1/master/0bc8e8376bd8417a1b6761138aa41c26c7309312/mediacorp-entertainment-tamil/manifest.m3u8
+  Tamil | SK TV | https://stream.galaxyott.live/live/sktv/index.m3u8
+  Tamil | SS Music | https://stream.advikadigital.in/advika/ssmusic/index.m3u8
+  Tamil | SS TV | https://notvstream.in/sstv/sstv.m3u8
+  Tamil | SSCN | https://app.ashokadigital.net/sscn/sscn/index.m3u8
+  Tamil | SV TV | http://shreeparams.7starcloud.com:1935/live/params/playlist.m3u8
+  Tamil | Saami TV | https://ipcloud.live/msntv/saamitv/index.m3u8
+  Tamil | Sachin TV | https://ipcloud.live/sachintv/sachintvhd/index.m3u8
+  Tamil | Sahara TV | https://ipcloud.live/saharatv/saharatv/index.m3u8
+  Tamil | Sai TV | https://stream.onecloudlive.in/saitvmdu/saitvmdu/index.m3u8
+  Tamil | Sailam TV | https://stream.onecloudlive.in/deepamtv/sailamtv/index.m3u8
+  Tamil | Sangamam TV Erode | https://stream.onecloudlive.in/sangamamtv/sangamamtvhd/index.m3u8
+  Tamil | Santhiya TV JKM | https://stream.onecloudlive.in/santhiyatv/jkm/index.m3u8
+  Tamil | Santhiya TV | https://stream.onecloudlive.in/santhiyatv/santhiyatvhd/index.m3u8
+  Tamil | Selfie TV | https://play.applelive.in/selfeetv/selfeetv.m3u8
+  Tamil | Sentamil TV | https://view.rcserver.in/tmp_hls15/senthamiltv/index.m3u8
+  Tamil | Sha TV | https://play.applelive.in/shatv/shatv.m3u8
+  Tamil | Shalini TV TAMILNADU BY TWC | https://live.singamcloud.in/shalinitv/shalinitv/index.m3u8
+  Tamil | Shalini TV | https://stream.singamcloud.in/shalinitv/shalinitv/index.m3u8
+  Tamil | Sky TV | https://uiptv.iptv.pics/hls/skytv/index.m3u8
+  Tamil | Sky TV | https://view.apserver.in/tmp_hls13/skytv/index.m3u8
+  Tamil | Sky TV | https://view.rcserver.in/tmp_hls6/skytv/index.m3u8
+  Tamil | Smiley TV | https://live1.sscloud7.com/live/smileytv/index.m3u8
+  Tamil | Sooriyan TV | https://live20.bozztv.com/giatv/giatv-Infinittyott/Infinittyott/playlist.m3u8
+  Tamil | Sree Saravanaa TV | https://stream.advikadigital.in/advika/saravana/index.m3u8
+  Tamil | Sri Krishna TV Tiruchengode | http://krishnatv.7starcloud.com:1935/live/livestream/playlist.m3u8
+  Tamil | Sri Krishna TV | http://krishnatv.7starcloud.com:1935/erodekrishnatv/livestream/playlist.m3u8
+  Tamil | Sri Thangamalai Murugan Tv | http://server3.sscloud7.in:1935/stmtv/srithangamalaimurugantv/playlist.m3u8
+  Tamil | Strawberry TV | https://stream.onecloudlive.in/sachintv/strawberrytv/index.m3u8
+  Tamil | Subash TV | https://ipcloud.live/subashtv/subashhd/index.m3u8
+  Tamil | Subi TV | https://notvstream.in/subitv/subitv.m3u8
+  Tamil | Succes TV Tamil | https://stream.onecloudlive.in/successtv/successtvhd/index.m3u8
+  Tamil | Suriyan TV | https://stream.galaxyott.live/live/suriyantv/index.m3u8
+  Tamil | TAMILNADU BY TWC City | https://view.rcserver.in/tmp_hls17/TAMILNADU BY TWCcity/index.m3u8
+  Tamil | TAMILNADU BY TWC TV | https://view.rcserver.in/tmp_hls16/TAMILNADU BY TWCtv/index.m3u8
+  Tamil | TDN | https://live.maxtn.in/tdn/tdn/index.m3u8
+  Tamil | Tamil Magan TV | http://120.138.14.16:8080/hls/tamilmagantv/index.m3u8
+  Tamil | Tamil TV | https://stream.onecloudlive.in/tamiltv/tamiltvhd/index.m3u8
+  Tamil | Tamilnesan TV | https://view.rcserver.in/tmp_hls14/tntv/index.m3u8
+  Tamil | Temble TV | https://notvstream.in/tembletv/tembletv.m3u8
+  Tamil | Thalapathy TV | https://play.applelive.in/thalapathytv/thalapathytv.m3u8
+  Tamil | Thendral TV Ambai | http://thendraltv.phoenixcreations.online/thendraltv/thendraltv/index.m3u8
+  Tamil | Thendral TV Madurai | https://ipcloud.live/thendralmdu/madurai/index.m3u8
+  Tamil | Thendral TV | https://live.thendralcloud.in/thendraltv/d0dbe915091d400bd8ee7f27f0791303.sdp/chunks.m3u8
+  Tamil | Thentamil TV | https://gem.inet.moe/hls/thentamil.m3u8
+  Tamil | Thirumagal TV | http://ttv.7starcloud.com:1935/thirumagal/tv/playlist.m3u8
+  Tamil | Thirumalai TV TAMILNADU BY TWC | https://ipcloud.live/thirumalaitv/madurai/index.m3u8
+  Tamil | Thirumalai TV | https://notvstream.in/thirumalaitv/thirumalaitv.m3u8
+  Tamil | Thulir TV | https://view.apserver.in/tmp_hls9/thulirtv/index.m3u8
+  Tamil | UTV Mayuram | https://notvstream.in/utv/utv.m3u8
+  Tamil | Udhayam TV | https://ipcloud.live/udhayamtv/live/index.m3u8
+  Tamil | Udhayam TV | https://view.rcserver.in/tmp_hls8/udhayamtv/index.m3u8
+  Tamil | V TV | https://live.applelive.in/vtv/vtv/index.m3u8
+  Tamil | VCTN TV | http://ttv.7starcloud.com:1935/vctn/tv/playlist.m3u8
+  Tamil | Vanavil TV | http://ttv.7starcloud.com:1935/vaanavil/tv/playlist.m3u8
+  Tamil | Vani TV | https://live.sscloud7.in/live/vanitvhd/index.m3u8
+  Tamil | Vasantham TV | https://stream.onecloudlive.in/dhandapani/vasanthamtv/index.m3u8
+  Tamil | Vedha TV | https://skystream.in/live/vedha6528/index.m3u8
+  Tamil | Velan TV | https://cloudstream4k.com/velantv/bsk/index.m3u8
+  Tamil | Velavan TV | http://velavantv.sscloud7.in/live/velavantv/index.m3u8
+  Tamil | Vinayaka TV | http://server.mindspell.in/live/vinayagatv/index.m3u8
+  Tamil | Visaka TV | http://visaka.7starcloud.com:1935/live/visakatv/playlist.m3u8
+  Tamil | Visil Max | https://stream.sscloud7.in/live/vishiltv2/index.m3u8
+  Tamil | Visil TV | https://stream.sscloud7.in/live/vishiltv1/index.m3u8
+  Tamil | YET TV | https://live.yettelevision.com:5443/LiveApp/streams/yettv.m3u8
+  Tamil | Yogaa TV | https://ipcloud.live/yogaatv/yogaatv/index.m3u8
+  Telugu | 9 Plus News | https://stream.ottlive.co.in/9plusnews/index.m3u8
+
+Skipped streams (205), URLs left out on purpose
+  login/token/DRM/unsupported | Aastha Tamil (Spiritual)
+  login/token/DRM/unsupported | Aathavan TV (720p)
+  login/token/DRM/unsupported | Adhisayam TV FHD
+  login/token/DRM/unsupported | Adithya TV
+  login/token/DRM/unsupported | Angel TV FHD
+  login/token/DRM/unsupported | Angel TV FHD UK
+  login/token/DRM/unsupported | Animal Planet HD Tamil FHD
+  login/token/DRM/unsupported | Asianet News Telugu Ⓨ
+  login/token/DRM/unsupported | Athavan TV HD
+  login/token/DRM/unsupported | Bigg Boss Tamil 9 FHD
+  login/token/DRM/unsupported | Boogle Bollywood (720p)
+  login/token/DRM/unsupported | CN HD+ Tamil FHD
+  login/token/DRM/unsupported | COLORS Tamil HD
+  login/token/DRM/unsupported | Cartoon Network
+  login/token/DRM/unsupported | Chithiram TV
+  login/token/DRM/unsupported | Chutti TV
+  login/token/DRM/unsupported | Colors Super (396p)
+  login/token/DRM/unsupported | Colors Tamil
+  login/token/DRM/unsupported | Colors Tamil FHD
+  login/token/DRM/unsupported | Colors Tamil UK
+  login/token/DRM/unsupported | DD Podhigai
+  login/token/DRM/unsupported | Dheeran TV
+  login/token/DRM/unsupported | Discovery Channel Tamil
+  login/token/DRM/unsupported | Discovery Channel Tamil FHD
+  login/token/DRM/unsupported | Discovery Kids
+  login/token/DRM/unsupported | EET TV FHD
+  login/token/DRM/unsupported | ETV Cinema (396p)
+  login/token/DRM/unsupported | ETV Plus (396p)
+  login/token/DRM/unsupported | Ezhil TV
+  login/token/DRM/unsupported | Harvest USA
+  login/token/DRM/unsupported | History TV18 Tamil
+  login/token/DRM/unsupported | Holy God TV (Spiritual)
+  login/token/DRM/unsupported | Hosanna TV
+  login/token/DRM/unsupported | IBC Bhakthi HD
+  login/token/DRM/unsupported | IBC Tamil HD
+  login/token/DRM/unsupported | IN SNXT Sun Life
+  login/token/DRM/unsupported | IN SNXT Sun Life
+  login/token/DRM/unsupported | Isaiaruvi
+  login/token/DRM/unsupported | J Movies
+  login/token/DRM/unsupported | Janam TV Tamil
+  login/token/DRM/unsupported | Jaya Max
+  login/token/DRM/unsupported | Jaya TV FHD
+  login/token/DRM/unsupported | Jaya plus
+  login/token/DRM/unsupported | Jothi TV (Spiritual) FHD
+  login/token/DRM/unsupported | KTV
+  login/token/DRM/unsupported | KTV FHD
+  login/token/DRM/unsupported | KTV UK
+  login/token/DRM/unsupported | Kalaignar Seithigal TV
+  login/token/DRM/unsupported | Kalaignar TV
+  login/token/DRM/unsupported | Kavin TV
+  login/token/DRM/unsupported | M Nadu
+  login/token/DRM/unsupported | MK Six
+  login/token/DRM/unsupported | MK TV
+  login/token/DRM/unsupported | Madha TV (Spiritual)
+  login/token/DRM/unsupported | Madhimugam TV
+  login/token/DRM/unsupported | Makkal TV
+  login/token/DRM/unsupported | Moon TV
+  login/token/DRM/unsupported | Murasu TV
+  login/token/DRM/unsupported | Nambikkai TV
+  login/token/DRM/unsupported | News 7 Tamil
+  login/token/DRM/unsupported | News J
+  login/token/DRM/unsupported | News Tamil 24x7
+  login/token/DRM/unsupported | News18 Tamil Nadu FHD
+  login/token/DRM/unsupported | News18 Telugu Ⓨ
+  login/token/DRM/unsupported | Nick Tamil
+  login/token/DRM/unsupported | Peppers TV
+  login/token/DRM/unsupported | Pogo Tamil
+  login/token/DRM/unsupported | Polimer News FHD
+  login/token/DRM/unsupported | Polimer TV
+  login/token/DRM/unsupported | Puthiya Thalaimurai TV
+  login/token/DRM/unsupported | Puthuyugam TV
+  login/token/DRM/unsupported | RadheKrishna TV
+  login/token/DRM/unsupported | Raj Digital Plus
+  login/token/DRM/unsupported | Raj Musix
+  login/token/DRM/unsupported | Raj News
+  login/token/DRM/unsupported | Raj TV
+  login/token/DRM/unsupported | SG Colors Tamil
+  login/token/DRM/unsupported | SNXT Adithya TV
+  login/token/DRM/unsupported | SNXT Adithya TV
+  login/token/DRM/unsupported | SNXT Chutti TV
+  login/token/DRM/unsupported | SNXT Chutti TV
+  login/token/DRM/unsupported | SNXT KTV
+  login/token/DRM/unsupported | SNXT KTV
+  login/token/DRM/unsupported | SNXT KTV HD
+  login/token/DRM/unsupported | SNXT KTV HD
+  login/token/DRM/unsupported | SNXT Sun Music
+  login/token/DRM/unsupported | SNXT Sun Music
+  login/token/DRM/unsupported | SNXT Sun Music HD
+  login/token/DRM/unsupported | SNXT Sun Music HD
+  login/token/DRM/unsupported | SRS Bhakti TV
+  login/token/DRM/unsupported | SUN TV HD
+  login/token/DRM/unsupported | SUN TV HD [DOLBY AUDIO]
+  login/token/DRM/unsupported | SVBC 1 (Spiritual)
+  login/token/DRM/unsupported | SVBC 2 (Spiritual)
+  login/token/DRM/unsupported | SVBC 3 (Spiritual)
+  login/token/DRM/unsupported | SVBC 4 (Spiritual)
+  login/token/DRM/unsupported | Sachin Music [MPD]
+  login/token/DRM/unsupported | Sai TV (Spiritual)
+  login/token/DRM/unsupported | Sathiyam TV
+  login/token/DRM/unsupported | Seithigal TV
+  login/token/DRM/unsupported | Sirippoli TV
+  login/token/DRM/unsupported | Sivan Temple TV (720p)
+  login/token/DRM/unsupported | Sivan Temple TV (Spiritual)
+  login/token/DRM/unsupported | Songdew TV (396p)
+  login/token/DRM/unsupported | Sonic Tamil
+  login/token/DRM/unsupported | Star Sports 1 Tamil FHD
+  login/token/DRM/unsupported | Star Vijay FHD
+  login/token/DRM/unsupported | Star Vijay FHD (BK)
+  login/token/DRM/unsupported | Star Vijay Super HD
+  login/token/DRM/unsupported | Studio Yuva (576p)
+  login/token/DRM/unsupported | Sun Life
+  login/token/DRM/unsupported | Sun Music FHD
+  login/token/DRM/unsupported | Sun News FHD
+  login/token/DRM/unsupported | Sun TV FHD
+  login/token/DRM/unsupported | Sun TV FHD (BK)
+  login/token/DRM/unsupported | Sun TV UK
+  login/token/DRM/unsupported | Tamilan Television
+  login/token/DRM/unsupported | Tata Play Toons+ Tamil
+  login/token/DRM/unsupported | Thalaa TV
+  login/token/DRM/unsupported | Thanthi TV
+  login/token/DRM/unsupported | Travel XP Tamil
+  login/token/DRM/unsupported | Tunes 6
+  login/token/DRM/unsupported | V6 News (576p)
+  login/token/DRM/unsupported | Vaanavil TV
+  login/token/DRM/unsupported | Vasanth TV (Spiritual)
+  login/token/DRM/unsupported | Velukkudi Discourses
+  login/token/DRM/unsupported | Vendhar TV
+  login/token/DRM/unsupported | Vijay Takkar APAC (1080p)
+  login/token/DRM/unsupported | Vikatan TV
+  login/token/DRM/unsupported | YRF Music Nepal
+  login/token/DRM/unsupported | YuppTV Veda (720p)
+  login/token/DRM/unsupported | ZEE TAMIL
+  login/token/DRM/unsupported | Zee Kannada HD (1080p)
+  login/token/DRM/unsupported | Zee Kannada HD (1080p)
+  login/token/DRM/unsupported | Zee Tamil
+  login/token/DRM/unsupported | Zee Tamil FHD
+  login/token/DRM/unsupported | Zee Tamil FHD (BK)
+  login/token/DRM/unsupported | Zee Tamil HD
+  login/token/DRM/unsupported | Zee Thirai FHD
+  paid brand | 3 Star TV
+  paid brand | 9XM (1080p)
+  paid brand | Animal Planet (India) (576p)
+  paid brand | Animal Planet (India) HD (1080p)
+  paid brand | B4U Music (576p)
+  paid brand | Colors Kannada Cinema (576p)
+  paid brand | Colors Kannada HD (1080i)
+  paid brand | Colors Kannada HD (1080i)
+  paid brand | Colors Kannada HD (1080p)
+  paid brand | Colors Tamil HD (720p)
+  paid brand | Colors Tamil HD (720p)
+  paid brand | Colors Tamil HD (Port 18550)
+  paid brand | DD Sports HD (1080p)
+  paid brand | DD Sports HD (1080p)
+  paid brand | DD Sports HD (1080p)
+  paid brand | Discovery Channel (India) (576p)
+  paid brand | Discovery Channel (India) (576p)
+  paid brand | Discovery Channel (India) (576p)
+  paid brand | Discovery Channel (India) HD (1080p)
+  paid brand | Discovery Channel (India) HD (1080p)
+  paid brand | Discovery Channel (India) HD (1080p)
+  paid brand | Discovery Kids (576p)
+  paid brand | Discovery Kids (576p)
+  paid brand | ETV Andhra Pradesh (1080p)
+  paid brand | ETV Beats (1080p)
+  paid brand | ETV Cinema HD (1080p)
+  paid brand | ETV Comedy (1080p)
+  paid brand | ETV Josh (1080p)
+  paid brand | ETV Life (1080p)
+  paid brand | ETV Music (1080p)
+  paid brand | ETV News (1080p)
+  paid brand | ETV Plus HD (1080p)
+  paid brand | ETV Telangana (1080p)
+  paid brand | ETV Telugu HD (1080p)
+  paid brand | ETV Telugu HD (1080p)
+  paid brand | History TV18 HD (1080p) [Geo-blocked]
+  paid brand | History TV18 HD (1080p) [Geo-blocked]
+  paid brand | Maa TV
+  paid brand | Max Movies
+  paid brand | Movies Now HD (576p)
+  paid brand | Public Movies (576p)
+  paid brand | Rasi Movies
+  paid brand | Roja Movies
+  paid brand | SG ZEE TAMIL 2
+  paid brand | SG ZEE TAMIL HD 1
+  paid brand | Star Maa HD (720p)
+  paid brand | Star Maa Movies HD (720p)
+  paid brand | Star Tamil Television (360p)
+  paid brand | Star Vijay UK (396p)
+  paid brand | Sun Gemini (576p)
+  paid brand | Surya TV
+  paid brand | Surya TV Digital
+  paid brand | Tamil Star TV
+  paid brand | Tharun Movies
+  paid brand | Zee Kannada News (720p)
+  paid brand | Zee Kannada News (720p)
+  paid brand | Zee Kannada News (720p)
+  paid brand | Zee Telugu (Port 18578)
+  paid brand | Zee Telugu HD (576p)
+  paid brand | Zee Telugu HD (576p)
+  paid brand | Zee Telugu News (720p)
+  paid brand | Zee Telugu News (720p)
+  paid brand | [hi] ZEE KANNADA
+  paid brand | [hi] ZEE TELUGU
+  paid brand | colors tamil (Port 18225)
+  paid brand | zee tamil (Port 18553)

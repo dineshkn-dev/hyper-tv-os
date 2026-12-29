@@ -1,0 +1,2757 @@
+[
+ {
+  "number": 1,
+  "name": "7 Green 4K",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1739599670_IMG_20250215_113627_583.png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "https://account33.livebox.co.in/7GREEN4Khls/live.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 2,
+  "name": "7S Music",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/zDiIhdN.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1257/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 3,
+  "name": "7Star TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1754648001_7STV%2520Still%25202%2520(1).png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "http://premium.7starcloud.com:1935/live/7star/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 4,
+  "name": "Aadhavan TV",
+  "group": "Tamil",
+  "logo": "https://firebasestorage.googleapis.com/v0/b/cloud-multiapp.appspot.com/o/ADAVAN-TV.png?alt=media&token=a30696f7-661e-42e2-9c52-1cac0bf4fb5d",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/aadhavantv/aadhavanhd/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 5,
+  "name": "Aaryaa TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/aryatvtamil.png",
+  "sources": [
+   {
+    "url": "https://stream.ottlive.co.in/aryatvtamil/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 6,
+  "name": "Aaseervatham TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/GlfrYs7.png",
+  "sources": [
+   {
+    "url": "https://mumt04.tangotv.in/m18aqlK4AASEERVATHAMTV/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 7,
+  "name": "Aastha Tamil",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/YQK9ewf.png",
+  "sources": [
+   {
+    "url": "https://aasthaott.akamaized.net/110923/smil:aasthatamil.smil/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 8,
+  "name": "Adhiyamaan TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1732121692_White%2520Logo%2520copy.png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "https://hd.singamcloud.in/adhiyamamtv/adhiyamamtv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 9,
+  "name": "Amma Vision",
+  "group": "Tamil",
+  "logo": "",
+  "sources": [
+   {
+    "url": "https://view.rcserver.in/tmp_hls19/ammavision/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 10,
+  "name": "Angel TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/qKLEGU7.png",
+  "sources": [
+   {
+    "url": "http://janya-digimix.akamaized.net/vglive-sk-394914/india/ngrp:angelindia_all/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 11,
+  "name": "Angel TV America",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/qKLEGU7.png",
+  "sources": [
+   {
+    "url": "https://janya-digimix.akamaized.net/vglive-sk-374850/america/ngrp:angelamerica_all/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 12,
+  "name": "Angel TV Indo-China",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/qKLEGU7.png",
+  "sources": [
+   {
+    "url": "https://janya-digimix.akamaized.net/vglive-sk-703035/indochina/ngrp:angelindochina_all/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 13,
+  "name": "Angel TV Indonesia",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/qKLEGU7.png",
+  "sources": [
+   {
+    "url": "https://janya-digimix.akamaized.net/vglive-sk-234616/indonesia/ngrp:angelindonesia_all/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 14,
+  "name": "Arputhar Yesu TV",
+  "group": "Tamil",
+  "logo": "https://arputharyesutv.net/wp-content/uploads/2022/07/AR-LOGO-PNG.png",
+  "sources": [
+   {
+    "url": "https://account33.livebox.co.in/jesushelpshls/live.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 15,
+  "name": "Asoka TV",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/kpymS-jKwGoysI-ZssDRhUsw9SHRvoav3v_aSYjkj98O6CsbAhTagRk5WeFJJQMMUQ=w512-h960-rw",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/asokatv/asokahd/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 16,
+  "name": "Berita RTM",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/1Xzxsgl.png",
+  "sources": [
+   {
+    "url": "https://d25tgymtnqzu8s.cloudfront.net/smil:berita/playlist.m3u8?id=5",
+    "headers": {
+     "Referer": "https://rtm-player.glueapi.io/"
+    }
+   }
+  ]
+ },
+ {
+  "number": 17,
+  "name": "Boys TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1746641352_1746637562_boys_tv-removebg-preview.png&w=1080&q=75",
+  "sources": [
+   {
+    "url": "https://rtmp.applelive.in/boystv/boystv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 18,
+  "name": "Channel Spice",
+  "group": "Tamil",
+  "logo": "https://firebasestorage.googleapis.com/v0/b/cloud-multiapp.appspot.com/o/SPICE-TV.png?alt=media&token=cc1b732b-e3cf-4a30-a0ca-cc3b51e6ce60",
+  "sources": [
+   {
+    "url": "https://stream.onecloudlive.in/spicetv/spicetv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 19,
+  "name": "Chithiram",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/xv9cWSh.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1243/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 20,
+  "name": "DD Tamil",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DD_TAMIL/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://fta.ektv.in/live/679/master.m3u8",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+    }
+   }
+  ]
+ },
+ {
+  "number": 21,
+  "name": "DD Tamil HD",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DD_TAMIL/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1737/master.m3u8",
+    "headers": {}
+   },
+   {
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/abf46b14847e45499f4a47f3a9afe93d/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 22,
+  "name": "Dharsan TV",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/brn76ZzRlqS8ylZVVcc5ZFWcqUp36iJ82WyzwiQ8-Nqi_8pIZZ_gsMCXNn6YiLhOEQ",
+  "sources": [
+   {
+    "url": "https://cable91tataplay.akamaized.net/live/dharshantv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 23,
+  "name": "Dheiveegam TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1731847296_WhatsApp_Image_2024-11-17_at_6.04.32_PM-removebg-preview.png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "https://stream.singamcloud.in/Dheiveegamtv/Dheiveegamtv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 24,
+  "name": "Dhool TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/DhoolTV.png",
+  "sources": [
+   {
+    "url": "https://d1msejlow1t3l4.cloudfront.net/fta/subhartitv/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 25,
+  "name": "Durai TV",
+  "group": "Tamil",
+  "logo": "https://firebasestorage.googleapis.com/v0/b/cloud-multiapp.appspot.com/o/durai%20tv-4k.png?alt=media&token=632d3193-0055-4c0f-85a0-d912660239c8",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/duraitv/live/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 26,
+  "name": "Eagle TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1746463528_WhatsApp_Image_2025-05-05_at_8.17.32_PM-removebg-preview.png&w=1080&q=75",
+  "sources": [
+   {
+    "url": "https://rtmp.bmlive.net/bms/eagletv/stream.m3u8",
+    "headers": {}
+   },
+   {
+    "url": "https://ipcloud.live/eaglemedia/eagletv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 27,
+  "name": "EET TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/rntSEDZ.png",
+  "sources": [
+   {
+    "url": "https://eu.streamjo.com/eetlive/eettv.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 28,
+  "name": "Gem TV",
+  "group": "Tamil",
+  "logo": "https://gemlive.tv/wp-content/uploads/2024/01/final-logo.png",
+  "sources": [
+   {
+    "url": "https://gemtv.circle7stream.com/gem/fcce47a8559e30755582c396ce7fce9e.sdp/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 29,
+  "name": "Harin TV",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/-iWhUlatkv3AL80Z6gNlG692UfuqdfAYBWcLQzzapbDs5NtceyHYSXx6mW-_Fc_7P3Sm=w512-h960-rw",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/harintv/harintvhd/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 30,
+  "name": "Hebron TV",
+  "group": "Tamil",
+  "logo": "https://i0.wp.com/hebrontv.in/wp-content/uploads/2023/11/hebron-.png?w=512",
+  "sources": [
+   {
+    "url": "https://account20.livebox.co.in/charleshls/live.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 31,
+  "name": "IBC Bakthi",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/ZNEz5Wx.png",
+  "sources": [
+   {
+    "url": "https://ibc.massstream.net/IBC2/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 32,
+  "name": "IBC Tamil",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/uVt9vBa.png",
+  "sources": [
+   {
+    "url": "https://ibc.massstream.net/IBC/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 33,
+  "name": "Imai TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/9tODclu.png",
+  "sources": [
+   {
+    "url": "https://jalworldiptv.vercel.app/iptv/imaitv/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 34,
+  "name": "Isai Aruvi",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ISAI_ARUVI/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://segment.yuppcdn.net/140622/isaiaruvi/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 35,
+  "name": "Isai TV",
+  "group": "Tamil",
+  "logo": "https://sscloud7.in/app/sscloud7/assets/tvchannels/phoenixtv-tvchannelavathar-phoenixtv1721757570.PNG",
+  "sources": [
+   {
+    "url": "https://server.sscloud7.in/isaihd/isaihd/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 36,
+  "name": "Jawahar Channel",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1731775837_JAWAHAR%2520TV%2520LOGO%2520PNG.png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "http://jawahar.7starcloud.com:1935/live/app/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 37,
+  "name": "Jayaam TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1732251489_Jayaam%2520copy.png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "http://jayaam.7starcloud.com:1935/jayaamtv/jayaamtv/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 38,
+  "name": "Jeevan TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1754418564_WhatsApp%2520Image%25202025-08-05%2520at%25209.34.59%2520PM.jpeg&w=1920&q=75",
+  "sources": [
+   {
+    "url": "https://stream.singamcloud.in/Jeevantv/Jeevantv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 39,
+  "name": "Jeiyan TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1741017559_Jeiyan%2520Tv%2520Trichy.png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "https://stream.onecloudlive.in/jeyantv/jeyantv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 40,
+  "name": "Jith TV",
+  "group": "Tamil",
+  "logo": "https://sscloud7.in/app/sscloud7/assets/tvchannels/phoenixtv-tvchannelavathar-phoenixtv1735924218.PNG",
+  "sources": [
+   {
+    "url": "https://sscloud7.com/live/jithtv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 41,
+  "name": "Joy TV",
+  "group": "Tamil",
+  "logo": "https://joytvchennai.org/wp-content/uploads/2026/04/cropped-512.png",
+  "sources": [
+   {
+    "url": "https://ktismaservers.in:3412/live/joytvlive.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 42,
+  "name": "Kalaignar Murasu",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s143561_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/murasu_nim_https/050522/murasu/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 43,
+  "name": "Kalaignar Seithigal",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s143769_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/KalaignarSeithigal.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 44,
+  "name": "Kalaignar TV",
+  "group": "Tamil",
+  "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/Kalaignar%20TV.png",
+  "sources": [
+   {
+    "url": "https://segment.yuppcdn.net/240122/kalaignartv/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 45,
+  "name": "Karthick TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1739547181_WhatsApp_Image_2025-02-14_at_8.50.29_PM__2_-removebg-preview.png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/karthick/karthicktvhd/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 46,
+  "name": "KCN TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1739890766_WhatsApp_Image_2025-02-18_at_8.28.50_PM-removebg-preview.png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "https://view.rcserver.in/tmp_hls12/kcntv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 47,
+  "name": "King TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1731847465_WhatsApp_Image_2024-11-17_at_6.04.44_PM-removebg-preview.png&w=1080&q=75",
+  "sources": [
+   {
+    "url": "https://rtmp.bmlive.net/kingtv/kingtv/stream.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 48,
+  "name": "King TV Alangulam",
+  "group": "Tamil",
+  "logo": "https://sscloud7.in/app/sscloud7/assets/tvchannels/phoenixtv-tvchannelavathar-phoenixtv1721812585.PNG",
+  "sources": [
+   {
+    "url": "https://server.sscloud7.in/kingtv/kingtv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 49,
+  "name": "Leo TV",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/Q_nq06NXPL1xKE9GFxRq77sNLlwePoTqmcmPVdlJOV5yhwSIbLPGXe1xuI2veS-BTp0=w512-h960-rw",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/leotv/leotvhd/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 50,
+  "name": "Life TV",
+  "group": "Tamil",
+  "logo": "https://i.ibb.co/v1C0bdR/logo-1.png",
+  "sources": [
+   {
+    "url": "https://lifetv.livebox.co.in/lifetvhls/lifetv.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 51,
+  "name": "M Nadu TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/M_Nadu.png",
+  "sources": [
+   {
+    "url": "https://cloudcdnplayer.mslivestream.net/mslivecdn/mnadu/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 52,
+  "name": "M Television",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1743837928_TELEVESION.png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/mtv/menhd/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 53,
+  "name": "Madha TV",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s143287_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1265/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 54,
+  "name": "Madhimugam TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Madhimugam_TV.png",
+  "sources": [
+   {
+    "url": "https://fta.ektv.in/live/711/master.m3u8",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+    }
+   }
+  ]
+ },
+ {
+  "number": 55,
+  "name": "Mahimai TV",
+  "group": "Tamil",
+  "logo": "https://mahimaitv.com/images/mahimaitamil.png",
+  "sources": [
+   {
+    "url": "https://ktismaservers.in:3161/live/mahimaitvlive.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 56,
+  "name": "Makkal TV",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_MAKKAL_TV/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://5k8q87azdy4v-hls-live.wmncdn.net/MAKKAL/271ddf829afeece44d8732757fba1a66.sdp/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 57,
+  "name": "Malai Murasu TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/OC5TQxp.png",
+  "sources": [
+   {
+    "url": "https://fta.ektv.in/live/690/master.m3u8",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+    }
+   }
+  ]
+ },
+ {
+  "number": 58,
+  "name": "Manasu TV",
+  "group": "Tamil",
+  "logo": "",
+  "sources": [
+   {
+    "url": "https://stream6.livebox.co.in/manasutvhls/live.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 59,
+  "name": "Maniway TV",
+  "group": "Tamil",
+  "logo": "",
+  "sources": [
+   {
+    "url": "https://live.singamcloud.in/bsctv/bsctv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 60,
+  "name": "Marutam TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/cFNw4Af.png",
+  "sources": [
+   {
+    "url": "https://mntv.livebox.co.in/mntvhls/live.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 61,
+  "name": "Mei Alai TV",
+  "group": "Tamil",
+  "logo": "https://www.meialai.com/assets/meialai-DBaBUZTH.png",
+  "sources": [
+   {
+    "url": "https://meialai.iptelevishion.com/meialai/2/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 62,
+  "name": "MK Six",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/MK_Six.png",
+  "sources": [
+   {
+    "url": "https://mumt06.tangotv.in/qYyB8fXVMKSIX/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 63,
+  "name": "MN Music",
+  "group": "Tamil",
+  "logo": "https://tamilradios.org/wp-content/uploads/2025/01/mn-music.jpg",
+  "sources": [
+   {
+    "url": "https://mntv.livebox.co.in/musichls/live.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 64,
+  "name": "Moon TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/3l25EZI.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1121/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 65,
+  "name": "MSN TV",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/F3TU8RYLcFvQ6V-3okXaome7n0PmClEmkVIcEGHw6YPO1ArCpp30XV_fNjuIdozkCZtq=w512-h960-rw",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/msntv/msntv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 66,
+  "name": "Namathu Sangamam TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1747992529_namathu%2520%2520SANGAMAM%2520TV.png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "http://yours.7starcloud.com:1935/live/nmtv/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 67,
+  "name": "Nambikkai TV",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NAMBIKKAI_TV/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1389/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 68,
+  "name": "NDTV Good Times",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GOOD_TIMES/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://amg01448-samsungin-ndtvgoodtimes-samsungin-ad-gp.amagi.tv/playlist/amg01448-samsungin-ndtvgoodtimes-samsungin/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 69,
+  "name": "News 7 Tamil",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/News7_Tamil.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1498/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 70,
+  "name": "News J",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/News_J.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1279/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 71,
+  "name": "News Tamil 24x7",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS_TAMIL_24X7/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://stream.ottlive.co.in/newstamil/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 72,
+  "name": "News18 Tamil Nadu",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS18_TAMIL_NADU/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://n18syndication.akamaized.net/bpk-tv/News18_Tamil_Nadu_NW18_MOB/output01/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 73,
+  "name": "News7 Tamil",
+  "group": "Tamil",
+  "logo": "https://tamilwebcast.com/TV-Logos/news7.jpeg",
+  "sources": [
+   {
+    "url": "https://segment.yuppcdn.net/240122/news7/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 74,
+  "name": "NH Tamil Gold",
+  "group": "Tamil",
+  "logo": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN400061DB_20260623T015348SQUARE.png",
+  "sources": [
+   {
+    "url": "https://d3arbp6l7f096k.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-gv6wgpbb4mgwk/playlist.m3u8?ads.ads_cdn=cf&ads.app_domain=APP_DOMAIN&ads.cdn=cf",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 75,
+  "name": "Nijam TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/nijamtv.png",
+  "sources": [
+   {
+    "url": "https://nijamtv.indiamatrix.in/nijamtv/nijamtv.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 76,
+  "name": "Nila TV",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/-AJSA_oGQROLDwiwj6J1GAzUee1WIh3zwUSj8wGZYNwaRn0JUSDYTYkCdKLvoiJr8j33=w512-h960-rw",
+  "sources": [
+   {
+    "url": "https://live.olidigital.in/nilatv/nilatv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 77,
+  "name": "NTC TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/ntvtamil.png",
+  "sources": [
+   {
+    "url": "https://galaxyott.live/hls/ntv.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 78,
+  "name": "Okey",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/V2jREQ5.png",
+  "sources": [
+   {
+    "url": "https://d25tgymtnqzu8s.cloudfront.net/smil:okey/playlist.m3u8?id=3",
+    "headers": {
+     "Referer": "https://rtm-player.glueapi.io/"
+    }
+   }
+  ]
+ },
+ {
+  "number": 79,
+  "name": "Oli TV",
+  "group": "Tamil",
+  "logo": "https://i.ibb.co/XfvTQyJn/main-removebg-preview.png",
+  "sources": [
+   {
+    "url": "https://hlslive.olidigital.in/olitv/olitv/index.m3u8",
+    "headers": {}
+   },
+   {
+    "url": "https://live.olidigital.in/olitv/olitv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 80,
+  "name": "OM TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/OM_TV.png",
+  "sources": [
+   {
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3OMTV/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 81,
+  "name": "Peppers TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Peppers_TV.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1383/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 82,
+  "name": "Polimer News",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s143664_ld_h9_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1245/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 83,
+  "name": "Polimer TV",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s143665_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1241/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 84,
+  "name": "Pothigai Thendral",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1741353214_IMG-20250307-WA0131.jpg&w=1920&q=75",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/pothigai/thendral/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 85,
+  "name": "Prime TV",
+  "group": "Tamil",
+  "logo": "https://sscloud7.in/app/sscloud7/assets/tvchannels/phoenixtv-tvchannelavathar-phoenixtv1752744323.jpg",
+  "sources": [
+   {
+    "url": "https://live.applelive.in/primetv/primetv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 86,
+  "name": "Puthiya Thalaimurai",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s143692_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1261/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 87,
+  "name": "Puthiya Thalaimurai Express",
+  "group": "Tamil",
+  "logo": "https://www.lyngsat.com/logo/tv/pp/puthiya-thalaimurai-express-in.png",
+  "sources": [
+   {
+    "url": "https://samitaorigin.tangotv.in/PUTHIYAEXPRESS/SAMITAORIGIN/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 88,
+  "name": "Puthuyugam TV",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s143693_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://mumt04.tangotv.in/m18aqlK4PUTHUYUGAMTV/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 89,
+  "name": "Raj Digital Plus",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_DIGITAL_PLUS/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://livestream.rajtv.tv/hlslive/Admin/px08241087/live/RajTV_Digital_plus/master_1.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 90,
+  "name": "Raj Musix Tamil",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_MUSIX_TAMIL/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://livestream.rajtv.tv/hlslive/Admin/px08241087/live/Raj_Musix/master_1.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 91,
+  "name": "Raj TV",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_TV/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://livestream.rajtv.tv/hlslive/Admin/px08241087/live/RAJTV/master_1.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 92,
+  "name": "Roja TV",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/FqstwB7oxZ8xnKFYgcc8NaBytJvPdhc62AfU4ZvmkmM3UPYdllCKrkD30RJEwjIFNDLz=w512-h960-rw",
+  "sources": [
+   {
+    "url": "https://live.rojatv.cloud/rojatv/rojatv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 93,
+  "name": "Sai TV",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SAI_TV/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1235/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 94,
+  "name": "Sairam TV",
+  "group": "Tamil",
+  "logo": "",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1611/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 95,
+  "name": "Sana Plus",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/N6tKUZv.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/SanaPlusHD/index.m3u8",
+    "headers": {}
+   },
+   {
+    "url": "https://galaxyott.live/hls/sanaplus.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 96,
+  "name": "Sana TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/CR7DGBv.png",
+  "sources": [
+   {
+    "url": "https://vglivessai.akamaized.net/us/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/b6d9e864-ec16-410a-804d-ccf8f720bfaa/index.m3u8",
+    "headers": {}
+   },
+   {
+    "url": "https://galaxyott.live/hls/sanatv.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 97,
+  "name": "Sankara TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/2z0bDRD.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/SriSankara/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 98,
+  "name": "Sathiyam TV",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s143765_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://mumt07.tangotv.in/zHjX9OFlSATHIYAMTV/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 99,
+  "name": "Shakthi TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/RX6IwK8.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/ShakthiTV/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 100,
+  "name": "Shalini TV Tiruvannamalai",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1746462375_WhatsApp_Image_2025-05-05_at_8.18.04_PM-removebg-preview.png&w=1080&q=75",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/shalinitv/shalinitv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 101,
+  "name": "Sirippoli TV",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s143791_ld_h9_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://segment.yuppcdn.net/240122/siripoli/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 102,
+  "name": "Sivan TV",
+  "group": "Tamil",
+  "logo": "https://i.ibb.co/b3HG9wm/Logo-site.png",
+  "sources": [
+   {
+    "url": "http://sivantv.livebox.co.in/sivantvhls/sivan.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 103,
+  "name": "Sky Media",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/M8aznVOZ1lyqU9dKy34x_WguhPLLieeLxkfM3yfoi4i1fszevAKRAA89anSqr_eWZ-Gq=w480-h960-rw",
+  "sources": [
+   {
+    "url": "http://skymedia.phoenixcreations.online/skymedia/skymedia/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 104,
+  "name": "Sky Plus TV",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/ApkLVeNBOSyeOx-ciN8PXlqUkBhGg2TmufFq8aei1tu2k8i9SU5PYR5byRI9C42dT4I=w512-h960-rw",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/skytv/skytv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 105,
+  "name": "Sky TV",
+  "group": "Tamil",
+  "logo": "https://sscloud7.in/app/sscloud7/assets/tvchannels/phoenixtv-tvchannelavathar-phoenixtv1735972022.PNG",
+  "sources": [
+   {
+    "url": "https://sscloud7.com/live/skytv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 106,
+  "name": "SMCV TV",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/QHY-UJodq8HOSLN6waYq91yJMCsu1Cq5toOX6PRffCrE2A8sl-MOdifsRgmq-rl3eA=w512-h960-rw",
+  "sources": [
+   {
+    "url": "https://singamcloud.in/smcvtv/smcvtv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 107,
+  "name": "SS TV Nagercoil",
+  "group": "Tamil",
+  "logo": "https://sscloud7.in/app/sscloud7/assets/tvchannels/phoenixtv-tvchannelavathar-phoenixtv1721756371.PNG",
+  "sources": [
+   {
+    "url": "https://server.sscloud7.in/live/sshd/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 108,
+  "name": "Subin TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/subintvtamil.png",
+  "sources": [
+   {
+    "url": "https://stream.galaxyott.live/live/subintv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 109,
+  "name": "Suriya TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/suryatvtamil.png",
+  "sources": [
+   {
+    "url": "https://stream.ottlive.co.in/suryatvtamil/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 110,
+  "name": "Suriyan TV",
+  "group": "Tamil",
+  "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/Suriyan-tv-logo_2000_X_1125_Transpharent.png",
+  "sources": [
+   {
+    "url": "https://hlslive.olidigital.in/suriyantv/suriyantv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 111,
+  "name": "SVBC 2",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s143890_ld_h9_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://player.mslivestream.net/tamil/ac206e74d75b285755ee4924df87d951.sdp/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 112,
+  "name": "Tamil Janam",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Janam_Tamil.png",
+  "sources": [
+   {
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3JANAMTVTAMIL/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 113,
+  "name": "Tamil Oli TV",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/fRbNk6OxA12aYw0Vu7jSbv1HUivEv_Zr8WcUQta67fJf1gfScLn-SLdmWCu5p9rWtjE=w512-h960-rw",
+  "sources": [
+   {
+    "url": "https://view.rcserver.in/tmp_hls7/tamilolitv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 114,
+  "name": "Tamilan",
+  "group": "Tamil",
+  "logo": "",
+  "sources": [
+   {
+    "url": "https://cdn.zionmediait.com/zionmediaitserver2024/97484f5ce6da96e496a9b87c439835d0.sdp/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 115,
+  "name": "Tamilan TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Tamilan_Television.png",
+  "sources": [
+   {
+    "url": "https://mumt04.tangotv.in/m18aqlK4TAMILANTELEVISION/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 116,
+  "name": "TamilVision-TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/DodsLuW.png",
+  "sources": [
+   {
+    "url": "https://live.cmr24.fm/TVI/HD/chunks.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 117,
+  "name": "Thalaa TV",
+  "group": "Tamil",
+  "logo": "https://d229kpbsb5jevy.cloudfront.net/yuppfast/content/common/channel/logos/thalaa-tv.png",
+  "sources": [
+   {
+    "url": "https://streams2.sofast.tv/ptnr-khabriya/title-THALAA-TV-TAM_Khabriya/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/c9d5c8a0-8c52-47bc-954d-e64a11314de2/manifest.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 118,
+  "name": "Thanthi One",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s158791_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://mumt07.tangotv.in/zHjX9OFlTHANTHIONE/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 119,
+  "name": "Thanthi TV",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s144000_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://mumt03.tangotv.in/Dsly5z3HTHANTHITV/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 120,
+  "name": "Thendral TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/kQK80gB.png",
+  "sources": [
+   {
+    "url": "https://hls.thendraltv.in/thendraltv_1210b43d/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 121,
+  "name": "Thendral TV TAMILNADU BY TWC",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1735633652_IMG-20241231-WA0071.jpg&w=1920&q=75",
+  "sources": [
+   {
+    "url": "https://sscloud7.com/live/thendraltv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 122,
+  "name": "Thirai Isai",
+  "group": "Tamil",
+  "logo": "",
+  "sources": [
+   {
+    "url": "https://view.apserver.in/tmp_hls1/thiraitvplus/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 123,
+  "name": "Thirai TV",
+  "group": "Tamil",
+  "logo": "",
+  "sources": [
+   {
+    "url": "https://view.apserver.in/tmp_hls2/thiraitv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 124,
+  "name": "Time TV",
+  "group": "Tamil",
+  "logo": "https://play-lh.googleusercontent.com/pGvPUIyZtW1-kPduEn593l_WAzeaLuEgl1oiT3-jXOPEPJ65zeeuCJQFVdsA0_fkb2Ss=w512-h960-rw",
+  "sources": [
+   {
+    "url": "https://live.olidigital.in/timetv/timetv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 125,
+  "name": "Travelxp 4K HDR",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TRAVELXP/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://deltatesttatasky.akamaized.net/out/i/968284.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 126,
+  "name": "Travelxp HD",
+  "group": "Tamil",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TRAVELXP/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://amg00416-amg00416c9-samsung-in-4882.playouts.now.amagi.tv/playlist/amg00416-travelxp-travelxphd-samsungin/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 127,
+  "name": "Tunes 6",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Tunes_6.png",
+  "sources": [
+   {
+    "url": "https://stream.d6-pro.com/Tunes6music/live/video.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 128,
+  "name": "TV2",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/LGEdeyJ.png",
+  "sources": [
+   {
+    "url": "https://d25tgymtnqzu8s.cloudfront.net/smil:tv2/playlist.m3u8?id=2",
+    "headers": {
+     "Referer": "https://rtm-player.glueapi.io/"
+    }
+   }
+  ]
+ },
+ {
+  "number": 129,
+  "name": "Ultimate TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/utvtamil.png",
+  "sources": [
+   {
+    "url": "https://stream.ottlive.co.in/utvtamil/index.m3u8",
+    "headers": {}
+   },
+   {
+    "url": "https://stream.galaxyott.live/live/utv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 130,
+  "name": "Urchagam TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1754484180_UTV%2520Still%2520Back.png&w=1080&q=75",
+  "sources": [
+   {
+    "url": "https://rtmp.bmlive.net/bms/urchagamtv/stream.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 131,
+  "name": "Vaanavil TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Vaanavil_TV.png",
+  "sources": [
+   {
+    "url": "https://6n3yope4d9ok-hls-live.5centscdn.com/vaanavil/TV.stream/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 132,
+  "name": "Vasanth TV",
+  "group": "Tamil",
+  "logo": "https://dtil.tmsimg.com/assets/s144068_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://fta.ektv.in/live/228/master.m3u8",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+    }
+   }
+  ]
+ },
+ {
+  "number": 133,
+  "name": "Veera TV",
+  "group": "Tamil",
+  "logo": "https://firebasestorage.googleapis.com/v0/b/playnow-7ce03.appspot.com/o/LOGO%2FVEERA-TV.png?alt=media&token=ca6c5424-0fbe-4a20-815d-1465391a9819",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/veeratv/veeratvhd/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 134,
+  "name": "Veerali TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1741273429_logo.gif&w=1080&q=75",
+  "sources": [
+   {
+    "url": "https://ipcloud.live/veerali/veeralitv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 135,
+  "name": "Velicham TV",
+  "group": "Tamil",
+  "logo": "https://upload.wikimedia.org/wikipedia/en/e/e4/Logo_of_Velicham_TV.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/Velichamtv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 136,
+  "name": "Vendhar TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Vendhar_TV.png",
+  "sources": [
+   {
+    "url": "https://fta.ektv.in/live/223/master.m3u8",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+    }
+   }
+  ]
+ },
+ {
+  "number": 137,
+  "name": "Verbum TV",
+  "group": "Tamil",
+  "logo": "https://i.imgur.com/YEKEaB4.png",
+  "sources": [
+   {
+    "url": "https://video-eu1.streamerr.co/hls/scb80244b91/live.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 138,
+  "name": "Vidiyal TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1743757301_IMG-20250404-WA0100.jpg&w=1920&q=75",
+  "sources": [
+   {
+    "url": "https://account11.livebox.co.in/vidyaltvhls/live.m3u8?psk=stream",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 139,
+  "name": "Village TV",
+  "group": "Tamil",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/VillageTV.png",
+  "sources": [
+   {
+    "url": "https://live.villagetv.net/villagetv/hd/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 140,
+  "name": "Yours TV",
+  "group": "Tamil",
+  "logo": "https://www.ashokadigital.net/_next/image?url=https%3A%2F%2Flivetv.ashokadigital.net%2Fupload%2Flogo%2F1748079240_YOURS%2520TV.png&w=1920&q=75",
+  "sources": [
+   {
+    "url": "http://yours.7starcloud.com:1935/live/yourstv/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 141,
+  "name": "10 TV",
+  "group": "Telugu",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_10TV/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/10TV/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 142,
+  "name": "6 TV Telugu",
+  "group": "Telugu",
+  "logo": "https://i.imgur.com/l3EcRnZ.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/6TVTelugu/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 143,
+  "name": "99TV",
+  "group": "Telugu",
+  "logo": "https://i.imgur.com/dZA4gel.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1211/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 144,
+  "name": "Aastha Telugu",
+  "group": "Telugu",
+  "logo": "https://dtil.tmsimg.com/assets/s158136_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a3e6a5fec4354ec4ae0ca5ed539ff641/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 145,
+  "name": "ABN Andhra Jyoti",
+  "group": "Telugu",
+  "logo": "https://dtil.tmsimg.com/assets/s142517_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://stream.ottlive.co.in/abnandhrajyothycdn/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 146,
+  "name": "Anjali TV",
+  "group": "Telugu",
+  "logo": "https://play-lh.googleusercontent.com/VWNeFRQ9uppvZmcO_qVulTHYC8hXd92d3D9Yqbx_UrlTl4trL9AxwmqCrsXmGfN8VS9A_T185BwdVY5O-TTQly4=w1200",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/AnjaliTV/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 147,
+  "name": "Bhakthi TV",
+  "group": "Telugu",
+  "logo": "https://upload.wikimedia.org/wikipedia/en/6/61/Bhakthi_TV_logo.jpg",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/397/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 148,
+  "name": "BIG TV",
+  "group": "Telugu",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Big_TV.png",
+  "sources": [
+   {
+    "url": "https://stream.ottlive.co.in/bigtv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 149,
+  "name": "BRK News",
+  "group": "Telugu",
+  "logo": "https://d229kpbsb5jevy.cloudfront.net/yuppfast/content/common/channel/logos/brk-news.png",
+  "sources": [
+   {
+    "url": "https://mumt03.tangotv.in/Dsly5z3HBRKNEWS/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 150,
+  "name": "Calvary TV",
+  "group": "Telugu",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Calvary.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/963/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 151,
+  "name": "Chhaya Chitram Telugu",
+  "group": "Telugu",
+  "logo": "https://papaji.freetvindia.com/media/channels/Chhaya_Chitram_Telugu.png",
+  "sources": [
+   {
+    "url": "https://samitaorigin.tangotv.in/CHHAYACHITRAMTELUGU/SAMITAORIGIN/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 152,
+  "name": "CVR Health",
+  "group": "Telugu",
+  "logo": "https://i.imgur.com/bCyW32I.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/CVRHealth/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 153,
+  "name": "CVR News",
+  "group": "Telugu",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_CVR_NEWS/images/LOGO_HD/LOGO_HD_image.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/CVRNews/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 154,
+  "name": "CVR OM Spiritual",
+  "group": "Telugu",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/CVR_OM_Spiritual.png",
+  "sources": [
+   {
+    "url": "https://fta.ektv.in/live/705/master.m3u8",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+    }
+   }
+  ]
+ },
+ {
+  "number": 155,
+  "name": "DD Saptagiri",
+  "group": "Telugu",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DD_SAPTAGIRI/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/22/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 156,
+  "name": "DD Yadagiri",
+  "group": "Telugu",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DD_YADAGIRI/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://fta.ektv.in/live/678/master.m3u8",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+    }
+   }
+  ]
+ },
+ {
+  "number": 157,
+  "name": "Divyavani TV",
+  "group": "Telugu",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Divya_Vani.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1624/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 158,
+  "name": "Hindu Dharmam",
+  "group": "Telugu",
+  "logo": "https://dtil.tmsimg.com/assets/s143131_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3HINDUDHARMAM/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 159,
+  "name": "HMTV",
+  "group": "Telugu",
+  "logo": "https://dtil.tmsimg.com/assets/s143136_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/280/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 160,
+  "name": "INews",
+  "group": "Telugu",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/I_News.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/411/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 161,
+  "name": "Mahaa Bhakti",
+  "group": "Telugu",
+  "logo": "https://yt3.googleusercontent.com/OWECRvCVJh-dXU2MTRZhMRIDvFvcWan0YMoWWfXsM5_WEHobQy2QoHQbGr7AZUXzMOByTMAXbg=s900-c-k-c0x00ffffff-no-rj",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/MahaBhakthi/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 162,
+  "name": "Mahaa Max",
+  "group": "Telugu",
+  "logo": "https://objectstorage.ap-mumbai-1.oraclecloud.com/p/7Eg7LPw1gBcncVDrfwf__7yyrg13awaU6DmMk4gutavGYZgoAuAziv8e0aSEdU4G/n/bmaqqlwez184/b/GTPL_CHANNEL_LOGO/o/gtpl/MAHAA+MAX+LOGO.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/MahaMax/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 163,
+  "name": "Mahaa News",
+  "group": "Telugu",
+  "logo": "https://i.imgur.com/buT76vR.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/MahaNews/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 164,
+  "name": "Mango Mobile TV",
+  "group": "Telugu",
+  "logo": "https://dvvlqr1rtlak3.cloudfront.net/Mango/MANGOTVLOGO.jpg",
+  "sources": [
+   {
+    "url": "https://amg01911-mangotv-amg01911c1-xiaomi-in-1270.playouts.now.amagi.tv/playlist/amg01911-mangomassmedia-mangotv-xiaomiin/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 165,
+  "name": "Metro TV",
+  "group": "Telugu",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Metro_TV.png",
+  "sources": [
+   {
+    "url": "https://mercury.streambridge.link:8042/telugu/metrotv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 166,
+  "name": "Mojo TV",
+  "group": "Telugu",
+  "logo": "https://upload.wikimedia.org/wikipedia/en/1/19/MOJO_TV_LOGO.png",
+  "sources": [
+   {
+    "url": "https://mumt07.tangotv.in/zHjX9OFlMOJOTV/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 167,
+  "name": "Nireekshana TV",
+  "group": "Telugu",
+  "logo": "https://i.imgur.com/nGJv6QR.png",
+  "sources": [
+   {
+    "url": "https://fta.ektv.in/live/706/master.m3u8",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+    }
+   }
+  ]
+ },
+ {
+  "number": 168,
+  "name": "NTV Telugu",
+  "group": "Telugu",
+  "logo": "https://i.imgur.com/WqTIoWS.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/NTVTelugu/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 169,
+  "name": "PMC Telugu",
+  "group": "Telugu",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/PMC_Telugu.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/PMC/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 170,
+  "name": "Prime9 News",
+  "group": "Telugu",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Prime_9_News.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/Prime9News/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 171,
+  "name": "Raj Musix Telugu",
+  "group": "Telugu",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_MUSIX_TELUGU/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1213/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 172,
+  "name": "Raj News Telugu",
+  "group": "Telugu",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_NEWS_TELUGU/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/279/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 173,
+  "name": "Sakshi TV",
+  "group": "Telugu",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SAKSHI_TV/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://stream.ottlive.co.in/sakshitv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 174,
+  "name": "Studio One +",
+  "group": "Telugu",
+  "logo": "https://i.imgur.com/yOPB7JB.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/276/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 175,
+  "name": "Subhavaartha TV",
+  "group": "Telugu",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SUBHAVAARTHA/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://2mk9qae4rwyb-hls-live.wmncdn.net/shubhavartha/live.stream/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 176,
+  "name": "SVBC",
+  "group": "Telugu",
+  "logo": "https://dtil.tmsimg.com/assets/s143889_ld_h9_ab.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://player.mslivestream.net/telugu/5d076e5c3d34cb8bb08e54a4bb7e223e.sdp/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 177,
+  "name": "T News",
+  "group": "Telugu",
+  "logo": "https://dtil.tmsimg.com/assets/s143919_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/385/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 178,
+  "name": "Telugu One",
+  "group": "Telugu",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/teluguone.png",
+  "sources": [
+   {
+    "url": "https://teluguone-yupptv.vgcdn.net/v1/019be9e3f04d1ea55784338b5c3e89/019be9e4474415fc60e93459e1e808/teluguone_2500k.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 179,
+  "name": "Tolly TV",
+  "group": "Telugu",
+  "logo": "https://d229kpbsb5jevy.cloudfront.net/yuppfast/content/common/channel/logos/aumnrs.png",
+  "sources": [
+   {
+    "url": "https://streams2.sofast.tv/ptnr-khabriya/title-TOLLY-TV-TEL_Khabriya/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/9bb55dff-7a74-43aa-bcf7-ea537e8b9e92/manifest.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 180,
+  "name": "TV5 News",
+  "group": "Telugu",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TV5_TELUGU/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/387/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 181,
+  "name": "TV9 Telugu",
+  "group": "Telugu",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TV9_TELUGU_NEWS/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://amg01106-amg01106c4-amgplt0747.playout.now3.amagi.tv/amg01106c4/hls.m3u8",
+    "headers": {}
+   },
+   {
+    "url": "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9telcmjhcs/liveabr/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 182,
+  "name": "Vanitha TV",
+  "group": "Telugu",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Vanitha.png",
+  "sources": [
+   {
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3VANITHA/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 183,
+  "name": "Vissa TV",
+  "group": "Telugu",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_VISSA_TV/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://mumt07.tangotv.in/zHjX9OFlVISSATV/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 184,
+  "name": "Aastha Kannada",
+  "group": "Kannada",
+  "logo": "https://dtil.tmsimg.com/assets/s158134_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://d2lk5u59tns74c.cloudfront.net/out/v1/6938ef4f35324389bf08c16b7e8cd1f7/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 185,
+  "name": "Asianet Suvarna News",
+  "group": "Kannada",
+  "logo": "https://dtil.tmsimg.com/assets/s142682_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://asianet-prasarbharati.vgcdn.net/out/v1/bd05c931d9d94d288bbe455cc0f7e229/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 186,
+  "name": "Ayush TV",
+  "group": "Kannada",
+  "logo": "https://dtil.tmsimg.com/assets/s142692_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "http://d1msejlow1t3l4.cloudfront.net/fta/ayushtv/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 187,
+  "name": "DD Chandana",
+  "group": "Kannada",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DD_CHANDANA/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/28/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 188,
+  "name": "Guarantee News",
+  "group": "Kannada",
+  "logo": "https://media.licdn.com/dms/image/v2/D560BAQHYZzbGJ7ViZA/company-logo_200_200/company-logo_200_200/0/1728031377890?e=2147483647&v=beta&t=bIsZgNUCcg0M_-Zqeu5wKYgBt_1-pI798X9lP5CxhTM",
+  "sources": [
+   {
+    "url": "https://guaranteenews.in:8443/live/gnews/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 189,
+  "name": "Karnataka News Beat",
+  "group": "Kannada",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/newsbeatkarnataka.png",
+  "sources": [
+   {
+    "url": "https://stream.ottlive.co.in/newsbeatkarnataka/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 190,
+  "name": "Namma Bangalore",
+  "group": "Kannada",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Namma_Bangalore.png",
+  "sources": [
+   {
+    "url": "https://stream.ottlive.co.in/nammatv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 191,
+  "name": "News 1st",
+  "group": "Kannada",
+  "logo": "https://dtil.tmsimg.com/assets/s143587_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://d1msejlow1t3l4.cloudfront.net/fta/News1st/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 192,
+  "name": "News18 Kannada",
+  "group": "Kannada",
+  "logo": "https://i.imgur.com/3XVFxdO.png",
+  "sources": [
+   {
+    "url": "https://n18syndication.akamaized.net/bpk-tv/News18_Kannada_NW18_MOB/output01/master.m3u8",
+    "headers": {
+     "Referer": "https://kannada.news18.com/",
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0"
+    }
+   },
+   {
+    "url": "https://nw18live.cdn.jio.com/bpk-tv/News18_Kannada_NW18_MOB/output01/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 193,
+  "name": "NKR TV Kannada",
+  "group": "Kannada",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/NKRTV.png",
+  "sources": [
+   {
+    "url": "https://stream.ottlive.co.in/nkrtv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 194,
+  "name": "Power TV",
+  "group": "Kannada",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_POWER_TV/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/247/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 195,
+  "name": "Public Music",
+  "group": "Kannada",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PUBLIC_MUSIC/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://fta.ektv.in/live/240/master.m3u8",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+    }
+   }
+  ]
+ },
+ {
+  "number": 196,
+  "name": "Public TV",
+  "group": "Kannada",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PUBLIC_TV/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/439/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 197,
+  "name": "Raj Musix Kannada",
+  "group": "Kannada",
+  "logo": "https://i.imgur.com/z7fhhyX.png",
+  "sources": [
+   {
+    "url": "https://mumt01.tangotv.in/O5aw8Zn3RAJMUSIXKANDA/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 198,
+  "name": "Raj News Kannada",
+  "group": "Kannada",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RAJ_NEWS_KANNADA/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cdn.pishow.tv/ott/live/1507/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 199,
+  "name": "Republic Kannada",
+  "group": "Kannada",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_RSYMDOTKANNADA/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/republickannada/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 200,
+  "name": "Siri Kannada",
+  "group": "Kannada",
+  "logo": "https://dtil.tmsimg.com/assets/s143790_ld_h9_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://mumt03.tangotv.in/Dsly5z3HSIRIKANNADA/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 201,
+  "name": "Siri Kannada All Time",
+  "group": "Kannada",
+  "logo": "https://i.imgur.com/IR0BrEX.jpeg",
+  "sources": [
+   {
+    "url": "https://mumt07.tangotv.in/zHjX9OFlSIRIKANNADAALLTIME/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 202,
+  "name": "Suvarna News SD",
+  "group": "Kannada",
+  "logo": "https://i.imgur.com/0H1HObK.png",
+  "sources": [
+   {
+    "url": "https://streams.tangotv.in/SUVARNANEWS/ORIGIN/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 203,
+  "name": "SVBC 3",
+  "group": "Kannada",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/SVBC3.png",
+  "sources": [
+   {
+    "url": "https://player.mslivestream.net/svbc/2e628d7e1b65d31254fd7705ff7ee64d.sdp/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 204,
+  "name": "TV5 Kannada",
+  "group": "Kannada",
+  "logo": "https://dtil.tmsimg.com/assets/s144024_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://mumt07.tangotv.in/zHjX9OFlTV5KANNADA/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 205,
+  "name": "TV9 Kannada",
+  "group": "Kannada",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TV9_KANNADA/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://amg01106-amg01106c5-amgplt0747.playout.now3.amagi.tv/amg01106c5/hls.m3u8",
+    "headers": {}
+   },
+   {
+    "url": "https://dyjmyiv3bp2ez.cloudfront.net/pub-iotv9kanmo6oiq/liveabr/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 206,
+  "name": "7X Music",
+  "group": "Hindi Music",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/7X_Music.png",
+  "sources": [
+   {
+    "url": "https://7xshreeshyam.akamaized.net/7XPunjabi/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 207,
+  "name": "9X Jalwa",
+  "group": "Hindi Music",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_9X_JALWA/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://wiselp.wiseplayout.com/9X_Jalwa/master.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 208,
+  "name": "Andy Haryana",
+  "group": "Hindi Music",
+  "logo": "https://i.imgur.com/rmCBD3e.png",
+  "sources": [
+   {
+    "url": "https://mumt03.tangotv.in/Dsly5z3HANDYHARYANA/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 209,
+  "name": "Balle Balle",
+  "group": "Hindi Music",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Balle_Balle_TV.png",
+  "sources": [
+   {
+    "url": "https://mcncdndigital.com/worldpunjabitv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 210,
+  "name": "Balle Balle HD",
+  "group": "Hindi Music",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Balle_Balle_TV.png",
+  "sources": [
+   {
+    "url": "https://mcncdndigital.com/BalleBalle/livestream/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 211,
+  "name": "CTV",
+  "group": "Hindi Music",
+  "logo": "https://d3jnkp3lrs2hd5.cloudfront.net/images/320x180/38fc08d3-8427-4330-b42e-23e92744c146.jpg",
+  "sources": [
+   {
+    "url": "https://stream.ottlive.co.in/ctv/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 212,
+  "name": "Epic Music",
+  "group": "Hindi Music",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHOWBOX/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://fta.ektv.in/live/469/master.m3u8",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+    }
+   }
+  ]
+ },
+ {
+  "number": 213,
+  "name": "Epic Music Digital",
+  "group": "Hindi Music",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHOWBOX/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://cc-3cyxq80qusspd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-3cyxq80qusspd/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 214,
+  "name": "Hare Krsna Music",
+  "group": "Hindi Music",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Hare_Krsna_music.png",
+  "sources": [
+   {
+    "url": "https://d1y1fq5zo7b6pt.cloudfront.net/v1/master/071c0467fcd02420cdf0d8a1ca3524b96c27a151/hkmusic/HKTV/HKMusic/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 215,
+  "name": "Hindi Hits SD",
+  "group": "Hindi Music",
+  "logo": "https://i.ibb.co/SwWjbPSv/hindi-hits-hd.png",
+  "sources": [
+   {
+    "url": "http://146.59.253.52:8080/hindihitshd/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 216,
+  "name": "Insync",
+  "group": "Hindi Music",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Insync.png",
+  "sources": [
+   {
+    "url": "https://d1msejlow1t3l4.cloudfront.net/fta/insync/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 217,
+  "name": "Mastiii",
+  "group": "Hindi Music",
+  "logo": "https://i.imgur.com/lxgXHx4.png",
+  "sources": [
+   {
+    "url": "https://mumbai-edge.smartplaytv.in/MastiMusic/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 218,
+  "name": "Music India",
+  "group": "Hindi Music",
+  "logo": "https://dtil.tmsimg.com/assets/s143563_ld_h15_aa.png?lock=720x540",
+  "sources": [
+   {
+    "url": "https://fta.ektv.in/live/158/master.m3u8",
+    "headers": {
+     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+    }
+   }
+  ]
+ },
+ {
+  "number": 219,
+  "name": "NH BollyRaga",
+  "group": "Hindi Music",
+  "logo": "https://i.ibb.co/BKB9mv1K/NH-Bolly-Raga.png",
+  "sources": [
+   {
+    "url": "https://jmp2.uk/stvp-IN460001373",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 220,
+  "name": "Shemaroo Filmi Gaane",
+  "group": "Hindi Music",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/channel/0d5b07555b2d4415aa9f145273095ed7.png",
+  "sources": [
+   {
+    "url": "https://prod-runn.cdn.runn.tv/shemaroo/stream/smrfgn/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 221,
+  "name": "Steelbird Music",
+  "group": "Hindi Music",
+  "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Steelbird_Music.png",
+  "sources": [
+   {
+    "url": "https://cdn2.in/SteelbirdMusicTVhls/live.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 222,
+  "name": "Vision Beats",
+  "group": "Hindi Music",
+  "logo": "https://i.imgur.com/lxR5FKh.png",
+  "sources": [
+   {
+    "url": "http://a-edge.bliscdn.com/Visionbeats/index.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 223,
+  "name": "YRF Music",
+  "group": "Hindi Music",
+  "logo": "https://i.imgur.com/pKj3F4M.png",
+  "sources": [
+   {
+    "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8",
+    "headers": {}
+   }
+  ]
+ },
+ {
+  "number": 224,
+  "name": "Zoom",
+  "group": "Hindi Music",
+  "logo": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZOOM/images/LOGO_HD/image.png",
+  "sources": [
+   {
+    "url": "https://dai.google.com/linear/hls/event/JCAm25qkRXiKcK1AJMlvKQ/master.m3u8",
+    "headers": {}
+   }
+  ]
+ }
+]
