@@ -1,4 +1,8 @@
+import contextlib
+import io
+import subprocess
 import unittest
+from unittest import mock
 
 import build_channels as b
 
@@ -60,6 +64,41 @@ class FilterTest(unittest.TestCase):
         items = list(b.parse('#EXTINF:-1,A\n#EXTVLCOPT:http-user-agent=#EXTVLCOPT:http-user-agent=X/1\n'
                              'http://a.test/a.m3u8\n'))
         self.assertEqual(items[0]["headers"], {"User-Agent": "X/1"})
+
+
+    def test_blocklist_drops_sources_not_channels(self):
+        bad = ["http://jalworld.test/a", "http://x.tataplay.test/a", "http://x.tatasky.test/a",
+               "http://nw18live.cdn.jio.com/a", "https://raw.githubusercontent.com/amazeyourself/x/a.m3u8",
+               "http://146.59.253.52:8080/a", "http://a.test/live.m3u8?psk=stream"]
+        text = "".join(f"#EXTINF:-1,One\n{url}\n" for url in bad + ["http://good.test/a.m3u8"])
+        chosen, skipped = select(text)
+        self.assertEqual(len(skipped), len(bad))
+        self.assertEqual(b.merge(chosen)[0]["sources"], [{"url": "http://good.test/a.m3u8", "headers": {}}])
+
+    def test_allows_only_user_agent_and_referer(self):
+        chosen, skipped = select(
+            '#EXTINF:-1,Ok\n#EXTVLCOPT:http-user-agent=U\n#EXTVLCOPT:http-referrer=R\nhttp://a.test/1\n'
+            '#EXTINF:-1,Cookie\n#EXTVLCOPT:http-cookie=c\nhttp://a.test/2\n'
+            '#EXTINF:-1,Origin\n#EXTVLCOPT:http-origin=o\nhttp://a.test/3\n')
+        self.assertEqual([(c["name"], c["headers"]) for c in chosen],
+                         [("Ok", {"User-Agent": "U", "Referer": "R"})])
+        self.assertEqual(len(skipped), 2)
+
+    def test_drops_url_credentials(self):
+        urls = ["http://u:p@a.test/x", "http://a.test/x?password=1", "http://a.test/x?auth=1",
+                "http://a.test/x?wmsAuthSign=1", "http://a.test/x?md5=1", "http://a.test/x?expires=1"]
+        chosen, skipped = select("".join(f"#EXTINF:-1,N\n{url}\n" for url in urls))
+        self.assertEqual(chosen, [])
+        self.assertEqual(len(skipped), len(urls))
+
+
+class RepoTest(unittest.TestCase):
+    def test_warns_when_listing_fails(self):
+        failed = subprocess.CompletedProcess([], 1, stdout='{"message":"Not Found"}', stderr="HTTP 404")
+        with mock.patch.object(b.subprocess, "run", return_value=failed), \
+                contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(b.repo_lists("a/b"), [])
+        self.assertIn("a/b", err.getvalue())
 
 
 class ReportTest(unittest.TestCase):

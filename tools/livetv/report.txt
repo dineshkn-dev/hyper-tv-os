@@ -214,7 +214,14 @@ Dead streams (198)
   Tamil | Yogaa TV | https://ipcloud.live/yogaatv/yogaatv/index.m3u8
   Telugu | 9 Plus News | https://stream.ottlive.co.in/9plusnews/index.m3u8
 
-Skipped streams (205), URLs left out on purpose
+Skipped streams (212), URLs left out on purpose
+  blocked host | Dharsan TV
+  blocked host | Hindi Hits SD
+  blocked host | Imai TV
+  blocked host | Kalaignar Seithigal
+  blocked host | News18 Kannada
+  blocked host | Travelxp 4K HDR
+  blocked host | Vidiyal TV
   login/token/DRM/unsupported | Aastha Tamil (Spiritual)
   login/token/DRM/unsupported | Aathavan TV (720p)
   login/token/DRM/unsupported | Adhisayam TV FHD

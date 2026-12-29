@@ -33,6 +33,10 @@ PAID = re.compile(r"\b(sun|star|zee|colors|sony|gemini|maa|udaya|surya|ktv|jaya 
 UNSUPPORTED = re.compile(r"token=|hdnea|hdntl|\.mpd|youtube|/live/[^/]+/[^/]+/\d+"
                          # Portal logins tied to a device, and signed URLs copied from another viewer.
                          r"|[?&](?:device)?mac=|hdnts=|hmac=", re.I)
+# Hosts and keys that point to restreams of paid or borrowed feeds.
+BLOCKED = re.compile(r"jalworld|tataplay|tatasky|cdn\.jio\.com|githubusercontent\.com/amazeyourself|146\.59\.253\.52|psk=", re.I)
+CREDENTIALS = re.compile(r"//[^/?#]*@|password=|auth=|wmsauthsign=|md5=|expires=", re.I)
+ALLOWED_HEADERS = {"User-Agent", "Referer"}
 
 
 def get(url, headers=None, limit=3_000_000, timeout=12):
@@ -43,9 +47,12 @@ def get(url, headers=None, limit=3_000_000, timeout=12):
 
 def repo_lists(repo):
     out = subprocess.run(["gh", "api", f"repos/{repo}/git/trees/HEAD?recursive=1", "-q", ".tree[].path"],
-                         capture_output=True, text=True).stdout.splitlines()
+                         capture_output=True, text=True)
+    if out.returncode:
+        print(f"warning: could not list {repo}: {out.stderr.strip()}", file=sys.stderr)
+        return []
     return [(f"https://raw.githubusercontent.com/{repo}/HEAD/{urllib.parse.quote(p)}", None)
-            for p in out if p.lower().endswith((".m3u", ".m3u8"))][:8]
+            for p in out.stdout.splitlines() if p.lower().endswith((".m3u", ".m3u8"))][:8]
 
 
 def parse(text):
@@ -59,7 +66,7 @@ def parse(text):
         elif line.startswith("#EXTVLCOPT:http-"):
             k, _, v = line[len("#EXTVLCOPT:http-"):].partition("=")
             v = v.rsplit(f"#EXTVLCOPT:http-{k}=", 1)[-1]
-            headers[{"user-agent": "User-Agent", "referrer": "Referer"}.get(k, k)] = v
+            headers[{"user-agent": "User-Agent", "referrer": "Referer", "referer": "Referer"}.get(k.lower(), k)] = v
         elif line and not line.startswith("#"):
             # A URL line ends the entry. Options may come before or after #EXTINF.
             if info and line.startswith("http"):
@@ -82,6 +89,17 @@ def clean_name(n):
     return re.sub(r"\s*[\(\[].*?[\)\]]|[ⒼⓎⓈ]", "", n).strip()
 
 
+def rejection(ch):
+    """Why this stream must not be used, or None."""
+    url = ch["url"]
+    if ch.get("drm") or "|" in url or UNSUPPORTED.search(url) or CREDENTIALS.search(url):
+        return "login/token/DRM/unsupported"
+    if not ALLOWED_HEADERS.issuperset(ch["headers"]):
+        return "unsupported header"
+    if BLOCKED.search(url):
+        return "blocked host"
+
+
 def select(sources):
     """Filters [(url, language or None, parsed items)] into (channels to test, skipped)."""
     seen, chosen, skipped = set(), [], []
@@ -96,8 +114,9 @@ def select(sources):
             music = "music" in (ch["attrs"].get("group-title", "") + ch["name"]).lower() or ch["url"] in music_urls
             if lang == "Hindi" and not music:
                 continue
-            if ch["drm"] or "|" in ch["url"] or UNSUPPORTED.search(ch["url"]):
-                skipped.append({"name": ch["name"], "reason": "login/token/DRM/unsupported"})
+            reason = rejection(ch)
+            if reason:
+                skipped.append({"name": ch["name"], "reason": reason})
                 continue
             if PAID.search(ch["name"]):
                 skipped.append({"name": ch["name"], "reason": "paid brand"})
